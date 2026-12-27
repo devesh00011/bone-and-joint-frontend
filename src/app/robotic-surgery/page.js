@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import PageHero from '../_seo/components/PageHero'
 import JsonLd from '../_seo/components/JsonLd'
 import KneeSteps from '../_seo/components/KneeSteps'
@@ -42,9 +43,9 @@ export default function Page() {
           <div className="grid md:grid-cols-2 gap-8">
             {machines.map((m) => (
               <article key={m.name} className="rounded-xl overflow-hidden bg-[#F2F7FC]">
-                <div className="flex aspect-4/3 items-end bg-[#E6F1FA] p-6 text-[#00205B] border-2 border-dashed border-[#0077C8]/50 rounded-t-xl">
+                {m.photo ? <div className="relative aspect-4/3 bg-white"><Image src={m.photo.src} alt={m.photo.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-contain" /></div> : DRAFTS && <div className="flex aspect-4/3 items-end bg-[#E6F1FA] p-6 text-[#00205B] border-2 border-dashed border-[#0077C8]/50 rounded-t-xl">
                   <p><span className="block text-sm">Photo needed</span><strong>Your own photo of {m.name}, or one the company allows in writing</strong></p>
-                </div>
+                </div>}
                 <div className="p-6">
                   <h3 className="text-2xl font-bold text-[#00205B]">{m.name}</h3>
                   <p className="mt-1 font-medium text-[#0077C8]">{m.maker} · {m.use}</p>

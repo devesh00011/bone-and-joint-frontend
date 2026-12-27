@@ -41,8 +41,6 @@ export default function AboutClient({ initialData = null }) {
 
     // ✅ Safe fallback values
     const description = aboutUsData?.description || "Loading content..."
-    const pc_image = aboutUsData?.pc_image || "/hospital-building.jpg"
-    const mobile_image = aboutUsData?.mobile_image || "/hospital-building.jpg"
 
     const points = aboutUsData?.points?.length
         ? aboutUsData.points
@@ -69,26 +67,16 @@ export default function AboutClient({ initialData = null }) {
 
                 {/* ================= HERO SECTION ================= */}
 
-                {/* PC IMAGE */}
-                <div className="hidden md:block relative w-full aspect-12/5 overflow-hidden shadow-lg rounded">
+                {/* The admin panel banner is not used: its "first in Western Rajasthan" line needs proof first. */}
+                <div className="relative w-full aspect-3/2 md:aspect-12/5 overflow-hidden">
                     <Image
-                        src={pc_image}
-                        alt="About Hospital"
+                        src="/our-hospital/ward-team.jpg"
+                        alt="Hospital staff at the ward desk, Bone & Joint Hospital, Jodhpur"
                         fill
-                        className="object-cover object-center"
+                        priority
+                        sizes="100vw"
+                        className="object-cover object-[50%_62%]"
                     />
-                </div>
-
-                {/* MOBILE IMAGE */}
-                <div className='p-5'>
-                    <div className="block md:hidden relative w-full h-[90vh] overflow-hidden shadow-lg rounded">
-                        <Image
-                            src={mobile_image}
-                            alt="About Hospital"
-                            fill
-                            className="object-cover object-center"
-                        />
-                    </div>
                 </div>
 
             </section>

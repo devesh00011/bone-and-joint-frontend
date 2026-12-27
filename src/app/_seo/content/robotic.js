@@ -6,16 +6,17 @@ export const KNEE_STEPS = [
   { title: 'Fit and check', text: 'The implant is fitted. The surgeon bends and straightens the knee to check its balance before closing.' },
 ]
 
+// photo: put the file in public/our-hospital/ and set { src, alt }. Use the hospital's own photo, or one the maker allows in writing.
 // confirmed: false keeps a machine off the live site until the hospital confirms it is installed.
 export const MACHINES = [
   {
-    name: 'CUVIS Joint', maker: 'Meril / Curexo', use: 'Knee replacement', confirmed: false,
+    name: 'CUVIS Joint', maker: 'Meril / Curexo', use: 'Knee replacement', confirmed: true, photo: null,
     text: 'A robotic arm that prepares the bone from a plan the surgeon has approved. The surgeon supervises and can stop it at any time.',
     source: { label: 'Meril: CUVIS Joint', url: 'https://www.merillife.com/our-products/orthopedics/cuvis-joint' },
   },
   {
-    name: 'VELYS', maker: 'Johnson & Johnson MedTech', use: 'Knee replacement', confirmed: false,
-    text: 'A robotic-assisted system used during knee replacement. For hip replacement, the VELYS hip system reads X-ray images taken in the theatre to check cup position and leg length. That is digital guidance, not a robotic arm.',
-    source: null,
+    name: 'VELYS', maker: 'Johnson & Johnson MedTech', use: 'Knee replacement', confirmed: true, photo: null,
+    text: 'A robotic-assisted system used during knee replacement. The surgeon guides it and makes every decision. VELYS also has a separate hip system, which uses X-ray images to check cup position and leg length. It is digital guidance, not a robotic arm.',
+    source: { label: 'Johnson & Johnson MedTech: VELYS knee and hip systems', url: 'https://www.jnj.com/media-center/press-releases/johnson-johnson-medtech-unveils-new-joint-reconstruction-solutions-at-2024-aahks-annual-meeting' },
   },
 ]

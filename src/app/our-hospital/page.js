@@ -10,8 +10,10 @@ const path = '/our-hospital'
 export const metadata = {
   ...buildMetadata({
     title: 'Our Hospital: Facilities & Infrastructure | Bone & Joint Hospital',
-    description: 'Photos of Bone & Joint Hospital, Pal Road, Jodhpur: see the building and facilities before your visit, and how to reach each area.',
+    description: 'Photos of Bone & Joint Hospital, Pal Road, Jodhpur: reception, OPD rooms, wards, X-ray and MRI area, pharmacy and dental room.',
     path,
+    image: '/our-hospital/reception-desk.jpg',
+    imageAlt: 'Reception desk at Bone & Joint Hospital, Jodhpur',
   }),
   ...(GALLERY_READY ? {} : { robots: { index: false, follow: true } }),
 }

@@ -10,7 +10,7 @@ import { buildMetadata } from "./_seo/site";
 import { getAbout } from "./_seo/liveData";
 import { Section, LinkCards, CtaBand } from "./_seo/components/Blocks";
 import { GUIDE_LINKS } from "./_seo/content/pages";
-import { GALLERY_READY } from "./_seo/content/hospitalPhotos";
+import { AREAS, GALLERY_READY } from "./_seo/content/hospitalPhotos";
 import { JOURNEY } from "./_seo/content/journey";
 
 export const revalidate = 600;
@@ -23,6 +23,8 @@ export const metadata = buildMetadata({
   image: "/hospital-building.jpg",
   imageAlt: "Bone & Joint Hospital building, Jodhpur",
 });
+
+const INSIDE = ["waiting-hall", "consultation-room", "ward", "pharmacy"].map((n) => AREAS.flatMap((a) => a.photos).find((p) => p.src.endsWith(`/${n}.jpg`))).filter(Boolean);
 
 const heading = "scroll-mt-28 text-3xl md:text-5xl font-bold leading-tight";
 const textLink = "inline-block py-2 font-semibold underline underline-offset-4 hover:no-underline";
@@ -62,18 +64,34 @@ export default async function Home() {
       <section aria-labelledby="hospital" className="bg-[#E6F1FA]">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-72 lg:min-h-[480px] overflow-hidden">
-            <Image src="/hospital-building.jpg" alt="Glass front of Bone & Joint Hospital, Jodhpur" fill sizes="(min-width:1024px) 50vw, 100vw" className="drift object-cover object-left-bottom" />
+            <Image src="/our-hospital/reception-desk.jpg" alt="Reception desk at Bone & Joint Hospital, Jodhpur" fill sizes="(min-width:1024px) 50vw, 100vw" className="drift object-cover object-[30%_50%]" />
           </div>
           <div className="self-center px-5 py-12 lg:p-16 max-w-2xl">
             <h2 id="hospital" className={`${heading} text-[#00205B]`}>About the Hospital</h2>
             {intro.map((p) => <p key={p} className="mt-5 text-gray-700 leading-relaxed">{p}</p>)}
             <div className="mt-5 flex flex-wrap gap-x-8 text-[#005FA3]">
-              {GALLERY_READY && <Link href="/our-hospital" className={textLink}>See inside the hospital</Link>}
               <Link href="/about" className={textLink}>More about us</Link>
             </div>
           </div>
         </div>
       </section>
+
+      {GALLERY_READY && (
+        <section aria-labelledby="inside" className="bg-white px-4 py-14 lg:py-20">
+          <div className="max-w-330 mx-auto">
+            <h2 id="inside" className={`${heading} text-[#00205B]`}>Look Inside Before You Visit</h2>
+            <ul className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+              {INSIDE.map((p) => (
+                <li key={p.src}>
+                  <span className="relative block aspect-4/5 overflow-hidden rounded-xl"><Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 320px, 50vw" className="object-cover" /></span>
+                  <span className="mt-2 block text-gray-700">{p.caption}</span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/our-hospital" className={`${textLink} mt-6 text-[#0077C8]`}>See all hospital photos</Link>
+          </div>
+        </section>
+      )}
 
       <Section id="guides" title="Patient Guides" subtitle="Plain answers to common questions about knee and spine problems.">
         <LinkCards more="Read guide →" links={GUIDE_LINKS.map((g) => ({ href: g.href, title: g.name, text: g.text }))} />

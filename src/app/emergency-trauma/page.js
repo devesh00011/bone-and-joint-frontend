@@ -1,4 +1,4 @@
-import InfoPage from '@/app/_seo/components/InfoPage'
+import InfoPage, { PagePhoto } from '@/app/_seo/components/InfoPage'
 import { Section, Paragraphs, CheckList, CardGrid, LinkCards, InlineLink } from '@/app/_seo/components/Blocks'
 import ContactDetails from '@/app/_seo/components/ContactDetails'
 import { buildMetadata } from '@/app/_seo/site'
@@ -33,6 +33,9 @@ export default function Page() {
         </p>
         <div className="max-w-xl"><ContactDetails /></div>
       </Section>
+
+      <PagePhoto src="/our-hospital/wheelchairs-stretcher.jpg" alt="Two wheelchairs and a stretcher trolley at the hospital" pos="50% 40%" />
+      <div className="h-10 bg-white" />
 
       <Section id="warning-signs" title="Warning Signs That Need Urgent Care" tone="gray">
         <CheckList items={[

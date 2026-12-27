@@ -11,7 +11,7 @@ export const metadata = buildMetadata({
 
 export default function Page() {
   return (
-    <InfoPage title="Your Surgery Journey" path="/surgery-journey" intro="What to expect with a planned knee or hip replacement, from the first visit to recovery at home." ctaTitle="Start With a Consultation">
+    <InfoPage title="Your Surgery Journey" path="/surgery-journey" photo={{ src: '/our-hospital/ward.jpg', alt: 'Patient ward with beds and blue privacy curtains', pos: '50% 60%' }} intro="What to expect with a planned knee or hip replacement, from the first visit to recovery at home." ctaTitle="Start With a Consultation">
       <Section id="steps" title="Seven Steps">
         <ol className="journey">
           {JOURNEY.map((s, i) => (

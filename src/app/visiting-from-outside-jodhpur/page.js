@@ -23,6 +23,7 @@ export default function Page() {
       title="Visiting from Outside Jodhpur"
       crumbName="Visiting from Outside"
       path="/visiting-from-outside-jodhpur"
+      photo={{ src: '/our-hospital/reception-desk.jpg', alt: 'Reception desk at Bone & Joint Hospital, Jodhpur', pos: '50% 35%' }}
       intro="If you are travelling from another part of Rajasthan or from another state, a little planning can save you a second trip. Here is how to prepare for a consultation or a planned operation."
       extraSchema={[faqSchema(faqs)]}
       ctaTitle="Call Before You Travel"

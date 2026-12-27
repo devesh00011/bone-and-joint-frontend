@@ -15,6 +15,7 @@ export default function Page() {
     <InfoPage
       title="Patient Information"
       path="/patient-information"
+      photo={{ src: '/our-hospital/consultation-room.jpg', alt: 'Consultation room with a desk, examination couch and X-ray viewing screen' }}
       intro="A little preparation helps you get the most from your orthopaedic consultation. Use this guide to plan your visit, gather your documents and note down your questions."
       ctaTitle="Ready to Book Your Visit?"
     >
