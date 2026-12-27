@@ -10,13 +10,21 @@ export const KNEE_STEPS = [
 // confirmed: false keeps a machine off the live site until the hospital confirms it is installed.
 export const MACHINES = [
   {
-    name: 'CUVIS Joint', maker: 'Meril / Curexo', use: 'Knee replacement', confirmed: true, photo: null,
+    name: 'CUVIS Joint', joint: 'knee', maker: 'Meril / Curexo', use: 'Knee replacement', confirmed: true,
+    photo: { src: '/our-hospital/cuvis-joint.jpg', alt: 'CUVIS Joint robotic arm with its camera and screen unit' },
     text: 'A robotic arm that prepares the bone from a plan the surgeon has approved. The surgeon supervises and can stop it at any time.',
     source: { label: 'Meril: CUVIS Joint', url: 'https://www.merillife.com/our-products/orthopedics/cuvis-joint' },
   },
   {
-    name: 'VELYS', maker: 'Johnson & Johnson MedTech', use: 'Knee replacement', confirmed: true, photo: null,
-    text: 'A robotic-assisted system used during knee replacement. The surgeon guides it and makes every decision. VELYS also has a separate hip system, which uses X-ray images to check cup position and leg length. It is digital guidance, not a robotic arm.',
+    name: 'VELYS', joint: 'knee', maker: 'Johnson & Johnson MedTech', use: 'Knee replacement', confirmed: true,
+    photo: { src: '/our-hospital/velys-knee.jpg', alt: 'VELYS robotic-assisted knee system with its camera and screen units' },
+    text: 'A robotic-assisted system used during knee replacement. The surgeon guides it and makes every decision.',
+    source: { label: 'Johnson & Johnson MedTech: VELYS knee and hip systems', url: 'https://www.jnj.com/media-center/press-releases/johnson-johnson-medtech-unveils-new-joint-reconstruction-solutions-at-2024-aahks-annual-meeting' },
+  },
+  {
+    name: 'VELYS Hip Navigation', joint: 'hip', maker: 'Johnson & Johnson MedTech', use: 'Guidance for hip replacement', confirmed: false,
+    photo: { src: '/our-hospital/velys-hip.jpg', alt: 'VELYS Hip Navigation screen showing a sample hip X-ray plan' },
+    text: 'Uses X-ray images to help the surgeon check cup position and leg length. It is digital guidance, not a robotic arm.',
     source: { label: 'Johnson & Johnson MedTech: VELYS knee and hip systems', url: 'https://www.jnj.com/media-center/press-releases/johnson-johnson-medtech-unveils-new-joint-reconstruction-solutions-at-2024-aahks-annual-meeting' },
   },
 ]

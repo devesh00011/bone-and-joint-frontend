@@ -3,6 +3,7 @@ import Image from 'next/image'
 import PageHero from './PageHero'
 import JsonLd from './JsonLd'
 import { Section, Paragraphs, CheckList, CardGrid, FaqList, LinkCards, CtaBand, InlineLink, Sources } from './Blocks'
+import MachineCards, { machinesFor } from './MachineCards'
 import TreatmentDoctors from './TreatmentDoctors'
 import { breadcrumbSchema, faqSchema, procedureSchema } from '../site'
 import { TREATMENTS, treatmentHref } from '../content/treatments'
@@ -10,6 +11,7 @@ import { TREATMENTS, treatmentHref } from '../content/treatments'
 export default function TreatmentPage({ slug }) {
   const t = TREATMENTS[slug]
   const carePathway = ['arthroscopy-sports-injury', 'spine-surgery', 'fracture-trauma-care', 'pediatric-orthopedics'].includes(slug)
+  const machines = { 'robotic-knee-replacement': machinesFor('knee'), 'robotic-hip-replacement': machinesFor('hip') }[slug] || []
   const path = `/treatments/${slug}`
   const crumbs = [
     { name: 'Home', href: '/' },
@@ -69,6 +71,13 @@ export default function TreatmentPage({ slug }) {
           ))}
         </ol>
       </Section>
+
+      {machines.length > 0 && (
+        <Section id="equipment" title="The Equipment" tone="gray">
+          <MachineCards machines={machines} />
+          <p className="mt-8 text-gray-600"><InlineLink href="/robotic-surgery">See how it works, step by step</InlineLink></p>
+        </Section>
+      )}
 
       <Section id="benefits" title={carePathway ? 'Aims of Treatment' : 'Potential Benefits'} subtitle="Every patient is different. Your orthopaedic surgeon will explain the benefits and risks that apply to your situation." tone="blue">
         <CardGrid cards={t.benefits} />
