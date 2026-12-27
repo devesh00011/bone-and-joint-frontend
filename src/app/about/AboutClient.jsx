@@ -70,7 +70,7 @@ export default function AboutClient({ initialData = null }) {
                 {/* ================= HERO SECTION ================= */}
 
                 {/* PC IMAGE */}
-                <div className="hidden md:block relative w-full h-[80vh] overflow-hidden shadow-lg rounded">
+                <div className="hidden md:block relative w-full aspect-12/5 overflow-hidden shadow-lg rounded">
                     <Image
                         src={pc_image}
                         alt="About Hospital"
@@ -81,7 +81,7 @@ export default function AboutClient({ initialData = null }) {
 
                 {/* MOBILE IMAGE */}
                 <div className='p-5'>
-                    <div className="block md:hidden relative w-full sm:h-[150vh] h-[90vh] overflow-hidden shadow-lg rounded">
+                    <div className="block md:hidden relative w-full h-[90vh] overflow-hidden shadow-lg rounded">
                         <Image
                             src={mobile_image}
                             alt="About Hospital"
@@ -93,15 +93,15 @@ export default function AboutClient({ initialData = null }) {
 
             </section>
 
-            <div className="lg:py-24 py-12 bg-linear-to-b from-white to-[#f0f9ff] border-b-6 border-cyan-600">
+            <div className="lg:py-24 py-12 bg-linear-to-b from-white to-[#f0f9ff] border-b-6 border-[#FFB81C]">
                 <div className="max-w-[1320] mx-auto lg:px-0 px-4 w-full">
 
                     {/* Title */}
                     <h1 className="text-4xl md:text-5xl font-extrabold text-gray-800">
-                        About <span className="text-[#00B4D8]">Us</span>
+                        About <span className="text-[#0077C8]">Us</span>
                     </h1>
 
-                    <div className="w-24 h-[4] bg-[#00B4D8] mt-4 rounded-full"></div>
+                    <div className="w-24 h-[4] bg-[#0077C8] mt-4 rounded-full"></div>
 
                     {/* Content Box */}
                     <div className="mt-8 bg-white shadow-md rounded-2xl p-6 md:p-10 border border-gray-100">
@@ -117,13 +117,13 @@ export default function AboutClient({ initialData = null }) {
 
                         <button
                             onClick={() => setAppointmentModel(true)}
-                            className='bg-[#00B4D8] text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300'
+                            className='bg-[#0077C8] text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300'
                         >
                             Book Appointment
                         </button>
 
                         <Link href={`tel:${MobileNumber}`}>
-                            <button className='border-2 border-[#00B4D8] text-[#00B4D8] px-8 py-4 rounded-full font-semibold hover:bg-[#00B4D8] hover:text-white transition-all duration-300'>
+                            <button className='border-2 border-[#0077C8] text-[#0077C8] px-8 py-4 rounded-full font-semibold hover:bg-[#0077C8] hover:text-white transition-all duration-300'>
                                 Contact Us
                             </button>
                         </Link>
@@ -150,7 +150,7 @@ export default function AboutClient({ initialData = null }) {
 
                                 <div
                                     key={index}
-                                    className="bg-[#0B1C2D] cursor-pointer shadow-lg text-white p-6 rounded-b-xl group-hover:bg-[#007288] transition"
+                                    className="bg-[#00205B] cursor-pointer shadow-lg text-white p-6 rounded-b-xl group-hover:bg-[#005FA3] transition"
                                 >
                                     {service.service_name}
 
@@ -167,7 +167,7 @@ export default function AboutClient({ initialData = null }) {
             </section>
 
 
-            <section className='w-full bg-[#f0f9ff] border-y-6 border-cyan-700'>
+            <section className='w-full bg-[#f0f9ff] border-y-6 border-[#FFB81C]'>
                 <div className="max-w-[1320] mx-auto px-6 lg:py-24 py-12">
 
                     <h3 className="lg:text-5xl text-4xl font-extrabold text-gray-800 text-center mb-4">
@@ -190,7 +190,7 @@ export default function AboutClient({ initialData = null }) {
                                 className="group relative bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-gray-100"
                             >
                                 {/* Glow effect */}
-                                <div className="absolute inset-0 rounded-2xl bg-linear-to-r from-[#00B4D8]/20 to-cyan-300/10 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                                <div className="absolute inset-0 rounded-2xl bg-linear-to-r from-[#0077C8]/20 to-[#FFB81C]/10 opacity-0 group-hover:opacity-100 transition duration-300"></div>
 
                                 {/* Content */}
                                 <div className="relative z-10 flex flex-col items-center">
@@ -199,7 +199,7 @@ export default function AboutClient({ initialData = null }) {
                                         {item.icon}
                                     </div>
 
-                                    <h4 className="text-4xl font-extrabold text-[#00B4D8] group-hover:text-cyan-600 transition">
+                                    <h4 className="text-4xl font-extrabold text-[#0077C8] group-hover:text-[#FFB81C] transition">
                                         {item.number}
                                     </h4>
 
@@ -208,7 +208,7 @@ export default function AboutClient({ initialData = null }) {
                                     </p>
 
                                     {/* Animated underline */}
-                                    <div className="w-0 group-hover:w-12 h-[2] bg-[#00B4D8] mt-3 transition-all duration-300"></div>
+                                    <div className="w-0 group-hover:w-12 h-[2] bg-[#0077C8] mt-3 transition-all duration-300"></div>
 
                                 </div>
                             </div>
@@ -246,12 +246,12 @@ export default function AboutClient({ initialData = null }) {
                                     <h4 className="text-xl font-bold text-gray-800">
                                         {item.name}
                                     </h4>
-                                    <p className="text-[#00B4D8] mt-2 text-lg">
+                                    <p className="text-[#0077C8] mt-2 text-lg">
                                         {item.primary_specialization}
                                     </p>
 
                                     <Link href={`/doctors/${item.slug}`}>
-                                        <p className='w-full py-2 text-center bg-[#00B4D8] hover:bg-cyan-900 duration-200 text-white rounded-lg my-2'>View Details</p>
+                                        <p className='w-full py-2 text-center bg-[#0077C8] hover:bg-[#005FA3] duration-200 text-white rounded-lg my-2'>View Details</p>
                                     </Link>
                                 </div>
                             ))}
@@ -262,7 +262,7 @@ export default function AboutClient({ initialData = null }) {
                             <div className="text-center mt-10">
                                 <Link
                                     href="/doctors"
-                                    className="bg-[#0B1C2D] px-20 text-white w-[500] py-3 rounded-full hover:bg-[#00B4D8] transition"
+                                    className="bg-[#00205B] px-20 text-white w-[500] py-3 rounded-full hover:bg-[#0077C8] transition"
                                 >
                                     View All Doctors
                                 </Link>
@@ -277,7 +277,7 @@ export default function AboutClient({ initialData = null }) {
 
 
 
-            <section className="bg-linear-to-r from-[#274a6d] to-gray-950 border-t-8 border-cyan-400 py-16 text-center">
+            <section className="bg-linear-to-r from-[#00205B] to-[#001640] border-t-8 border-[#FFB81C] py-16 text-center">
                 <div className="max-w-[900] mx-auto px-6">
                     <h2 className="text-4xl font-bold mb-6 text-white">
                         Ready to Book Your Appointment?
@@ -287,7 +287,7 @@ export default function AboutClient({ initialData = null }) {
                         OPD: Monday to Saturday, 11:00 AM – 2:00 PM.
                     </p>
 
-                    <button onClick={() => setAppointmentModel(true)} className="bg-white text-[#0B1C2D] px-10 py-4 rounded-full font-semibold hover:bg-gray-200 cursor-pointer transition shadow-xl">
+                    <button onClick={() => setAppointmentModel(true)} className="bg-white text-[#00205B] px-10 py-4 rounded-full font-semibold hover:bg-gray-200 cursor-pointer transition shadow-xl">
                         Schedule Appointment
                     </button>
                 </div>

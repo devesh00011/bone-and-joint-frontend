@@ -33,7 +33,7 @@ export default function TreatmentPage({ slug }) {
             <Paragraphs items={t.overview} />
 
           </div>
-          <div className="border-l-2 border-[#00B4D8] pl-6">
+          <div className="border-l-2 border-[#0077C8] pl-6">
             <h3 className="text-xl font-semibold text-gray-800 mb-4">Who may benefit from evaluation</h3>
             <CheckList items={t.whoBenefits} columns={1} />
             {t.image && <div className="mt-6 rounded-lg overflow-hidden">
@@ -58,7 +58,7 @@ export default function TreatmentPage({ slug }) {
         <ol className={carePathway ? 'grid md:grid-cols-2 gap-6' : 'max-w-4xl space-y-6'}>
           {t.procedure.map((step, i) => (
             <li key={i} className={carePathway ? 'bg-white rounded-lg p-6 border border-gray-200 flex gap-4' : 'border-b border-gray-200 pb-6 flex gap-4'}>
-              <span aria-hidden="true" className="shrink-0 w-10 h-10 rounded-full bg-[#00B4D8] text-white font-bold flex items-center justify-center">
+              <span aria-hidden="true" className="shrink-0 w-10 h-10 rounded-full bg-[#0077C8] text-white font-bold flex items-center justify-center">
                 {i + 1}
               </span>
               <div>

@@ -104,7 +104,7 @@ export default function BookAppointMentModel({ appointmentModel, setAppointmentM
 
                 <div className='flex items-center justify-between py-3'>
                     <Link href="/">
-                        <p className="text-2xl font-extrabold text-cyan-500">
+                        <p className="text-2xl font-extrabold text-[#0077C8]">
                             Bone and Joint Hospital
                         </p>
                     </Link>
@@ -240,7 +240,7 @@ export default function BookAppointMentModel({ appointmentModel, setAppointmentM
                             {/* Preview / Trust Image */}
                             {paymentMethod == 'cash' &&
                                 <>
-                                    <p className='text-md my-6 font-semibold text-[#005663]'>Upload the payment proof for confirm your appointment</p>
+                                    <p className='text-md my-6 font-semibold text-[#005FA3]'>Upload the payment proof for confirm your appointment</p>
                                     <div className="relative mt-5 w-[200] h-[140] rounded-xl overflow-hidden border border-gray-200">
                                         <Image
                                             required
@@ -275,12 +275,12 @@ export default function BookAppointMentModel({ appointmentModel, setAppointmentM
                     <div>
                         <div className="text-gray-900 group font-bold text-3xl">
                             Select Doctor
-                            <div className='w-[40] mt-1 h-[5] group-hover:w-[70] duration-200 bg-[#00B4D8] rounded-full'></div>
+                            <div className='w-[40] mt-1 h-[5] group-hover:w-[70] duration-200 bg-[#0077C8] rounded-full'></div>
                         </div>
-                        <p className='my-2 font-semibold text-xl text-gray-800 border border-gray-300 p-3 '><span className='text-[#005c6e] font-bold'>Timing</span> - Mon to Sat, 11:00 AM to 2:00 PM</p>
+                        <p className='my-2 font-semibold text-xl text-gray-800 border border-gray-300 p-3 '><span className='text-[#005FA3] font-bold'>Timing</span> - Mon to Sat, 11:00 AM to 2:00 PM</p>
                         {allDoctors.map((item, index) => {
                             return (
-                                <div key={index} onClick={() => setSelectedDoctor(item)} className={`border-gray-300 py-4 hover:bg-[#0b1c2d] hover:text-white  duration-300 capitalize px-6 cursor-pointer border rounded-xl my-4 group flex items-center justify-between`}>
+                                <div key={index} onClick={() => setSelectedDoctor(item)} className={`border-gray-300 py-4 hover:bg-[#00205B] hover:text-white  duration-300 capitalize px-6 cursor-pointer border rounded-xl my-4 group flex items-center justify-between`}>
                                     <div>
                                         <p className={``}>{item.name}</p>
                                         <p className='text-gray-500 text-sm group-hover:text-white'>{item.primary_specialization}</p>

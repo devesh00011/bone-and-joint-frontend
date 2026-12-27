@@ -42,7 +42,7 @@ export default async function GuidePage({ params }) {
           {s.table && (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[520px] text-left text-gray-600 bg-white border border-gray-200">
-                <thead className="bg-[#0B1C2D] text-white">
+                <thead className="bg-[#00205B] text-white">
                   <tr>{s.table.head.map((h, j) => <th key={j} scope="col" className="p-3 font-semibold">{h}</th>)}</tr>
                 </thead>
                 <tbody>
@@ -62,7 +62,7 @@ export default async function GuidePage({ params }) {
       <Section id="next" title="Read Next">
         <ul className="space-y-2">
           {g.links.map(([href, name]) => (
-            <li key={href}><Link href={href} className="text-[#007D96] font-semibold underline underline-offset-4 hover:no-underline">{name}</Link></li>
+            <li key={href}><Link href={href} className="text-[#0077C8] font-semibold underline underline-offset-4 hover:no-underline">{name}</Link></li>
           ))}
         </ul>
         <div className="mt-10"><Sources items={g.sources} /></div>

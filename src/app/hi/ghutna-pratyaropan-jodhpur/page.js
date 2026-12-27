@@ -89,7 +89,7 @@ export default function Page() {
         <Section id="contact" title="पता और संपर्क">
           <div className="text-gray-700 space-y-2">
             <p>15 केशव नगर, सम्राट अशोक उद्यान के सामने, पाल रोड, जोधपुर, राजस्थान</p>
-            <p>फ़ोन: <a href="tel:+919216080071" className="text-[#007D96] font-semibold underline">+91 92160 80071</a>, <a href="tel:02912110000" className="text-[#007D96] font-semibold underline">0291-2110000</a></p>
+            <p>फ़ोन: <a href="tel:+919216080071" className="text-[#0077C8] font-semibold underline">+91 92160 80071</a>, <a href="tel:02912110000" className="text-[#0077C8] font-semibold underline">0291-2110000</a></p>
             <p>OPD: सोमवार से शनिवार, सुबह 11:00 से दोपहर 2:00 बजे</p>
             <p className="text-sm pt-4">यह सामान्य जानकारी है और डॉक्टर की सलाह की जगह नहीं ले सकती।</p>
           </div>

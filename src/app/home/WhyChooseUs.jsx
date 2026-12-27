@@ -46,7 +46,7 @@ export default function WhyChooseUs() {
                         Our Hospital at a Glance
                     </h2>
 
-                    <div className="w-16 h-1 bg-[#00B4D8] lg:mx-0 mx-auto mt-4 rounded-full" />
+                    <div className="w-16 h-1 bg-[#0077C8] lg:mx-0 mx-auto mt-4 rounded-full" />
 
                     <p className="mt-5 text-gray-600 text-sm md:text-base">
                         Providing orthopaedic services with clinical experience,
@@ -99,7 +99,7 @@ function CounterCard({ value, suffix, label, isText, start }) {
 
     return (
         <div className="
-            relative bg-[#0b1c2d] backdrop-blur
+            relative bg-[#00205B] backdrop-blur
             border border-gray-100
             lg:rounded-3xl rounded-xl px-6 lg:py-12 py-5
             text-center

@@ -9,7 +9,7 @@ export default function ServiceClient() {
     const servicesData = useSelector((store) => store.service)
 
     return (
-        <div className="min-h-screen shadow-2xl bg-[#001d38] py-16">
+        <div className="min-h-screen shadow-2xl bg-[#00205B] py-16">
 
             <div className="max-w-[1320] mx-auto 2xl:px-0 px-4">
                 {/* Heading */}
@@ -42,7 +42,7 @@ export default function ServiceClient() {
                             className="bg-white/85 hover:bg-white rounded-lg p-6 shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer border border-gray-100 hover:-translate-y-4"
                         >
                             <Image src={service.service_image} alt={service.service_name} width={640} height={360} sizes="(min-width: 768px) 33vw, 100vw" className="rounded-xl hover:brightness-105 object-cover h-[180] w-full mb-3" />
-                            <h2 className="mb-4 text-xl text-[#00B4D8] font-bold">
+                            <h2 className="mb-4 text-xl text-[#0077C8] font-bold">
                                 <Link href={`/treatments/${service.service_slug}`}>{service.service_name}</Link>
                             </h2>
 
@@ -54,7 +54,7 @@ export default function ServiceClient() {
                                 {service.full_details}
                             </p> */}
 
-                            <Link href={`/treatments/${service.service_slug}`}><button className="mt-4 text-md font-medium bg-[#00B4D8]  hover:bg-blue-600 text-white  px-3 py-1.5 cursor-pointer hover:rounded-3xl duration-300">
+                            <Link href={`/treatments/${service.service_slug}`}><button className="mt-4 text-md font-medium bg-[#0077C8]  hover:bg-blue-600 text-white  px-3 py-1.5 cursor-pointer hover:rounded-3xl duration-300">
                                 View Details →
                             </button></Link>
                         </div>

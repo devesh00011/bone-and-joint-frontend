@@ -28,18 +28,18 @@ export default function ServiceSlugClient() {
 
             <BookAppointMentModel appointmentModel={appointmentModel} setAppointmentModel={setAppointmentModel} />
             <section className='w-full h-fit'>
-                <div className='w-full h-full bg-[#0B1C2D] relative'>
+                <div className='w-full h-full bg-[#00205B] relative'>
                     {/* <Image alt={service_slug} fill quality={75} className='lg:block hidden w-full h-full absolute top-0 left-0 z-10 ' src={'/banner.jpg'} /> */}
                     <div className='w-full h-full absolute top-0 left-0 bg-linear-to-r from-black/90 via-black/80 to-transparent z-30' ></div>
                     <div className='max-w-[1320] mx-auto lg:py-28 py-24 lg:px-0 px-4 text-white z-40 relative'>
 
                         {/* Breadcrumb */}
                         <p className="text-md text-gray-300 mb-10">
-                            <Link href={'/'}><span className="hover:text-[#00B4D8] cursor-pointer transition">
+                            <Link href={'/'}><span className="hover:text-[#FFB81C] cursor-pointer transition">
                                 Home
                             </span></Link>
                             {" > "}
-                            <Link href={`/treatments`}><span className="hover:text-[#00B4D8] cursor-pointer transition">
+                            <Link href={`/treatments`}><span className="hover:text-[#FFB81C] cursor-pointer transition">
                                 Treatments
                             </span></Link>
                             {" > "}
@@ -66,12 +66,12 @@ export default function ServiceSlugClient() {
 
                         {/* CTA Buttons */}
                         <div className='flex flex-wrap gap-4'>
-                            <button onClick={() => setAppointmentModel(true)} className='px-6 py-3 bg-[#00B4D8] hover:bg-blue-700 transition rounded-full font-semibold'>
+                            <button onClick={() => setAppointmentModel(true)} className='px-6 py-3 bg-[#0077C8] hover:bg-blue-700 transition rounded-full font-semibold'>
                                 Book Appointment
                             </button>
 
                             <Link href={`tel:${MobileNumber}`}>
-                                <button className='px-6 py-3 cursor-pointer border border-white hover:bg-white hover:text-[#0B1C2D] transition rounded-full font-semibold'>
+                                <button className='px-6 py-3 cursor-pointer border border-white hover:bg-white hover:text-[#00205B] transition rounded-full font-semibold'>
                                     Call Now
                                 </button></Link>
                         </div>
@@ -90,7 +90,7 @@ export default function ServiceSlugClient() {
                             All Services
                         </h2>
 
-                        <div className="w-20 h-1 bg-[#00B4D8] mt-4 rounded-full mx-auto lg:mx-0" />
+                        <div className="w-20 h-1 bg-[#0077C8] mt-4 rounded-full mx-auto lg:mx-0" />
 
                         <p className="mt-5 text-gray-600 max-w-xl text-center lg:text-left mx-auto lg:mx-0">
                             Treatments available at Bone &amp; Joint Hospital, Jodhpur
@@ -105,7 +105,7 @@ export default function ServiceSlugClient() {
                             {servicesData.map((item, index) => (
                                 <Link href={`/treatments/${item.service_slug}`} key={index}><li
                                     key={index}
-                                    className="border-l-[3px] border-[#00B4D8] my-10 py-3 cursor-pointer px-4 text-gray-700 font-medium hover:text-[#00B4D8] hover:bg-white hover:shadow-sm transition"
+                                    className="border-l-[3px] border-[#0077C8] my-10 py-3 cursor-pointer px-4 text-gray-700 font-medium hover:text-[#0077C8] hover:bg-white hover:shadow-sm transition"
                                 >
                                     {item.service_name}
                                 </li></Link>
@@ -126,7 +126,7 @@ export default function ServiceSlugClient() {
                             />
 
                             <div className="p-6">
-                                <h3 className="text-3xl capitalize font-bold text-[#00B4D8] mb-4">
+                                <h3 className="text-3xl capitalize font-bold text-[#0077C8] mb-4">
                                     {service_name}
                                 </h3>
 
@@ -142,7 +142,7 @@ export default function ServiceSlugClient() {
                                     {key_benefits?.map((item, index) => {
                                         return (
                                             <li key={index} className="flex items-start gap-2">
-                                                <span className="text-[#00B4D8]">✔</span>
+                                                <span className="text-[#0077C8]">✔</span>
                                                 {item}
                                             </li>
                                         )

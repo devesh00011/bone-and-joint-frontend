@@ -4,10 +4,10 @@ export default function Loading() {
             <div className="flex flex-col items-center gap-4">
 
                 {/* Blue Spinner */}
-                <div className="w-16 h-16 border-4 border-blue-200 border-t-[#00B4D8] rounded-full animate-spin"></div>
+                <div className="w-16 h-16 border-4 border-blue-200 border-t-[#0077C8] rounded-full animate-spin"></div>
 
                 {/* Loading Text */}
-                <p className="text-[#00B4D8] font-semibold text-lg tracking-wide">
+                <p className="text-[#0077C8] font-semibold text-lg tracking-wide">
                     Loading...
                 </p>
 

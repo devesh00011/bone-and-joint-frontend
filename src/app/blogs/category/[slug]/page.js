@@ -58,7 +58,7 @@ export default async function BlogPage({ params }) {
                     <nav aria-label='Breadcrumb' className='text-sm text-gray-600 mb-3'>
                         <Link href='/' className='hover:underline'>Home</Link> › <Link href='/blogs' className='hover:underline'>Blogs</Link>
                     </nav>
-                    <h1 className='lg:text-3xl text-2xl my-2 font-semibold text-[#007D96]'>{title}</h1>
+                    <h1 className='lg:text-3xl text-2xl my-2 font-semibold text-[#0077C8]'>{title}</h1>
                     <p className='text-sm text-gray-600'>By {clean(blog.blog_author_name)} · {date} · {blog.blog_read_time} min read</p>
                     <p className='mt-4 text-gray-700 leading-relaxed whitespace-pre-line'>{blog.blog_full_description?.trim()}</p>
                 </div>
@@ -76,7 +76,7 @@ export default async function BlogPage({ params }) {
                                     <p className='mt-2 whitespace-pre-line leading-relaxed text-gray-700'>{s.section_full_description?.trim()}</p>
                                     {lists.map((x, i) => (
                                         <div key={i}>
-                                            {x.title && <h3 className='my-3 text-lg font-semibold text-[#007D96]'>{x.title}</h3>}
+                                            {x.title && <h3 className='my-3 text-lg font-semibold text-[#0077C8]'>{x.title}</h3>}
                                             <ul className='list-disc pl-5 space-y-1 text-gray-800'>
                                                 {x.points.map((p, j) => <li key={j}>{p}</li>)}
                                             </ul>

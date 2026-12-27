@@ -1,6 +1,7 @@
 // Served at /sitemap.xml. Treatments and doctors come from the admin panel lists.
 import { SITE_URL } from './_seo/site'
 import { FIXED_PAGES, GUIDE_LINKS, HINDI_PAGE } from './_seo/content/pages'
+import { GALLERY_READY } from './_seo/content/hospitalPhotos'
 import { getBlogs, getDoctors, getServices } from './_seo/liveData'
 
 export const revalidate = 600
@@ -12,7 +13,8 @@ export default async function sitemap() {
   const pages = [
     '', '/about', '/treatments', '/doctors', '/contact-us',
     ...FIXED_PAGES.map((p) => `/treatments/${p.slug}`),
-    '/guides', ...GUIDE_LINKS.map((g) => g.href), HINDI_PAGE, '/visiting-from-outside-jodhpur', '/blogs',
+    '/guides', ...GUIDE_LINKS.map((g) => g.href), HINDI_PAGE, '/visiting-from-outside-jodhpur', '/blogs', '/robotic-surgery', '/surgery-journey',
+    ...(GALLERY_READY ? ['/our-hospital'] : []),
     '/insurance-cashless', '/emergency-trauma', '/patient-information', '/faq',
     '/privacy-policy', '/terms-and-conditions', '/medical-disclaimer',
   ]

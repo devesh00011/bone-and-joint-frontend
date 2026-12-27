@@ -1,11 +1,11 @@
 export default function DoctorNotFound() {
     return (
-        <div className="min-h-[90vh] bg-linear-to-b from-[#0B2436] to-[#061520] text-white flex items-center justify-center px-6">
+        <div className="min-h-[90vh] bg-linear-to-b from-[#00205B] to-[#00205B] text-white flex items-center justify-center px-6">
 
             <div className="max-w-[900] w-full text-center">
 
                 {/* Icon Circle */}
-                <div className="mx-auto mb-8 w-28 h-28 rounded-full bg-[#0B1C2D] border-4 border-[#00B4D8] flex items-center justify-center shadow-xl">
+                <div className="mx-auto mb-8 w-28 h-28 rounded-full bg-[#00205B] border-4 border-[#0077C8] flex items-center justify-center shadow-xl">
                     <span className="text-5xl">🩺</span>
                 </div>
 
@@ -20,7 +20,7 @@ export default function DoctorNotFound() {
                 </p>
 
                 {/* Info Card */}
-                <div className="bg-[#0B1C2D] rounded-2xl p-8 shadow-2xl border border-[#12344d] mb-10">
+                <div className="bg-[#00205B] rounded-2xl p-8 shadow-2xl border border-[#00205B] mb-10">
                     <p className="text-gray-400 leading-relaxed">
                         Please check the URL or explore our list of doctors.
                     </p>
@@ -31,14 +31,14 @@ export default function DoctorNotFound() {
 
                     <a
                         href="/doctors"
-                        className="bg-linear-to-r from-[#00B4D8] to-[#006275] px-8 py-4 rounded-full font-semibold hover:opacity-90 transition shadow-lg"
+                        className="bg-linear-to-r from-[#0077C8] to-[#005FA3] px-8 py-4 rounded-full font-semibold hover:opacity-90 transition shadow-lg"
                     >
                         View All Doctors
                     </a>
 
                     <a
                         href="/"
-                        className="border border-white px-8 py-4 rounded-full hover:bg-white hover:text-[#0B1C2D] transition"
+                        className="border border-white px-8 py-4 rounded-full hover:bg-white hover:text-[#00205B] transition"
                     >
                         Back to Home
                     </a>

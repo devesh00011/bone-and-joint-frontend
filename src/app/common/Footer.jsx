@@ -13,7 +13,7 @@ export default function Footer() {
     const servicesData = useSelector((store) => store.service)
     const doctorsData = useSelector((store) => store.doctor)
     return (
-        <footer className="bg-[#0b1c2d] text-gray-300 lg:px-6 px-4">
+        <footer className="bg-[#00205B] text-gray-300 lg:px-6 px-4">
 
             <BookAppointMentModel />
 
@@ -52,40 +52,40 @@ export default function Footer() {
                         </h4>
                         <ul className="space-y-3 text-sm">
                             <li>
-                                <Link href="/" className="hover:text-[#00B4D8] duration-200">
+                                <Link href="/" className="hover:text-[#FFB81C] duration-200">
                                     Home
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/doctors" className="hover:text-[#00B4D8] duration-200">
+                                <Link href="/doctors" className="hover:text-[#FFB81C] duration-200">
                                     Doctors
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/treatments" className="hover:text-[#00B4D8] duration-200">
+                                <Link href="/treatments" className="hover:text-[#FFB81C] duration-200">
                                     Our Treatments
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/about" className="hover:text-[#00B4D8] duration-200">
+                                <Link href="/about" className="hover:text-[#FFB81C] duration-200">
                                     About Us
                                 </Link>
                             </li>
 
                             <li>
-                                <Link href="/blogs" className="hover:text-[#00B4D8] duration-200">
+                                <Link href="/blogs" className="hover:text-[#FFB81C] duration-200">
                                     Blogs
                                 </Link>
                             </li>
 
                             <li>
-                                <Link href="/contact-us" className="hover:text-[#00B4D8] duration-200">
+                                <Link href="/contact-us" className="hover:text-[#FFB81C] duration-200">
                                     Contact Us
                                 </Link>
                             </li>
                             {HELP_LINKS.map(({ href, name }) => (
                                 <li key={href}>
-                                    <Link href={href} className="hover:text-[#00B4D8] duration-200">{name}</Link>
+                                    <Link href={href} className="hover:text-[#FFB81C] duration-200">{name}</Link>
                                 </li>
                             ))}
                         </ul>
@@ -99,7 +99,7 @@ export default function Footer() {
                         <ul className="space-y-3 text-sm text-gray-300">
                             {doctorsData.map((item, index) => {
                                 return (
-                                    <Link key={index} className='' href={`/doctors/${item.slug}`}><li className='cursor-pointer py-1 hover:text-cyan-500 duration-100'>{item.name}</li></Link>
+                                    <Link key={index} className='' href={`/doctors/${item.slug}`}><li className='cursor-pointer py-1 hover:text-[#FFB81C] duration-100'>{item.name}</li></Link>
                                 )
                             })}
                         </ul>
@@ -112,11 +112,11 @@ export default function Footer() {
                         </h4>
                         <ul className="space-y-3 text-sm text-gray-300">
                             {FIXED_PAGES.map(({ slug, name }) => (
-                                <Link key={slug} href={`/treatments/${slug}`}><li className='cursor-pointer py-1 hover:text-cyan-500 duration-100'>{name}</li></Link>
+                                <Link key={slug} href={`/treatments/${slug}`}><li className='cursor-pointer py-1 hover:text-[#FFB81C] duration-100'>{name}</li></Link>
                             ))}
                             {servicesData.map((item, index) => {
                                 return (
-                                    <Link key={index} className='' href={`/treatments/${item.service_slug}`}><li className='cursor-pointer py-1 hover:text-cyan-500 duration-100'>{item.service_name}</li></Link>
+                                    <Link key={index} className='' href={`/treatments/${item.service_slug}`}><li className='cursor-pointer py-1 hover:text-[#FFB81C] duration-100'>{item.service_name}</li></Link>
                                 )
                             })}
                         </ul>
@@ -129,25 +129,25 @@ export default function Footer() {
                         </h4>
 
                         <div className="space-y-4 text-sm ">
-                            <Link href={`https://www.google.com/maps/place/BONE+AND+JOINT+HOSPITAL+AND+RESEARCH+CENTRE/@26.2501936,72.9763682,17z/data=!3m1!4b1!4m6!3m5!1s0x39418f94213c7c3d:0xc6dbd348d6596fc7!8m2!3d26.2501888!4d72.9789431!16s%2Fg%2F11yv0v5krv?entry=tts&g_ep=EgoyMDI2MDQxNS4wIPu8ASoASAFQAw%3D%3D&skid=96367be6-b1d8-4554-a3e7-a159b6177d48`}><p className="flex items-start gap-3 mt-3 hover:text-cyan-600 duration-100">
-                                <FaMapMarkerAlt className="text-[#00B4D8] text-md mt-1" />
+                            <Link href={`https://www.google.com/maps/place/BONE+AND+JOINT+HOSPITAL+AND+RESEARCH+CENTRE/@26.2501936,72.9763682,17z/data=!3m1!4b1!4m6!3m5!1s0x39418f94213c7c3d:0xc6dbd348d6596fc7!8m2!3d26.2501888!4d72.9789431!16s%2Fg%2F11yv0v5krv?entry=tts&g_ep=EgoyMDI2MDQxNS4wIPu8ASoASAFQAw%3D%3D&skid=96367be6-b1d8-4554-a3e7-a159b6177d48`}><p className="flex items-start gap-3 mt-3 hover:text-[#FFB81C] duration-100">
+                                <FaMapMarkerAlt className="text-[#FFB81C] text-md mt-1" />
                                 <span>
                                     15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Pal Road, Jodhpur, Rajasthan
                                 </span>
                             </p></Link>
 
                             <p className="flex items-center gap-3 mt-3">
-                                <FaPhoneAlt className="text-[#00B4D8]" />
-                                <Link href={`tel:${MobileNumber}`}><span className='hover:text-cyan-600 duration-100' >{MobileNumber}</span></Link>
+                                <FaPhoneAlt className="text-[#FFB81C]" />
+                                <Link href={`tel:${MobileNumber}`}><span className='hover:text-[#FFB81C] duration-100' >{MobileNumber}</span></Link>
                             </p>
 
                             <p className="flex items-center gap-3">
-                                <FaPhoneAlt className="text-[#00B4D8]" />
-                                <Link href={`tel:${TelePhoneNumber}`}><span className='hover:text-cyan-600 duration-100' >{TelePhoneNumber}</span></Link>
+                                <FaPhoneAlt className="text-[#FFB81C]" />
+                                <Link href={`tel:${TelePhoneNumber}`}><span className='hover:text-[#FFB81C] duration-100' >{TelePhoneNumber}</span></Link>
                             </p>
 
                             <p className="flex items-center gap-3 mt-3">
-                                <CiMail className="text-[#00B4D8]" />
+                                <CiMail className="text-[#FFB81C]" />
                                 <span>Bonenjoint@gmail.com</span>
                             </p>
 

@@ -19,7 +19,7 @@ export default function BookAppointmentCTA() {
         <div onClick={() => setAppointmentModel(false)} className='fixed top-0 left-0 bg-black/90 z-50 w-full h-screen'></div>
       }
       <div></div>
-      <section className="w-full bg-linear-to-r from-[#274a6d] to-gray-950 py-16 px-4">
+      <section className="w-full bg-linear-to-r from-[#00205B] to-[#001640] py-16 px-4">
         <div className="max-w-330 mx-auto text-center text-white">
 
           <h2 className="text-3xl md:text-4xl font-extrabold">
@@ -54,7 +54,7 @@ export default function BookAppointmentCTA() {
               border border-white
               px-8 py-4 rounded-full
               font-semibold text-md
-              hover:bg-white hover:text-[#00B4D8]
+              hover:bg-white hover:text-[#0077C8]
               transition-all duration-300
             ">
                 <FaPhoneAlt />

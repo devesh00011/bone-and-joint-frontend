@@ -1,3 +1,5 @@
+import { GALLERY_READY } from './hospitalPhotos'
+
 // The fixed treatment pages and guides. Kept apart from the long page text so menus stay light.
 export const FIXED_PAGES = [
   { slug: 'robotic-knee-replacement', name: 'Robotic Knee Replacement', text: 'How robotic assistance is used in knee replacement, and who it may suit.' },
@@ -16,6 +18,9 @@ export const GUIDE_LINKS = [
 export const HINDI_PAGE = '/hi/ghutna-pratyaropan-jodhpur'
 
 export const HELP_LINKS = [
+  ...(GALLERY_READY ? [{ href: '/our-hospital', name: 'Our Hospital' }] : []),
+  { href: '/robotic-surgery', name: 'Robotic Surgery' },
+  { href: '/surgery-journey', name: 'Your Surgery Journey' },
   { href: '/guides', name: 'Patient Guides' },
   { href: '/visiting-from-outside-jodhpur', name: 'Visiting from Outside Jodhpur' },
   { href: '/patient-information', name: 'What to Bring' },

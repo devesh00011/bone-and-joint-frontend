@@ -24,10 +24,10 @@ export default function DoctorClient() {
 
                 {/* Table */}
                 <div className="overflow-x-auto bg-white rounded shadow-2xl">
-                    <table className="w-full text-left text-[#0B1C2D]">
+                    <table className="w-full text-left text-[#00205B]">
 
                         {/* Table Head */}
-                        <thead className="bg-[#0B2436] text-white">
+                        <thead className="bg-[#00205B] text-white">
                             <tr className=''>
                                 <th className="px-10 py-4">Doctor</th>
 <th className="px-10 py-4 hidden md:table-cell">
@@ -54,7 +54,7 @@ export default function DoctorClient() {
                                                 height={56}
                                                 className="w-14 h-14 rounded-full object-cover"
                                             />
-                                            <span className="lg:font-bold font-normal text-[#00B4D8]">
+                                            <span className="lg:font-bold font-normal text-[#0077C8]">
                                                 {item.name}
                                             </span>
                                         </div>
@@ -74,7 +74,7 @@ export default function DoctorClient() {
                                     <td className="px-10 py-6 text-center">
                                         <Link
                                             href={`/doctors/${item.slug}`}
-                                            className="bg-[#00B4D8] text-white px-5 py-2 rounded-lg font-semibold hover:bg-[#0096c7] transition"
+                                            className="bg-[#0077C8] text-white px-5 py-2 rounded-lg font-semibold hover:bg-[#005FA3] transition"
                                         >
                                             View
                                         </Link>

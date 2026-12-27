@@ -1,5 +1,6 @@
 'use client'
 import { FIXED_PAGES } from '../_seo/content/pages'
+import { GALLERY_READY } from '../_seo/content/hospitalPhotos'
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { HiMenuAlt3 } from 'react-icons/hi'
@@ -24,12 +25,12 @@ export default function MobileHeader({ appointmentModel, setAppointmentModel }) 
                 setAppointmentModel={setAppointmentModel}
             />
 
-            <div className="lg:hidden block relative z-50">
+            <div className="xl:hidden block relative z-50">
 
                 {/* fixed bottom buttons */}
 
                 <div className='fixed bottom-0 grid grid-cols-2 w-full shadow-2xl border-t-2 border-white'>
-                    <button onClick={() => setAppointmentModel(true)} className='bg-[#0B1C2D] text-white w-full py-4 border-r-2'>Book </button>
+                    <button onClick={() => setAppointmentModel(true)} className='bg-[#00205B] text-white w-full py-4 border-r-2'>Book </button>
                     <Link href={`tel:${MobileNumber}`}><button className='bg-green-700 text-white w-full py-4'>Call Us</button></Link>
                 </div>
 
@@ -80,7 +81,9 @@ export default function MobileHeader({ appointmentModel, setAppointmentModel }) 
                             {[
                                 { name: 'Home', path: '/' },
                                 { name: 'Doctors', path: '/doctors' },
-
+                                { name: 'Robotic Surgery', path: '/robotic-surgery' },
+                                { name: 'Surgery Journey', path: '/surgery-journey' },
+                                ...(GALLERY_READY ? [{ name: 'Our Hospital', path: '/our-hospital' }] : []),
                                 { name: 'About Us', path: '/about' },
                                 { name: 'Contact Us', path: '/contact-us' },
                             ].map((item, index) => (
@@ -88,13 +91,13 @@ export default function MobileHeader({ appointmentModel, setAppointmentModel }) 
                                     <Link key={index} href={item.path} onClick={() => setMenuOpen(false)}>
                                         {item.name}
                                     </Link>
-                                    <div className='w-[40] rounded-full h-[3] mt-1 bg-[#00B4D8] '></div>
+                                    <div className='w-[40] rounded-full h-[3] mt-1 bg-[#0077C8] '></div>
                                 </li>
                             ))}
                             <li onClick={() => setServicesMenu(!servicesMenu)} className="">
                                 Treatments
 
-                                <div className="w-10 rounded-full h-[3] mt-1 bg-[#00B4D8]"></div>
+                                <div className="w-10 rounded-full h-[3] mt-1 bg-[#0077C8]"></div>
                                 <div
                                     className={`${servicesMenu
                                         ? "translate-y-0 h-auto opacity-100"
@@ -105,19 +108,19 @@ export default function MobileHeader({ appointmentModel, setAppointmentModel }) 
                                         {FIXED_PAGES.map(({ slug, name }) => (
                                             <Link key={slug} href={`/treatments/${slug}`}><li onClick={() => setMenuOpen(false)} className="text-[15px] font-medium text-gray-700 py-3 px-3 hover:bg-blue-100 hover:text-blue-700 rounded-md">
                                                 {name}
-                                                <div className="w-5 rounded-full h-[3] mt-1 bg-[#00B4D8]"></div>
+                                                <div className="w-5 rounded-full h-[3] mt-1 bg-[#0077C8]"></div>
                                             </li></Link>
                                         ))}
                                         {servicesData.map((item, index) => {
                                             return (
                                                 <Link key={index} href={`/treatments/${item.service_slug}`}><li onClick={() => setMenuOpen(false)} key={index} className="text-[15px] font-medium text-gray-700 py-3 px-3 hover:bg-blue-100 hover:text-blue-700 hover:pl-5 transition-all duration-200 cursor-pointer rounded-md">
                                                     {item.service_name}
-                                                    <div className="w-5 rounded-full h-[3] mt-1 bg-[#00B4D8]"></div>
+                                                    <div className="w-5 rounded-full h-[3] mt-1 bg-[#0077C8]"></div>
                                                 </li></Link>
                                             )
                                         })}
-                                        <Link href={'/treatments'}><li onClick={() => setMenuOpen(false)} className="text-[15px]  py-3 px-3 ml-3 transition-all duration-200 cursor-pointer rounded-md font-bold text-[#095b5e]">View all Treatments
-                                            <div className="w-5 rounded-full h-[3] mt-1 bg-[#00B4D8]"></div>
+                                        <Link href={'/treatments'}><li onClick={() => setMenuOpen(false)} className="text-[15px]  py-3 px-3 ml-3 transition-all duration-200 cursor-pointer rounded-md font-bold text-[#005FA3]">View all Treatments
+                                            <div className="w-5 rounded-full h-[3] mt-1 bg-[#0077C8]"></div>
                                         </li>
                                         </Link>
                                     </ul>
@@ -131,13 +134,13 @@ export default function MobileHeader({ appointmentModel, setAppointmentModel }) 
                                     setMenuOpen(false)
                                     setAppointmentModel(true)
                                 }}
-                                className="block w-full bg-[#00B4D8] text-white py-3 rounded-full text-center font-semibold hover:bg-[#00B4D8]"
+                                className="block w-full bg-[#0077C8] text-white py-3 rounded-full text-center font-semibold hover:bg-[#0077C8]"
                             >
                                 Book Appointment
                             </button>
 
                             <Link href={`tel:${MobileNumber}`}
-                                className="block w-full border border-[#00B4D8] text-[#00B4D8] py-3 rounded-full text-center font-semibold"
+                                className="block w-full border border-[#0077C8] text-[#0077C8] py-3 rounded-full text-center font-semibold"
                             >
                                 Call Hospital
                             </Link>

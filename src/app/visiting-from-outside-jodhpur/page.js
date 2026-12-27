@@ -41,7 +41,7 @@ export default function Page() {
           'If walking is difficult, tell the team when you call and ask about help at the entrance.',
         ]} />
         <p className="mt-6">
-          <a href="https://www.google.com/maps/search/?api=1&query=26.2501888%2C72.9789431" target="_blank" rel="noopener" className="text-[#007D96] font-semibold underline underline-offset-4 hover:no-underline">Open the location in Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=26.2501888%2C72.9789431" target="_blank" rel="noopener" className="text-[#0077C8] font-semibold underline underline-offset-4 hover:no-underline">Open the location in Google Maps</a>
         </p>
       </Section>
 

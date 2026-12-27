@@ -26,3 +26,74 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+/* Photo page */
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; gap: 14px; }
+.photo-grid > li:first-child { grid-column: span 2; grid-row: span 2; }
+.photo-dialog::backdrop { background: rgb(0 10 32 / .85); }
+@media (min-width: 768px) {
+  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 210px; }
+}
+
+/* Home hero: text lines up with the page, photo reaches the screen edge */
+@media (min-width: 1024px) {
+  .hero-text { align-self: center; padding-left: max(1.25rem, calc((100vw - 1320px) / 2)); }
+}
+
+/* "Where does it hurt?" */
+.body-map .skin { fill: #0077C8; opacity: .3; }
+.body-map .bones { fill: none; stroke: #D5E6F5; stroke-linecap: round; stroke-linejoin: round; }
+.body-map .skull { fill: #D5E6F5; stroke: none; }
+.body-map .dot { cursor: pointer; }
+.body-map .core { fill: #FFB81C; }
+.body-map .ring { fill: #001640; fill-opacity: .55; stroke: #FFB81C; stroke-width: 2; }
+.body-map .on .ring { fill: #FFB81C; fill-opacity: .35; stroke-width: 3; }
+.body-map .on .core { fill: #fff; }
+
+/* Knee drawing: data-step 0 plan, 1 track, 2 prepare, 3 fit */
+.knee g { opacity: 0; transition: opacity .5s, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.knee[data-step="0"] :is(.k-worn, .k-plan),
+.knee[data-step="1"] :is(.k-worn, .k-track),
+.knee[data-step="2"] :is(.k-cut, .k-track),
+.knee[data-step="3"] .k-implant { opacity: 1; }
+.knee .k-femur, .knee .k-tibia { transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.knee:not([data-step="3"]) .k-femur { transform: translateY(-46px); }
+.knee:not([data-step="3"]) .k-tibia { transform: translateY(46px); }
+
+/* Surgery journey */
+.journey { max-width: 1000px; }
+.journey > li { position: relative; padding: 0 0 44px 68px; }
+.journey > li:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: #CFE4F5; }
+.journey-dot { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #00205B; color: #fff; font-weight: 700; }
+.journey .journey-dot { position: absolute; left: 0; top: 0; }
+.journey-row { display: grid; gap: 22px; }
+.journey-row > li { position: relative; padding-left: 62px; min-height: 48px; }
+.journey-row .journey-dot { position: absolute; left: 0; top: 2px; }
+@media (min-width: 1024px) {
+  .journey-row { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
+  .journey-row > li { padding: 62px 14px 0 0; }
+  .journey-row > li:not(:last-child)::before { content: ""; position: absolute; left: 44px; right: 0; top: 23px; height: 2px; background: #CFE4F5; }
+}
+
+/* Movement: only for people who have not asked for less of it. Everything is readable without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text > * { animation: lift .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .hero-text > :nth-child(2) { animation-delay: .1s; }
+  .hero-text > :nth-child(3) { animation-delay: .2s; }
+  .hero-photo img { animation: settle 1.8s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .body-map .on .ring { animation: ping 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .part-info { animation: rise .45s ease-out; }
+  @supports (animation-timeline: view()) {
+    .home h2, .journey > li, .journey-row > li, .photo-grid > li { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .knee g, .knee path { transition: none !important; } }
+@keyframes rise { from { opacity: .15; transform: translateY(26px); } }
+@keyframes lift { from { transform: translateY(26px); } }
+@keyframes settle { from { transform: scale(1.12); } }
+@keyframes ping { 50% { transform: scale(1.35); } }
+@keyframes drift { from { transform: scale(1.15) translateY(-3%); } to { transform: scale(1.15) translateY(3%); } }
+
+.area-links { scrollbar-width: none; }
+.area-links::-webkit-scrollbar { display: none; }

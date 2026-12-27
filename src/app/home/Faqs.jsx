@@ -41,7 +41,7 @@ export default function Faqs() {
           <h2 className="text-4xl md:text-5xl font-extrabold text-gray-800">
             Frequently Asked Questions
           </h2>
-          <div className="w-16 h-1 bg-[#00B4D8] mx-auto mt-4 rounded-full" />
+          <div className="w-16 h-1 bg-[#0077C8] mx-auto mt-4 rounded-full" />
           <p className="mt-5 text-gray-600 ">
             Clear answers to common questions about our orthopaedic treatments and care
           </p>
@@ -78,7 +78,7 @@ function FaqItem({ faq, isOpen, onClick }) {
       >
         {faq.question}
         <span
-          className={`text-2xl font-light duration-300 ${isOpen ? 'rotate-45 text-[#00B4D8]' : 'text-gray-400'
+          className={`text-2xl font-light duration-300 ${isOpen ? 'rotate-45 text-[#0077C8]' : 'text-gray-400'
             }`}
         >
           +
@@ -92,7 +92,7 @@ function FaqItem({ faq, isOpen, onClick }) {
           maxHeight: isOpen ? contentRef.current?.scrollHeight + 'px' : '0px',
         }}
         className="
-          overflow-hidden transition-all border-l-2 border-[#00B4D8] duration-500 ease-in-out
+          overflow-hidden transition-all border-l-2 border-[#0077C8] duration-500 ease-in-out
         "
       >
         <div

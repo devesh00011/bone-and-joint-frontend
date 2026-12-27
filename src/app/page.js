@@ -1,14 +1,17 @@
+import Image from "next/image";
+import Link from "next/link";
 import Doctors from "./home/DoctorsComp";
 import Hero from "./home/Hero";
-import AboutUs from "./home/AboutUs";
-import WhyChooseUs from "./home/WhyChooseUs";
+import BodyMap from "./home/BodyMap";
 import Faqs from "./home/Faqs";
-import BookAppointmentCTA from "./home/BookAppointmentCTA";
 import OurServices from "./home/OurServices";
+import KneeSteps from "./_seo/components/KneeSteps";
 import { buildMetadata } from "./_seo/site";
 import { getAbout } from "./_seo/liveData";
-import { Section, LinkCards } from "./_seo/components/Blocks";
-import { FIXED_PAGES, GUIDE_LINKS } from "./_seo/content/pages";
+import { Section, LinkCards, CtaBand } from "./_seo/components/Blocks";
+import { GUIDE_LINKS } from "./_seo/content/pages";
+import { GALLERY_READY } from "./_seo/content/hospitalPhotos";
+import { JOURNEY } from "./_seo/content/journey";
 
 export const revalidate = 600;
 
@@ -21,23 +24,62 @@ export const metadata = buildMetadata({
   imageAlt: "Bone & Joint Hospital building, Jodhpur",
 });
 
+const heading = "scroll-mt-28 text-3xl md:text-5xl font-bold leading-tight";
+const textLink = "inline-block py-2 font-semibold underline underline-offset-4 hover:no-underline";
+
 export default async function Home() {
   const about = await getAbout();
+  const intro = about?.description?.split(/\r?\n\s*\r?\n/).slice(0, 2) || ["Orthopaedic, spine and trauma care on Pal Road, Jodhpur."];
   return (
-    <div className="overflow-x-hidden">
+    <main className="home overflow-x-clip">
       <Hero />
-      <AboutUs initialData={about} />
-      <Doctors />
+      <BodyMap />
+
+      <section aria-labelledby="robotic" className="bg-[#001640] text-white px-4 py-14 lg:py-20">
+        <div className="max-w-330 mx-auto">
+          <h2 id="robotic" className={heading}>Inside a Robotic-Assisted Knee Replacement</h2>
+          <p className="mt-4 mb-10 max-w-2xl text-lg text-[#D5E6F5]">Four stages, with the surgeon in control of each one.</p>
+          <KneeSteps />
+          <Link href="/robotic-surgery" className={`${textLink} mt-8 text-[#FFB81C]`}>What studies show and what to ask</Link>
+        </div>
+      </section>
+
       <OurServices />
-      <Section id="joint-replacement" title="Knee and Hip Replacement">
-        <LinkCards links={FIXED_PAGES.map((p) => ({ href: `/treatments/${p.slug}`, title: p.name, text: p.text }))} />
-      </Section>
-      <BookAppointmentCTA />
-      <WhyChooseUs />
+      <Doctors />
+
+      <section aria-labelledby="journey" className="bg-white px-4 py-14 lg:py-20">
+        <div className="max-w-330 mx-auto">
+          <h2 id="journey" className={`${heading} text-[#00205B]`}>From First Visit to Recovery</h2>
+          <ol className="journey-row mt-10">
+            {JOURNEY.map((s, i) => (
+              <li key={s.title}><span aria-hidden="true" className="journey-dot">{i + 1}</span><span className="block text-lg font-bold text-[#00205B]">{s.title}</span><span className="block text-gray-600">{s.when}</span></li>
+            ))}
+          </ol>
+          <Link href="/surgery-journey" className={`${textLink} mt-8 text-[#0077C8]`}>See what happens at each step</Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="hospital" className="bg-[#E6F1FA]">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative min-h-72 lg:min-h-[480px] overflow-hidden">
+            <Image src="/hospital-building.jpg" alt="Glass front of Bone & Joint Hospital, Jodhpur" fill sizes="(min-width:1024px) 50vw, 100vw" className="drift object-cover object-left-bottom" />
+          </div>
+          <div className="self-center px-5 py-12 lg:p-16 max-w-2xl">
+            <h2 id="hospital" className={`${heading} text-[#00205B]`}>About the Hospital</h2>
+            {intro.map((p) => <p key={p} className="mt-5 text-gray-700 leading-relaxed">{p}</p>)}
+            <div className="mt-5 flex flex-wrap gap-x-8 text-[#005FA3]">
+              {GALLERY_READY && <Link href="/our-hospital" className={textLink}>See inside the hospital</Link>}
+              <Link href="/about" className={textLink}>More about us</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Section id="guides" title="Patient Guides" subtitle="Plain answers to common questions about knee and spine problems.">
         <LinkCards more="Read guide →" links={GUIDE_LINKS.map((g) => ({ href: g.href, title: g.name, text: g.text }))} />
       </Section>
       <Faqs />
-    </div>
+      <CtaBand title="Book Your Appointment" text="Consult an orthopaedic surgeon about bone, joint and spine problems. OPD: Monday to Saturday, 11:00 AM to 2:00 PM." />
+    </main>
   );
 }

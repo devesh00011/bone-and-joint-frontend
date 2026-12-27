@@ -26,7 +26,7 @@ export default function Testimonials() {
                     <h2 className="text-4xl md:text-5xl font-extrabold text-gray-800">
                         Testimonials
                     </h2>
-                    <div className="w-16 h-1 bg-[#00B4D8] lg:mx-0 mx-auto mt-4 rounded-full" />
+                    <div className="w-16 h-1 bg-[#0077C8] lg:mx-0 mx-auto mt-4 rounded-full" />
                     <p className="mt-5 text-gray-600 max-w-xl lg:mx-0 mx-auto">
                         Comprehensive orthopaedic care delivered by experienced specialists
                     </p>
@@ -36,10 +36,10 @@ export default function Testimonials() {
                         return (
                             <div
                                 key={index}
-                                className="group relative rounded-2xl p-px bg-linear-to-br from-[#00B4D8]/40 via-purple-500/40 to-pink-500/40 hover:from-[#00B4D8] hover:to-pink-500 transition-all duration-500"
+                                className="group relative rounded-2xl p-px bg-linear-to-br from-[#0077C8]/40 via-purple-500/40 to-pink-500/40 hover:from-[#0077C8] hover:to-pink-500 transition-all duration-500"
                             >
                                 {/* Glow */}
-                                <div className="absolute -inset-1 rounded-2xl bg-linear-to-br from-[#00B4D8] to-pink-500 blur opacity-20 group-hover:opacity-40 transition"></div>
+                                <div className="absolute -inset-1 rounded-2xl bg-linear-to-br from-[#0077C8] to-pink-500 blur opacity-20 group-hover:opacity-40 transition"></div>
 
                                 {/* Card */}
                                 <div className="relative bg-gray-900 rounded-2xl overflow-hidden shadow-xl">

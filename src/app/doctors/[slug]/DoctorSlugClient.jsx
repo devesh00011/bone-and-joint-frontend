@@ -55,15 +55,15 @@ export default function DoctorSlugClient() {
             <div className=" text-white">
 
                 {/* Hero Section */}
-                <section className="w-full pb-5 bg-[#0B1C2D]">
+                <section className="w-full pb-5 bg-[#00205B]">
                     <div className="max-w-[1320] mx-auto px-6 py-12">
                         {/* Breadcrumb */}
                         <p className="text-md text-gray-300 mb-10">
-                            <Link href={'/'}><span className="hover:text-[#00B4D8] cursor-pointer transition">
+                            <Link href={'/'}><span className="hover:text-[#FFB81C] cursor-pointer transition">
                                 Home
                             </span></Link>
                             {" > "}
-                            <Link href={`/doctors`}><span className="hover:text-[#00B4D8] cursor-pointer transition">
+                            <Link href={`/doctors`}><span className="hover:text-[#FFB81C] cursor-pointer transition">
                                 Doctors
                             </span></Link>
                             {" > "}
@@ -75,7 +75,7 @@ export default function DoctorSlugClient() {
 
                             {/* Doctor Image */}
                             <div className="relative">
-                                <div className="absolute -top-6 -left-6 w-full h-full border-4 border-[#00B4D8] rounded-2xl"></div>
+                                <div className="absolute -top-6 -left-6 w-full h-full border-4 border-[#0077C8] rounded-2xl"></div>
                                 <Image
                                     priority src={profile_image}
                                     alt={name}
@@ -91,16 +91,16 @@ export default function DoctorSlugClient() {
                                     {name}
                                 </h1>
 
-                                <p className="text-[#00B4D8] text-xl font-semibold mb-4">
+                                <p className="text-[#FFB81C] text-xl font-semibold mb-4">
                                     {short_description}
                                 </p>
 
-                                <p className="text-[#00B4D8] text-xl font-semibold mb-4">
+                                <p className="text-[#FFB81C] text-xl font-semibold mb-4">
                                     {primary_specialization}
                                 </p>
 
                                 <div className="flex items-center gap-3 mb-6">
-                                    <span className="bg-white text-[#0B1C2D] px-4 py-2 rounded-full text-sm font-semibold">
+                                    <span className="bg-white text-[#00205B] px-4 py-2 rounded-full text-sm font-semibold">
                                         {post_name} · {experience_year} Years Experience
                                     </span>
                                 </div>
@@ -110,11 +110,11 @@ export default function DoctorSlugClient() {
                                 </p>
 
                                 <div className="flex flex-wrap gap-4">
-                                    <button onClick={() => setAppointmentModel(true)} className="bg-linear-to-r from-[#00B4D8] to-[#006275] px-8 py-4 rounded-full font-semibold hover:bg-[#0096c7] transition shadow-lg">
+                                    <button onClick={() => setAppointmentModel(true)} className="bg-linear-to-r from-[#0077C8] to-[#005FA3] px-8 py-4 rounded-full font-semibold hover:bg-[#005FA3] transition shadow-lg">
                                         Book Appointment
                                     </button>
 
-                                    <Link href={`tel:${MobileNumber}`}><button className="border border-white px-8 py-4 rounded-full hover:bg-white hover:text-[#0B1C2D] transition">
+                                    <Link href={`tel:${MobileNumber}`}><button className="border border-white px-8 py-4 rounded-full hover:bg-white hover:text-[#00205B] transition">
                                         Contact Now
                                     </button></Link>
                                 </div>
@@ -130,15 +130,15 @@ export default function DoctorSlugClient() {
                 <section className="bg-white py-20">
                     <div className="max-w-[1320] mx-auto px-6">
                         <h2 className="text-4xl font-bold text-center text-gray-800  mb-12">
-                            Treatments Offered by <span className="text-[#00AED0]">{name}</span>
+                            Treatments Offered by <span className="text-[#005FA3]">{name}</span>
                         </h2>
 
                         <div className="grid md:grid-cols-4 gap-6">
                             {other_services?.map((item, index) => {
                                 const page = TREATMENT_LINKS[item?.trim()]
-                                const card = "block bg-white border-2 border-gray-300 shadow-lg text-[#0B1C2D] rounded-2xl p-6 text-center"
+                                const card = "block bg-white border-2 border-gray-300 shadow-lg text-[#00205B] rounded-2xl p-6 text-center"
                                 return page
-                                    ? <Link key={index} href={`/treatments/${page}`} className={`${card} hover:border-transparent hover:bg-[#00B4D8] hover:text-white transition`}>{item}</Link>
+                                    ? <Link key={index} href={`/treatments/${page}`} className={`${card} hover:border-transparent hover:bg-[#0077C8] hover:text-white transition`}>{item}</Link>
                                     : <div key={index} className={card}>{item}</div>
                             })}
 
@@ -148,7 +148,7 @@ export default function DoctorSlugClient() {
 
 
                 {/* CTA Section */}
-                <section className="bg-linear-to-r from-[#274a6d] to-gray-950 py-16 border-b-4 border-cyan-400 text-center">
+                <section className="bg-linear-to-r from-[#00205B] to-[#001640] py-16 border-b-4 border-[#FFB81C] text-center">
                     <div className="max-w-[900] mx-auto px-6">
                         <h2 className="text-4xl font-bold mb-6 text-white">
                             Ready to Book Your Appointment?
@@ -158,7 +158,7 @@ export default function DoctorSlugClient() {
                             OPD: Monday to Saturday, 11:00 AM – 2:00 PM.
                         </p>
 
-                        <button onClick={() => setAppointmentModel(true)} className="bg-white text-[#0B1C2D] px-10 py-4 rounded-full font-semibold hover:bg-gray-200 transition shadow-xl">
+                        <button onClick={() => setAppointmentModel(true)} className="bg-white text-[#00205B] px-10 py-4 rounded-full font-semibold hover:bg-gray-200 transition shadow-xl">
                             Schedule Appointment
                         </button>
                     </div>

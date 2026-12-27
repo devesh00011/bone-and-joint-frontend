@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Empty photo slots and unconfirmed machine details show while building and on previews, never on the live site.
+  env: { SHOW_DRAFTS: process.env.VERCEL_ENV === 'production' ? '' : '1' },
   images: {
     domains: ['res.cloudinary.com'], // Cloudinary images allow karne ke liye
   },

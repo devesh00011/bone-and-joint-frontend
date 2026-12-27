@@ -35,7 +35,7 @@ export default function TreatmentDetails({ service }) {
             <ol className="grid md:grid-cols-2 gap-6">
               {t.procedure.map((step, i) => (
                 <li key={step.title} className="bg-white rounded-lg p-6 border border-gray-200 flex gap-4">
-                  <span aria-hidden="true" className="shrink-0 w-10 h-10 rounded-full bg-[#00B4D8] text-white font-bold flex items-center justify-center">{i + 1}</span>
+                  <span aria-hidden="true" className="shrink-0 w-10 h-10 rounded-full bg-[#0077C8] text-white font-bold flex items-center justify-center">{i + 1}</span>
                   <div>
                     <h3 className="text-lg font-semibold text-gray-800 mb-2">{step.title}</h3>
                     <p className="text-gray-600 leading-relaxed">{step.text}</p>

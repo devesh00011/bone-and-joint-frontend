@@ -74,7 +74,7 @@ export default function Page() {
           <ul className="flex flex-wrap gap-3">
             {categories.map((c) => (
               <li key={c.id}>
-                <a href={`#${c.id}`} className="inline-block px-4 py-2 rounded-full border border-[#00B4D8] text-[#0B1C2D] font-medium hover:bg-[#00B4D8] hover:text-white transition focus:outline-none focus-visible:ring-4 focus-visible:ring-[#00B4D8]/40">
+                <a href={`#${c.id}`} className="inline-block px-4 py-2 rounded-full border border-[#0077C8] text-[#00205B] font-medium hover:bg-[#0077C8] hover:text-white transition focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0077C8]/40">
                   {c.title}
                 </a>
               </li>

@@ -11,9 +11,11 @@ export default function AppointmentButton({ label = 'Book Appointment', variant 
   const [mounted, setMounted] = useState(false)
 
   const styles =
-    variant === 'solid'
-      ? 'bg-[#00B4D8] hover:bg-[#0096c7] text-white'
-      : 'bg-white text-[#0B1C2D] hover:bg-[#00B4D8] hover:text-white'
+    {
+      solid: 'bg-[#0077C8] hover:bg-[#005FA3] text-white',
+      light: 'bg-white text-[#00205B] hover:bg-[#0077C8] hover:text-white',
+      gold: 'bg-[#FFB81C] text-[#00205B] hover:bg-white',
+    }[variant]
 
   return (
     <>
@@ -35,7 +37,7 @@ export default function AppointmentButton({ label = 'Book Appointment', variant 
           setMounted(true)
           requestAnimationFrame(() => setAppointmentModel(true))
         }}
-        className={`min-h-12 px-6 py-3 cursor-pointer transition rounded-full font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-[#00B4D8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1C2D] ${styles}`}
+        className={`min-h-12 px-6 py-3 cursor-pointer transition rounded-full font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0077C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#00205B] ${styles}`}
       >
         {label}
       </button>

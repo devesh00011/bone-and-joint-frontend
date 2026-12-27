@@ -78,12 +78,12 @@ export default function ContactClient() {
                 <Loading />
             }
             {/* HERO */}
-            <section className="w-full bg-[#0B1C2D] text-white">
+            <section className="w-full bg-[#00205B] text-white">
                 <div className="max-w-[1320] mx-auto px-6 py-16 text-center">
                     <h1 className="text-4xl md:text-5xl font-extrabold">
-                        Contact <span className="text-[#00B4D8]">Us</span>
+                        Contact <span className="text-[#0077C8]">Us</span>
                     </h1>
-                    <div className="w-24 h-1 bg-[#00B4D8] mx-auto mt-4 rounded-full" />
+                    <div className="w-24 h-1 bg-[#0077C8] mx-auto mt-4 rounded-full" />
                     <p className="mt-6 text-gray-300 max-w-2xl mx-auto">
                         We're here to help you. Reach out for appointments, emergency care,
                         or any medical assistance.
@@ -96,14 +96,14 @@ export default function ContactClient() {
                 <div className="max-w-[1320] mx-auto px-6 py-16 grid md:grid-cols-3 gap-8">
 
                     <div className="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition">
-                        <h3 className="text-xl font-bold text-[#0B1C2D] mb-3">📍 Address</h3>
+                        <h3 className="text-xl font-bold text-[#00205B] mb-3">📍 Address</h3>
                         <p className="text-gray-600">
                             ~ 15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Jodhpur, Rajasthan
                         </p>
                     </div>
 
                     <div className="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition">
-                        <h3 className="text-xl font-bold text-[#0B1C2D] mb-3">📞 Call Us</h3>
+                        <h3 className="text-xl font-bold text-[#00205B] mb-3">📞 Call Us</h3>
                         <Link href={`tel:${TelePhoneNumber}`}>
                             <span className="text-gray-600 mb-2 mr-3">{TelePhoneNumber}</span>
                         </Link>
@@ -114,7 +114,7 @@ export default function ContactClient() {
                     </div>
 
                     <div className="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition">
-                        <h3 className="text-xl font-bold text-[#0B1C2D] mb-3">✉ Email</h3>
+                        <h3 className="text-xl font-bold text-[#00205B] mb-3">✉ Email</h3>
                         <p className="text-gray-600 text-md">Boneandjointpalroad@gmail.com</p>
                     </div>
 
@@ -138,7 +138,7 @@ export default function ContactClient() {
 
                     {/* FORM */}
                     <div className="bg-white p-10 rounded-3xl shadow-xl">
-                        <h3 className="text-3xl font-bold text-[#0B1C2D] mb-8">
+                        <h3 className="text-3xl font-bold text-[#00205B] mb-8">
                             Send Us a Message
                         </h3>
 
@@ -150,7 +150,7 @@ export default function ContactClient() {
                                 name='full_name'
                                 type="text"
                                 placeholder="Full Name"
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#00B4D8]"
+                                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0077C8]"
                             />
 
                             <input
@@ -160,7 +160,7 @@ export default function ContactClient() {
                                 name='email_id'
                                 type="email"
                                 placeholder="Email Address"
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#00B4D8]"
+                                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0077C8]"
                             />
 
                             <input
@@ -170,7 +170,7 @@ export default function ContactClient() {
                                 name='phone_number'
                                 type="tel"
                                 placeholder="Phone Number"
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#00B4D8]"
+                                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0077C8]"
                             />
 
                             <textarea
@@ -180,12 +180,12 @@ export default function ContactClient() {
                                 name='user_message'
                                 rows="4"
                                 placeholder="Your Message"
-                                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#00B4D8]"
+                                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0077C8]"
                             ></textarea>
 
                             <button
                                 type="submit"
-                                className="w-full bg-[#112831] text-white py-3 rounded-lg font-semibold hover:bg-[#0b4861] transition"
+                                className="w-full bg-[#00205B] text-white py-3 rounded-lg font-semibold hover:bg-[#005FA3] transition"
                             >
                                 Send Message
                             </button>
@@ -202,7 +202,7 @@ export default function ContactClient() {
                 </h3>
 
                 <Link href={`tel:${MobileNumber}`}
-                    className="inline-block bg-[#00B4D8] text-white px-10 py-4 rounded-full font-semibold hover:bg-[#0096c7] transition"
+                    className="inline-block bg-[#0077C8] text-white px-10 py-4 rounded-full font-semibold hover:bg-[#005FA3] transition"
                 >
                     Call Now
                 </Link>

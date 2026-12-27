@@ -28,13 +28,13 @@ export function LegalBody({ updated, sections }) {
         {updated && <p className="text-sm text-gray-500 mb-8">{updated}</p>}
         {sections.map((s, i) => (
           <div key={i} className="mb-10">
-            <h2 className="text-xl md:text-2xl font-semibold text-gray-800 border-l-2 border-[#00B4D8] pl-4 mb-4">{s.title}</h2>
+            <h2 className="text-xl md:text-2xl font-semibold text-gray-800 border-l-2 border-[#0077C8] pl-4 mb-4">{s.title}</h2>
             {s.paras?.map((p, j) => <p key={j} className="mb-4">{p}</p>)}
             {s.list && (
               <ul className="space-y-2 mt-2">
                 {s.list.map((li, j) => (
                   <li key={j} className="flex items-start gap-2">
-                    <span className="text-[#00B4D8]" aria-hidden="true">✔</span>
+                    <span className="text-[#0077C8]" aria-hidden="true">✔</span>
                     <span>{li}</span>
                   </li>
                 ))}

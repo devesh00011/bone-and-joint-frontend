@@ -8,12 +8,12 @@ export default function ContactDetails() {
       <p className="font-semibold text-gray-800">Bone and Joint Hospital and Research Centre</p>
       <p>{HOSPITAL_ADDRESS}</p>
       <p>
-        Phone: <a className="inline-block py-2 text-[#007D96] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00B4D8]" href={`tel:${MobileNumber}`}>{MobileNumber}</a>
+        Phone: <a className="inline-block py-2 text-[#0077C8] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077C8]" href={`tel:${MobileNumber}`}>{MobileNumber}</a>
         {' / '}
-        <a className="inline-block py-2 text-[#007D96] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00B4D8]" href={`tel:${TelePhoneNumber}`}>{TelePhoneNumber}</a>
+        <a className="inline-block py-2 text-[#0077C8] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077C8]" href={`tel:${TelePhoneNumber}`}>{TelePhoneNumber}</a>
       </p>
       <p>
-        Email: <a className="inline-block py-2 text-[#007D96] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00B4D8]" href={`mailto:${HOSPITAL_EMAIL}`}>{HOSPITAL_EMAIL}</a>
+        Email: <a className="inline-block py-2 text-[#0077C8] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077C8]" href={`mailto:${HOSPITAL_EMAIL}`}>{HOSPITAL_EMAIL}</a>
       </p>
       <p>OPD: {OPD_HOURS}</p>
     </address>
