@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import AppointmentButton from '../_seo/components/AppointmentButton'
+import OpdStatus from '../_seo/components/OpdStatus'
 import { MobileNumber } from '../WebSensitives/ContactSensitives'
 
 const MAP = 'https://www.google.com/maps/search/?api=1&query=26.2501888%2C72.9789431'
@@ -22,7 +23,7 @@ export default function Hero() {
       </div>
       <dl className="bg-[#FFB81C] text-[#00205B]">
         <div className="max-w-330 mx-auto grid sm:grid-cols-3 px-5 py-5 gap-4">
-          <div><dt className="text-sm">OPD, Monday to Saturday</dt><dd className="text-xl font-bold">11 AM – 2 PM</dd></div>
+          <div><dt className="text-sm">OPD, Monday to Saturday</dt><dd className="text-xl font-bold">11 AM – 2 PM</dd><dd><OpdStatus /></dd></div>
           <div><dt className="text-sm">Emergency</dt><dd className="text-xl font-bold">24 hours, every day</dd></div>
           <div><dt className="text-sm">Pal Road, opposite Samrat Ashok Udhyan</dt><dd className="text-xl font-bold"><a href={MAP} target="_blank" rel="noopener" className="underline underline-offset-4 hover:no-underline">Get directions</a></dd></div>
         </div>

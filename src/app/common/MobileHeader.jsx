@@ -9,6 +9,7 @@ import Image from 'next/image'
 import { useSelector } from 'react-redux'
 import { ServicesData } from '../api_data/Services'
 import { MobileNumber } from '../WebSensitives/ContactSensitives'
+import TextSize from '../_seo/components/TextSize'
 import BookAppointMentModel from './BookAppointMentModel'
 
 export default function MobileHeader({ appointmentModel, setAppointmentModel }) {
@@ -77,6 +78,7 @@ export default function MobileHeader({ appointmentModel, setAppointmentModel }) 
                     </div>
 
                     <nav className="px-5 py-6">
+                        <TextSize label className="mb-6 flex min-h-12 items-center gap-3 rounded-full bg-[#E6F1FA] px-6 font-semibold text-[#00205B]" />
                         <ul className="space-y-6 text-[19px] font-medium ">
                             {[
                                 { name: 'Home', path: '/' },

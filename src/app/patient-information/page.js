@@ -1,6 +1,8 @@
 import InfoPage from '@/app/_seo/components/InfoPage'
 import { Section, CheckList, CardGrid, LinkCards, InlineLink } from '@/app/_seo/components/Blocks'
 import ContactDetails from '@/app/_seo/components/ContactDetails'
+import PrintChecklist from '@/app/_seo/components/PrintChecklist'
+import { BRING, REPORTS, QUESTIONS } from '@/app/_seo/content/visit'
 import { buildMetadata } from '@/app/_seo/site'
 
 export const metadata = buildMetadata({
@@ -28,37 +30,16 @@ export default function Page() {
       </Section>
 
       <Section id="what-to-bring" title="What to Bring" tone="gray">
-        <CheckList items={[
-          'Photo ID',
-          'Health insurance card and policy details, if applicable',
-          'List of current medicines and doses',
-          'List of allergies',
-          'Previous prescriptions and discharge summaries',
-          'A family member or friend, if you need support',
-        ]} />
+        <CheckList items={BRING} />
+        <PrintChecklist />
       </Section>
 
       <Section id="reports" title="Medical Reports and Documents">
-        <CheckList items={[
-          'X-ray films or digital images with reports',
-          'MRI or CT scan CDs and reports',
-          'Recent blood test reports',
-          'Operation notes from any previous surgery',
-          'Reports for diabetes, heart, kidney or other conditions',
-          'Physiotherapy notes, if any',
-        ]} />
+        <CheckList items={REPORTS} />
       </Section>
 
       <Section id="questions" title="Questions You May Want to Ask Your Doctor" tone="blue">
-        <CheckList columns={1} items={[
-          'What is causing my symptoms?',
-          'Which tests do I need, and why?',
-          'What are my non-surgical and surgical options?',
-          'What are the benefits and risks of each option?',
-          'What will recovery involve, and how can I prepare?',
-          'Which activities should I avoid for now?',
-          'When should I come back for follow-up?',
-        ]} />
+        <CheckList columns={1} items={QUESTIONS} />
       </Section>
 
       <Section id="visit" title="Hospital Visit Information">

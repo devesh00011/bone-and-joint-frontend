@@ -2,6 +2,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
+import TextSize from '../_seo/components/TextSize'
 import { GALLERY_READY } from '../_seo/content/hospitalPhotos'
 
 export default function PcHeader({ appointmentModel, setAppointmentModel }) {
@@ -22,7 +23,7 @@ export default function PcHeader({ appointmentModel, setAppointmentModel }) {
                             />
                         </div>
 
-                        <p className="text-lg font-extrabold text-white">
+                        <p className="text-[14px] min-[1400px]:text-lg whitespace-nowrap font-extrabold text-white">
                             Bone and Joint Hospital <br /> and Research Centre (Jodhpur)                            {/* and  <br /> Research Centre  (Jodhpur) Private Limited */}
                         </p>
 
@@ -31,7 +32,7 @@ export default function PcHeader({ appointmentModel, setAppointmentModel }) {
 
 
                 <nav>
-                    <ul className="flex items-center gap-5 text-white text-[15px] whitespace-nowrap font-medium">
+                    <ul className="flex items-center gap-3 min-[1400px]:gap-5 text-white text-[15px] whitespace-nowrap font-medium">
                         {[
                             { name: 'Home', path: '/' },
                             { name: 'About Us', path: '/about' },
@@ -52,6 +53,7 @@ export default function PcHeader({ appointmentModel, setAppointmentModel }) {
                             </li>
                         ))}
 
+                        <li><TextSize className="h-10 w-10 rounded-full border border-white/50 hover:border-[#FFB81C] hover:text-[#FFB81C] duration-200" /></li>
                         <li
                             onClick={() => setAppointmentModel(true)}
                             className="px-5 py-2 rounded-full bg-white text-gray-900 text-sm font-semibold hover:bg-[#FFB81C] hover:text-white duration-200 cursor-pointer">

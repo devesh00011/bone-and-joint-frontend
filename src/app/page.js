@@ -6,11 +6,13 @@ import BodyMap from "./home/BodyMap";
 import Faqs from "./home/Faqs";
 import OurServices from "./home/OurServices";
 import KneeSteps from "./_seo/components/KneeSteps";
+import VisitWalk from "./_seo/components/VisitWalk";
 import { buildMetadata } from "./_seo/site";
 import { getAbout } from "./_seo/liveData";
 import { Section, LinkCards, CtaBand } from "./_seo/components/Blocks";
 import { GUIDE_LINKS } from "./_seo/content/pages";
-import { AREAS, GALLERY_READY } from "./_seo/content/hospitalPhotos";
+import { GALLERY_READY } from "./_seo/content/hospitalPhotos";
+import { VISIT_STOPS } from "./_seo/content/visit";
 import { JOURNEY } from "./_seo/content/journey";
 
 export const revalidate = 600;
@@ -23,8 +25,6 @@ export const metadata = buildMetadata({
   image: "/hospital-building-full.jpg",
   imageAlt: "Bone & Joint Hospital building, Jodhpur",
 });
-
-const INSIDE = ["waiting-hall", "consultation-room", "ward", "pharmacy"].map((n) => AREAS.flatMap((a) => a.photos).find((p) => p.src.endsWith(`/${n}.jpg`))).filter(Boolean);
 
 const heading = "scroll-mt-28 text-3xl md:text-5xl font-bold leading-tight";
 const textLink = "inline-block py-2 font-semibold underline underline-offset-4 hover:no-underline";
@@ -79,15 +79,9 @@ export default async function Home() {
       {GALLERY_READY && (
         <section aria-labelledby="inside" className="bg-white px-4 py-14 lg:py-20">
           <div className="max-w-330 mx-auto">
-            <h2 id="inside" className={`${heading} text-[#00205B]`}>Look Inside Before You Visit</h2>
-            <ul className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
-              {INSIDE.map((p) => (
-                <li key={p.src}>
-                  <span className="relative block aspect-4/5 overflow-hidden rounded-xl"><Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 320px, 50vw" className="object-cover" /></span>
-                  <span className="mt-2 block text-gray-700">{p.caption}</span>
-                </li>
-              ))}
-            </ul>
+            <h2 id="inside" className={`${heading} text-[#00205B]`}>Walk Through Your First Visit</h2>
+            <p className="mt-4 mb-8 max-w-2xl text-lg text-gray-600">Six stops, from the gate to the pharmacy.</p>
+            <VisitWalk stops={VISIT_STOPS} />
             <Link href="/our-hospital" className={`${textLink} mt-6 text-[#0077C8]`}>See all hospital photos</Link>
           </div>
         </section>

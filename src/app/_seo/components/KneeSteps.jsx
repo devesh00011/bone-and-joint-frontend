@@ -1,11 +1,11 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { KNEE_STEPS } from '../content/robotic'
 
 // A simplified front view of a knee. The step number switches each layer on or off in globals.css.
 function KneeDrawing({ step }) {
   return (
-    <svg viewBox="0 0 420 460" data-step={step} className="knee w-full max-h-[560px]" role="img" aria-label={`Drawing of a knee, step ${step + 1}: ${KNEE_STEPS[step].title}`}>
+    <svg viewBox="0 0 420 460" data-step={step} className="knee" role="img" aria-label={`Drawing of a knee, step ${step + 1}: ${KNEE_STEPS[step].title}`}>
       <defs>
         <linearGradient id="kn-bone" x1="0" x2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#B9D3EA" /></linearGradient>
         <linearGradient id="kn-metal" x1="0" x2="1"><stop offset="0" stopColor="#F4F8FB" /><stop offset=".5" stopColor="#9FB4C7" /><stop offset="1" stopColor="#5F7A93" /></linearGradient>
@@ -34,23 +34,60 @@ function KneeDrawing({ step }) {
   )
 }
 
+// Side view. The lower leg bends and straightens at the last step.
+function BendCheck() {
+  return (
+    <svg viewBox="0 0 210 170" className="k-bend" aria-hidden="true">
+      <path d="M6 34 70 36c6-6 13-9 20-9 12 0 20 9 20 20s-8 20-20 20c-8 0-14-4-20-9L6 60Z" fill="url(#kn-bone)" />
+      <path d="M84 27c16-2 27 8 27 20s-10 21-24 20" fill="none" stroke="#7F97AD" strokeWidth="7" strokeLinecap="round" />
+      <g className="k-shin">
+        <path d="M122 30 138 34 202 38V58L138 62 122 66Z" fill="url(#kn-bone)" />
+        <path d="M118 29V67" stroke="#7F97AD" strokeWidth="7" strokeLinecap="round" />
+      </g>
+    </svg>
+  )
+}
+
+// The drawing stays in view while the steps scroll past it, and changes with each step.
 export default function KneeSteps() {
   const [step, setStep] = useState(0)
+  const list = useRef(null)
+
+  useEffect(() => {
+    // The step crossing this line is the current one: mid-screen on laptops, lower on phones because the drawing sits on top.
+    const wide = matchMedia('(min-width: 1024px)').matches
+    const seen = new IntersectionObserver((entries) => {
+      const hit = entries.find((e) => e.isIntersecting)
+      if (hit) setStep(Number(hit.target.dataset.step))
+    }, { rootMargin: wide ? '-50% 0px -50% 0px' : '-70% 0px -30% 0px' })
+    list.current.querySelectorAll('li').forEach((li) => seen.observe(li))
+    return () => seen.disconnect()
+  }, [])
+
+  const go = (i) => {
+    const b = list.current.children[i].getBoundingClientRect()
+    const line = innerHeight * (matchMedia('(min-width: 1024px)').matches ? 0.5 : 0.7)
+    scrollBy({ top: b.top + b.height / 2 - line, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+
   return (
-    <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-      <KneeDrawing step={step} />
+    <div className="lg:grid lg:grid-cols-2 lg:gap-16">
+      <div className="knee-stage">
+        <KneeDrawing step={step} />
+        {step === 3 && <BendCheck />}
+      </div>
       <div>
-        <ol className="space-y-2">
+        <ol ref={list}>
           {KNEE_STEPS.map((s, i) => (
-            <li key={s.title}>
+            <li key={s.title} data-step={i} className="knee-step">
               <button
                 type="button"
-                aria-pressed={i === step}
-                onClick={() => setStep(i)}
-                className={`w-full text-left rounded-xl px-5 py-4 cursor-pointer transition-colors duration-300 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#FFB81C] ${i === step ? 'bg-white text-gray-700' : 'text-[#D5E6F5] hover:bg-white/10'}`}
+                aria-current={i === step ? 'step' : undefined}
+                onClick={() => go(i)}
+                className={`w-full text-left rounded-xl px-5 py-5 cursor-pointer transition-colors duration-300 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#FFB81C] ${i === step ? 'bg-white text-gray-700' : 'text-[#D5E6F5] hover:bg-white/10'}`}
               >
-                <span className={`block text-xl font-bold ${i === step ? 'text-[#00205B]' : 'text-white'}`}>{i + 1}. {s.title}</span>
-                <span className="mt-1 block leading-relaxed">{s.text}</span>
+                <span className={`block text-xl lg:text-2xl font-bold ${i === step ? 'text-[#00205B]' : 'text-white'}`}>{i + 1}. {s.title}</span>
+                <span className="mt-1 block leading-relaxed lg:text-lg">{s.text}</span>
               </button>
             </li>
           ))}
