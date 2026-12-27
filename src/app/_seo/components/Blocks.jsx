@@ -7,7 +7,7 @@ import AppointmentButton from './AppointmentButton'
 export function SectionHeading({ id, title, subtitle, light = false }) {
   return (
     <div className="mb-8">
-      <h2 id={id} className={`text-3xl md:text-4xl font-extrabold ${light ? 'text-white' : 'text-gray-800'}`}>
+      <h2 id={id} className={`scroll-mt-28 text-3xl md:text-4xl font-extrabold ${light ? 'text-white' : 'text-gray-800'}`}>
         {title}
       </h2>
       <div className="w-20 h-1 bg-[#00B4D8] mt-4 rounded-full" />
@@ -79,7 +79,7 @@ export function FaqList({ faqs }) {
   )
 }
 
-export function LinkCards({ links }) {
+export function LinkCards({ links, more = 'Learn more →' }) {
   return (
     <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {links.map((l) => (
@@ -90,7 +90,7 @@ export function LinkCards({ links }) {
           >
             <span className="block text-xl text-[#00B4D8] font-bold mb-2">{l.title}</span>
             <span className="block text-gray-600 mb-4">{l.text}</span>
-            <span className="text-md font-medium text-[#0B1C2D]">Learn more →</span>
+            <span className="text-md font-medium text-[#0B1C2D]">{more}</span>
           </Link>
         </li>
       ))}
@@ -127,5 +127,20 @@ export function InlineLink({ href, children }) {
     <Link href={href} className="text-[#007D96] font-semibold underline underline-offset-4 hover:no-underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00B4D8]">
       {children}
     </Link>
+  )
+}
+
+export function Sources({ items }) {
+  return (
+    <div className="max-w-4xl text-sm text-gray-600">
+      <h2 className="font-semibold text-gray-800 mb-2">Sources</h2>
+      <ul className="space-y-1 list-disc pl-5">
+        {items.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} target="_blank" rel="noopener" className="text-[#007D96] underline underline-offset-4 hover:no-underline">{s.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

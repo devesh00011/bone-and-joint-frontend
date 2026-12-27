@@ -2,8 +2,9 @@
 import Image from 'next/image'
 import PageHero from './PageHero'
 import JsonLd from './JsonLd'
-import { Section, Paragraphs, CheckList, CardGrid, FaqList, LinkCards, CtaBand, InlineLink } from './Blocks'
-import { breadcrumbSchema, faqSchema, SITE_URL } from '../site'
+import { Section, Paragraphs, CheckList, CardGrid, FaqList, LinkCards, CtaBand, InlineLink, Sources } from './Blocks'
+import TreatmentDoctors from './TreatmentDoctors'
+import { breadcrumbSchema, faqSchema, procedureSchema } from '../site'
 import { TREATMENTS, treatmentHref } from '../content/treatments'
 
 export default function TreatmentPage({ slug }) {
@@ -21,18 +22,9 @@ export default function TreatmentPage({ slug }) {
     text: TREATMENTS[s].cardText,
   }))
 
-  const procedureSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'MedicalProcedure',
-    name: t.name,
-    description: t.intro,
-    url: `${SITE_URL}${path}`,
-    ...(t.bodyLocation ? { bodyLocation: t.bodyLocation } : {}),
-  }
-
   return (
     <main>
-      <JsonLd data={[breadcrumbSchema(crumbs), procedureSchema, faqSchema(t.faqs)]} />
+      <JsonLd data={[breadcrumbSchema(crumbs), procedureSchema({ name: t.name, description: t.intro, path, bodyLocation: t.bodyLocation }), faqSchema(t.faqs)]} />
       <PageHero title={t.h1} intro={t.intro} breadcrumbs={crumbs} highlights={t.procedure.slice(0, 3).map((step) => step.title)} />
 
       <Section id="overview" title={slug === 'spine-surgery' ? 'Understanding Spine Conditions and Care' : slug === 'pediatric-orthopedics' ? 'Understanding Children’s Bone and Joint Care' : `What Is ${t.name}?`}>
@@ -104,6 +96,8 @@ export default function TreatmentPage({ slug }) {
         </p>
       </Section>
 
+      <TreatmentDoctors slug={slug} />
+
       <Section id="faqs" title={`${t.name} FAQs`}>
         <FaqList faqs={t.faqs} />
       </Section>
@@ -112,9 +106,12 @@ export default function TreatmentPage({ slug }) {
         <LinkCards links={related} />
         <p className="mt-8 text-gray-600">
           See all services on our <InlineLink href="/treatments">treatments page</InlineLink> or read helpful articles on our{' '}
-          <InlineLink href="/blogs">blog</InlineLink>.
+          <InlineLink href="/blogs">blog</InlineLink>. You can also read our <InlineLink href="/guides">patient guides</InlineLink>
+          {' '}or <InlineLink href="/visiting-from-outside-jodhpur">plan a visit from outside Jodhpur</InlineLink>.
         </p>
       </Section>
+
+      {t.sources && <div className="w-full bg-white px-4 pt-10"><div className="seo-container max-w-330 mx-auto"><Sources items={t.sources} /></div></div>}
 
       <div className="w-full bg-white px-4 pb-10">
         <p className="seo-container max-w-330 mx-auto text-sm text-gray-500 border-t border-gray-200 pt-6">

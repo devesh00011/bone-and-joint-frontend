@@ -73,8 +73,88 @@ export const TREATMENTS = {
       { q: 'Will I need physiotherapy afterwards?', a: 'Yes. Rehabilitation is an important part of recovery after any knee replacement, including robotic-assisted surgery.' },
       { q: 'How do I find out if robotic knee replacement is available for me?', a: 'Book a consultation or contact the hospital. The team can confirm current availability and review whether it is appropriate for your knee.' },
     ],
-    related: ['knee-replacement', 'hip-replacement', 'arthroscopy-sports-injury'],
+    related: ['robotic-hip-replacement', 'knee-replacement', 'hip-replacement'],
     ctaTitle: 'Discuss Robotic Knee Replacement With Our Team',
+  },
+
+  'robotic-hip-replacement': {
+    name: 'Robotic Hip Replacement',
+    h1: 'Robotic Hip Replacement in Jodhpur',
+    metaTitle: 'Robotic Hip Replacement in Jodhpur | Bone & Joint Hospital',
+    metaDescription:
+      'How robotic-assisted hip replacement works, how it differs from conventional surgery, what studies show, the risks, and how to consult a surgeon in Jodhpur.',
+    cardText: 'Hip replacement planned and performed with robotic assistance under the surgeon’s control.',
+    bodyLocation: 'Hip',
+    image: null,
+    imageAlt: '',
+    intro:
+      'In robotic-assisted hip replacement, the surgeon uses a computer plan and a guided instrument to place the artificial hip joint. This page explains how it works and what to ask before you decide.',
+    overview: [
+      'A hip replacement removes the damaged ball and socket and fits artificial parts. With robotic assistance, the surgeon plans the size and position of these parts on a computer model of your hip, then uses a guided tool to follow that plan.',
+      'The surgeon controls every step. The system gives measurements during surgery, such as the angle of the socket and the difference in leg length.',
+      'A 2024 review of eight randomised trials found smaller differences in leg length after robotic-assisted surgery. Pain, function and complication rates were similar to conventional hip replacement, and the authors asked for stronger studies.',
+      'Not every hip needs robotic assistance. Please ask our team which options are currently available and suitable for you.',
+    ],
+    whoBenefits: [
+      'People with advanced hip arthritis that limits walking or sleep',
+      'Patients with avascular necrosis (loss of blood supply to the ball of the hip)',
+      'People whose hip shape makes planning more complex, such as after childhood hip problems',
+      'People advised to have a hip replacement who want to understand both methods',
+    ],
+    symptomsTitle: 'Symptoms That May Lead to a Hip Assessment',
+    symptomsIntro: 'These symptoms can have several causes, so an examination comes first.',
+    symptoms: [
+      'Pain in the groin, thigh or buttock while walking',
+      'Difficulty putting on shoes or socks',
+      'Stiffness after sitting',
+      'A limp, or one leg feeling shorter',
+      'Hip pain at night',
+      'Pain that continues despite medicines and physiotherapy',
+    ],
+    procedureTitle: 'How Robotic-Assisted Hip Replacement Works',
+    procedureIntro: 'A simple outline. The exact steps depend on the system used and on your hip.',
+    procedure: [
+      { title: 'Assessment and scans', text: 'The doctor examines your hip and studies X-rays. Some robotic systems also need a CT scan.' },
+      { title: 'Planning on a computer model', text: 'The surgeon plans the size and position of the socket, ball and stem for your hip.' },
+      { title: 'Guided preparation', text: 'Trackers show the position of the bone and instruments. The surgeon prepares the socket within the planned area.' },
+      { title: 'Fitting and checking', text: 'The implant is fitted, and the surgeon checks stability, movement and leg length before closing the wound.' },
+    ],
+    benefits: [
+      { title: 'Planning for your hip', text: 'A computer model helps the surgeon plan implant size and position before the bone is prepared.' },
+      { title: 'Measurements during surgery', text: 'The system shows the socket angle and leg length while the surgeon works.' },
+      { title: 'Leg length', text: 'In trials, differences in leg length were smaller on average. This may not mean better function for every patient.' },
+    ],
+    recovery: [
+      'Recovery follows the same path as conventional hip replacement. You start standing and walking with support when the team says it is safe, and physiotherapy builds strength and balance.',
+      'Your surgeon may ask you to avoid certain positions for a time. Return to driving, work and travel depends on your progress.',
+    ],
+    aftercare: [
+      'Do the exercises your physiotherapist teaches you',
+      'Use a walker or stick for as long as advised',
+      'Follow the hip precautions given by your surgeon',
+      'Keep floors dry, clear and well lit to prevent falls',
+      'Take medicines to prevent clots exactly as prescribed',
+      'Report fever, wound discharge, calf pain or sudden hip pain quickly',
+    ],
+    whenToConsult: [
+      'Hip or groin pain has lasted for several weeks',
+      'You walk less because of hip pain',
+      'You cannot put weight on the leg after a fall; this needs urgent care',
+      'You have been advised a hip replacement and want to understand your options',
+    ],
+    faqs: [
+      { q: 'Does the robot perform the hip replacement?', a: 'No. The surgeon performs the operation. The robotic system helps with planning, measurement and guiding the instrument.' },
+      { q: 'Is robotic hip replacement better than conventional surgery?', a: 'Trials show smaller differences in leg length, but similar pain, function and complication rates so far. Your surgeon can explain what matters for your hip.' },
+      { q: 'What are the risks?', a: 'The risks include infection, blood clots, dislocation, fracture, nerve injury, loosening and the need for another operation. Tracking pins, where used, add a small extra risk.' },
+      { q: 'Can both robotic and conventional methods be used for a hip fracture?', a: 'Hip fractures need urgent assessment, and the treatment is often different. The surgeon decides based on the fracture and your health.' },
+      { q: 'How do I find out if I am suitable?', a: 'Visit the OPD with your X-rays and reports. The surgeon will examine your hip and confirm which options are available.' },
+    ],
+    related: ['hip-replacement', 'robotic-knee-replacement', 'knee-replacement'],
+    sources: [
+      { label: 'Ruangsomboon et al., Journal of Robotic Surgery, 2024', url: 'https://doi.org/10.1007/s11701-024-01949-z' },
+      { label: 'American Academy of Orthopaedic Surgeons: Robotic-Assisted Joint Replacement', url: 'https://orthoinfo.aaos.org/en/treatment/robotic-assisted-joint-replacement/' },
+    ],
+    ctaTitle: 'Discuss Your Hip With Our Team',
   },
 
   'knee-replacement': {
@@ -223,7 +303,7 @@ export const TREATMENTS = {
       { q: 'Are there movements to avoid after surgery?', a: 'Your surgeon may advise certain precautions for a few weeks, depending on the surgical approach used. Follow the specific instructions you receive.' },
       { q: 'Is hip replacement used for fractures?', a: 'Some hip fractures in older adults are treated with partial or total hip replacement. The choice depends on the fracture type and the patient’s health.' },
     ],
-    related: ['knee-replacement', 'fracture-trauma-care', 'robotic-knee-replacement'],
+    related: ['robotic-hip-replacement', 'knee-replacement', 'fracture-trauma-care'],
     ctaTitle: 'Get Your Hip Pain Assessed',
   },
 
@@ -537,3 +617,20 @@ const ADMIN_PAGES = {
 }
 
 export const treatmentHref = (slug) => `/treatments/${ADMIN_PAGES[slug] || slug}`
+
+// The detailed text for an admin panel treatment, if there is one.
+export const detailsFor = (adminSlug) => TREATMENTS[Object.keys(ADMIN_PAGES).find((k) => ADMIN_PAGES[k] === adminSlug)] || null
+
+// Which doctors to show on each treatment, based on the treatments listed on their own pages.
+export const TREATMENT_DOCTORS = {
+  'robotic-joint-replacement-surgery': ['dr-kamlesh-malviya'],
+  'robotic-knee-replacement': ['dr-kamlesh-malviya'],
+  'robotic-hip-replacement': ['dr-kamlesh-malviya'],
+  'knee-replacement': ['dr-kamlesh-malviya', 'dr-rajnish-sharma'],
+  'hip-replacement': ['dr-kamlesh-malviya', 'dr-rajnish-sharma'],
+  'arthroscopic-knee-shoulder-surgery-jodhpur': ['dr-rajnish-sharma'],
+  'microscopic-spine-surgery-jodhpur': ['dr-deepak-shekhawat'],
+  'complex-fracture-surgery-jodhpur': ['dr-hariram-vishnoi'],
+  'minimally-invasive-trauma-surgery-jodhpur': ['dr-hariram-vishnoi'],
+  'advanced-trauma-care-center': ['dr-hariram-vishnoi'],
+}

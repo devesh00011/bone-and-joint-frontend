@@ -1,19 +1,17 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import MainLayout from "./common/MainLayout";
 import { ReduxProvider } from "./redux/provider";
 import JsonLd from "./_seo/components/JsonLd";
-import { SITE_URL, hospitalSchema } from "./_seo/site";
+import { SITE_URL, hospitalSchema, websiteSchema } from "./_seo/site";
 import { getDoctors, getServices } from "./_seo/liveData";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
+  // Only the English letters load early. The Hindi ones load on pages that use them.
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -29,13 +27,10 @@ export default async function RootLayout({ children }) {
   const [services, doctors] = await Promise.all([getServices(), getDoctors()]);
   return (
     <html lang="en">
-      <head>
-        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
-      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${poppins.variable} antialiased`}
       >
-        <JsonLd data={[hospitalSchema]} />
+        <JsonLd data={[hospitalSchema, websiteSchema]} />
         <ReduxProvider
           services={(services || []).map(({ service_testimonials, ...rest }) => rest)}
           doctors={(doctors || []).map(({ email, phone_number, ...rest }) => rest)}

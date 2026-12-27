@@ -1,212 +1,105 @@
-'use client'
-import { post_api } from '@/app/api_helper/api_helper'
-import Loading from '@/app/common/Loading'
-import { FileText, SearchX } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
+import { notFound } from 'next/navigation'
+import JsonLd from '@/app/_seo/components/JsonLd'
+import { CtaBand, InlineLink } from '@/app/_seo/components/Blocks'
+import { getBlogs } from '@/app/_seo/liveData'
+import { articleSchema, breadcrumbSchema, buildMetadata } from '@/app/_seo/site'
 
-export default function Page() {
+export const revalidate = 600
 
-    const [blogData, setBlogData] = useState(null)
+const clean = (text) => String(text || '').replace(/\s+/g, ' ').trim()
 
-    const [loading, setLoading] = useState(false)
-
-    const slug = useParams().slug
-
-    const fetchSectionsBySlug = async () => {
-        try {
-            setLoading(true)
-            const response = await post_api({
-                body: { slug },
-                params: null,
-                path: 'blog/fetch-sections-by-slug'
-            })
-            if (response.status == 200) {
-                setBlogData(response.data.result[0])
-            }
-            else {
-                setBlogData(null)
-            }
-        } catch (error) {
-
-        }
-        finally {
-            setLoading(false)
-        }
-    }
-
-    console.log('blogData', blogData)
-
-    useEffect(() => {
-        if (slug) fetchSectionsBySlug()
-    }, [slug])
-
-    //DESTRUCTURE DATA FROM BLOGS
-    const { blog_author_name, blog_category_id, blog_full_description, blog_image, blog_read_time, blog_sections, blog_slug, blog_title, created_at, meta_description, meta_title, } = blogData || {}
-
-
-    return (
-        <>
-
-            {loading && <div className='h-screen text-lg animate-pulse bg-white flex items-center justify-center w-full text-gray-800'>
-                Loading Blog...
-            </div>}
-
-            {blogData ?
-                <div>
-                    <section className='w-full h-full'>
-                        <div className='max-w-330 mx-auto lg:px-6 px-3'>
-                            <div className='w-full lg:h-[400] md:h-[250] sm:h-[200] h-[150] relative lg:mt-8 mt-4'>
-                                <Image alt='blog image' src={blog_image} fill className='absolute object-cover rounded-xl top-0 left-0 w-full h-full ' />
-                            </div>
-                            <div className='my-5 shadow-md p-5 rounded-xl'>
-
-                                <h1 className='lg:text-3xl text-2xl group my-2 font-semibold text-[#00B4D8] duration-300'>{blog_title}
-                                    <div className='w-[50] h-1.5 my-1 group-hover:w-[100] duration-300 rounded-full bg-[#00B4D8]'></div>
-                                </h1>
-
-                                <p className='mt-2 text-justify text-sm text-gray-700 whitespace-pre-line'>{blog_full_description}
-                                </p>
-                                <button className='text-md my-3 px-4 border-2 border-[#00B4D8] py-1 bg-[#00B4D8] text-white rounded-full'>By Dr Rajnish Sharma</button> <span className='text-md text-gray-600 font-semibold'>| Read Time 9 Min</span>
-                            </div>
-
-                            {
-                                blog_sections?.length >= 1 ?
-
-                                    blog_sections?.map((item, index) => {
-                                        const { sub_content } = item
-                                        console.log('sub_content', sub_content)
-                                        return (
-                                            <section className='my-5 md:p-7 p-5 md:border-2 border-gray-50 rounded-xl shadow-md'>
-                                                <h1 className='lg:text-3xl text-xl group text-gray-900 my-2 font-semibold hover:text-[#00B4D8] duration-300'>
-                                                    {item.section_title}
-                                                </h1>
-                                                <h1 className='lg:text-2xl text-xl group text-gray-900 my-2 font-semibold hover:text-[#00B4D8] duration-300'>
-                                                    {item.section_short_description}
-                                                </h1>
-                                                <div className='grid lg:grid-cols-[auto_40%] md:grid-cols-[auto_35%] justify-between grid-cols-1 lg:items-center gap-10 '>
-                                                    <div>
-                                                        {/* <button className='text-md my-1 px-4 border-2 border-[#00B4D8] py-1 text-[#00B4D8] bg-white rounded-full'>By Dr Rajnish Sharma</button> */}
-                                                        <p className='mt-2 text-justify whitespace-pre-line text-sm text-gray-700'>{item.section_full_description}
-                                                        </p>
-                                                        {sub_content &&
-
-                                                            sub_content.map((item, index) => {
-                                                                const { section_sub_points } = item
-                                                                return (
-                                                                    <div key={index}>
-                                                                        <h3 className='my-3 text-lg font-semibold  text-[#00B4D8]'>{item.section_sub_heading} </h3>
-                                                                        <ol className=''>
-                                                                            {section_sub_points.map((sItem, SIndex) => {
-                                                                                return (
-                                                                                    <li key={SIndex} className='flex text-md items-center text-gray-800 gap-2'>
-                                                                                        <div className='w-2 h-2 animate-pulse rounded-full bg-[#00B4D8] '></div>
-                                                                                        {sItem}
-                                                                                    </li>
-                                                                                )
-                                                                            })}
-                                                                        </ol></div>
-                                                                )
-                                                            })
-
-                                                        }
-
-                                                    </div>
-                                                    <div className='relative lg:w-full lg:h-[350] w-full h-[250] overflow-hidden cursor-pointer'>
-                                                        <Image fill src={item.section_image} className='w-full h-full hover:scale-[1.1] duration-300  object-cover rounded-xl' alt='blog section image' />
-                                                    </div>
-                                                </div>
-                                            </section>
-                                        )
-                                    })
-                                    :
-                                    <NoSectionCard />
-                            }
-
-
-
-                        </div>
-                    </section>
-                </div>
-                :
-                <NoBlogFound />
-
-            }
-
-        </>
-    )
+export async function generateStaticParams() {
+    return ((await getBlogs()) || []).map((b) => ({ slug: b.blog_slug }))
 }
 
-
-export function NoSectionCard() {
-    return (
-        <div className="w-full my-6">
-            <div className="w-full border border-gray-200 rounded-2xl shadow-sm p-6 bg-linear-to-r from-gray-50 to-white flex flex-col lg:flex-row items-center justify-between gap-6">
-
-                {/* Left Content */}
-                <div className="flex-1">
-                    <h2 className="text-xl lg:text-2xl font-semibold text-gray-800 mb-2">
-                        No Sections Available
-                    </h2>
-
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                        This blog currently does not have any sections. Please check back later
-                        or explore other blogs for more detailed content.
-                    </p>
-
-                    <Link
-                        href="/blogs"
-                        className="inline-block mt-4 px-5 py-2 rounded-full border border-[#00B4D8] text-[#00B4D8] hover:bg-[#00B4D8] hover:text-white transition duration-300"
-                    >
-                        Explore Blogs
-                    </Link>
-                </div>
-
-                {/* Right Icon */}
-                <div className="flex items-center justify-center w-[120] h-[120] rounded-full bg-[#00B4D8]/10">
-                    <FileText size={50} className="text-[#00B4D8]" />
-                </div>
-
-            </div>
-        </div>
-    );
+export async function generateMetadata({ params }) {
+    const { slug } = await params
+    const blog = (await getBlogs())?.find((b) => b.blog_slug === slug)
+    if (!blog) return {}
+    return buildMetadata({
+        title: clean(blog.meta_title) || blog.blog_title,
+        description: clean(blog.meta_description) || clean(blog.blog_full_description).slice(0, 155),
+        path: `/blogs/category/${slug}`,
+        image: blog.blog_image || undefined,
+        imageAlt: blog.blog_title,
+        type: 'article',
+    })
 }
 
-export function NoBlogFound() {
+export default async function BlogPage({ params }) {
+    const { slug } = await params
+    const blogs = await getBlogs()
+    // During an API outage this keeps the last good copy of the page online.
+    if (!blogs) throw new Error('The hospital API did not respond')
+    const blog = blogs.find((b) => b.blog_slug === slug)
+    if (!blog) notFound()
+
+    const path = `/blogs/category/${slug}`
+    const title = clean(blog.blog_title)
+    const date = new Date(blog.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })
+
     return (
-        <div className="w-full h-[60vh] flex items-center justify-center bg-linear-to-br from-white to-gray-50 px-4">
-
-            <div className="text-center max-w-md w-full">
-
-                {/* Icon */}
-                <div className="flex justify-center mb-6">
-                    <div className="w-20 h-20 flex items-center justify-center rounded-full bg-[#00B4D8]/10">
-                        <SearchX size={40} className="text-[#00B4D8]" />
+        <article>
+            <JsonLd
+                data={[
+                    breadcrumbSchema([{ name: 'Home', href: '/' }, { name: 'Blogs', href: '/blogs' }, { name: title, href: path }]),
+                    articleSchema({ title, description: clean(blog.meta_description), path, published: blog.created_at, modified: blog.updated_at, image: blog.blog_image }),
+                ]}
+            />
+            <div className='max-w-330 mx-auto lg:px-6 px-3 bg-white'>
+                {blog.blog_image && (
+                    <div className='w-full lg:h-[400] md:h-[250] sm:h-[200] h-[150] relative lg:mt-8 mt-4'>
+                        <Image alt={title} src={blog.blog_image} fill priority sizes='100vw' className='object-cover rounded-xl' />
                     </div>
+                )}
+                <div className='my-5 shadow-md p-5 rounded-xl'>
+                    <nav aria-label='Breadcrumb' className='text-sm text-gray-600 mb-3'>
+                        <Link href='/' className='hover:underline'>Home</Link> › <Link href='/blogs' className='hover:underline'>Blogs</Link>
+                    </nav>
+                    <h1 className='lg:text-3xl text-2xl my-2 font-semibold text-[#007D96]'>{title}</h1>
+                    <p className='text-sm text-gray-600'>By {clean(blog.blog_author_name)} · {date} · {blog.blog_read_time} min read</p>
+                    <p className='mt-4 text-gray-700 leading-relaxed whitespace-pre-line'>{blog.blog_full_description?.trim()}</p>
                 </div>
 
-                {/* Heading */}
-                <h1 className="text-2xl lg:text-3xl font-semibold text-gray-800">
-                    No Blogs Found
-                </h1>
+                {(blog.sections || []).map((s) => {
+                    const lists = (s.sub_content || [])
+                        .map((x) => ({ title: clean(x.section_sub_heading), points: (x.section_sub_points || []).map(clean).filter(Boolean) }))
+                        .filter((x) => x.points.length)
+                    return (
+                        <section key={s.id} className='my-5 md:p-7 p-5 border border-gray-100 rounded-xl shadow-md'>
+                            <h2 className='lg:text-3xl text-xl text-gray-900 my-2 font-semibold'>{clean(s.section_title)}</h2>
+                            <p className='text-lg text-gray-800 my-2'>{clean(s.section_short_description)}</p>
+                            <div className={s.section_image ? 'grid md:grid-cols-[auto_38%] gap-10 lg:items-center' : ''}>
+                                <div>
+                                    <p className='mt-2 whitespace-pre-line leading-relaxed text-gray-700'>{s.section_full_description?.trim()}</p>
+                                    {lists.map((x, i) => (
+                                        <div key={i}>
+                                            {x.title && <h3 className='my-3 text-lg font-semibold text-[#007D96]'>{x.title}</h3>}
+                                            <ul className='list-disc pl-5 space-y-1 text-gray-800'>
+                                                {x.points.map((p, j) => <li key={j}>{p}</li>)}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </div>
+                                {s.section_image && (
+                                    <div className='relative w-full lg:h-[350] h-[250]'>
+                                        <Image fill src={s.section_image} sizes='(min-width: 768px) 38vw, 100vw' className='object-cover rounded-xl' alt={clean(s.section_title)} />
+                                    </div>
+                                )}
+                            </div>
+                        </section>
+                    )
+                })}
 
-                {/* Description */}
-                <p className="text-gray-600 mt-3 text-sm leading-relaxed">
-                    We couldn't find any blogs matching your request. Try exploring other
-                    topics or come back later for fresh content.
+                <p className='my-8 text-gray-600'>
+                    Related: <InlineLink href='/treatments/arthroscopic-knee-shoulder-surgery-jodhpur'>arthroscopic knee and shoulder surgery</InlineLink>,{' '}
+                    <InlineLink href='/guides/knee-pain-when-to-see-a-doctor'>when to see a doctor for knee pain</InlineLink> and{' '}
+                    <InlineLink href='/doctors'>our doctors</InlineLink>. This article is general information and does not replace a doctor’s advice.
                 </p>
-
-                {/* Button */}
-                <Link
-                    href="/blogs"
-                    className="inline-block mt-6 px-6 py-2.5 rounded-full font-medium border border-[#00B4D8] text-[#00B4D8] hover:bg-[#00B4D8] hover:text-white transition-all duration-300 shadow-sm hover:shadow-md"
-                >
-                    Explore Blogs
-                </Link>
-
             </div>
-        </div>
-    );
+            <CtaBand />
+        </article>
+    )
 }

@@ -6,7 +6,7 @@ export const SITE_NAME = "Bone & Joint Hospital and Research Centre";
 
 // Verified facts, copied from the existing Footer.jsx (not invented).
 export const HOSPITAL_ADDRESS =
-  "15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Jodhpur, Rajasthan";
+  "15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Pal Road, Jodhpur, Rajasthan";
 export const HOSPITAL_EMAIL = "Bonenjoint@gmail.com";
 export const OPD_HOURS = "Mon–Sat, 11:00 AM – 2:00 PM";
 
@@ -16,19 +16,21 @@ export const OPD_HOURS = "Mon–Sat, 11:00 AM – 2:00 PM";
  * Builds a complete, unique Next.js metadata object for a new page.
  * metadataBase is set per page so the existing root layout.js stays untouched.
  */
-export function buildMetadata({ title, description, path, image, imageAlt, type = "website" }) {
+export function buildMetadata({ title, description, path, image, imageAlt, type = "website", languages, locale = "en_IN" }) {
+  image = image || "/hospital-building.jpg";
+  imageAlt = imageAlt || "Bone & Joint Hospital building, Jodhpur";
   return {
     metadataBase: new URL(SITE_URL),
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(languages ? { languages } : {}) },
     openGraph: {
       title,
       description,
       url: path,
       siteName: SITE_NAME,
       type,
-      locale: "en_IN",
+      locale,
       ...(image ? { images: [{ url: image, alt: imageAlt || title }] } : {}),
     },
     twitter: {
@@ -53,24 +55,113 @@ export function breadcrumbSchema(items) {
   };
 }
 
+const HOSPITAL_ID = `${SITE_URL}/#hospital`;
+const ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: "15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Pal Road",
+  addressLocality: "Jodhpur",
+  addressRegion: "Rajasthan",
+  addressCountry: "IN",
+};
+
 export const hospitalSchema = {
   "@context": "https://schema.org",
   "@type": "Hospital",
-  "@id": `${SITE_URL}/#hospital`,
+  "@id": HOSPITAL_ID,
   name: SITE_NAME,
+  alternateName: ["Bone & Joint Hospital, Jodhpur", "Bone and Joint Hospital"],
   url: SITE_URL,
+  logo: `${SITE_URL}/logo.PNG`,
   image: `${SITE_URL}/hospital-building.jpg`,
   telephone: ["+91-92160-80071", "+91-291-2110000"],
   medicalSpecialty: "Orthopedic",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Pal Road",
-    addressLocality: "Jodhpur",
-    addressRegion: "Rajasthan",
-    addressCountry: "IN",
-  },
+  address: ADDRESS,
   geo: { "@type": "GeoCoordinates", latitude: 26.2501888, longitude: 72.9789431 },
+  hasMap: "https://www.google.com/maps/search/?api=1&query=26.2501888%2C72.9789431",
+  areaServed: [
+    { "@type": "City", name: "Jodhpur" },
+    { "@type": "State", name: "Rajasthan" },
+  ],
+  // The hospital's emergency is open day and night; the OPD has its own hours.
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "00:00",
+    closes: "23:59",
+  },
+  department: {
+    "@type": "MedicalClinic",
+    name: "Orthopaedic OPD, Bone & Joint Hospital",
+    image: `${SITE_URL}/hospital-building.jpg`,
+    telephone: "+91-92160-80071",
+    address: ADDRESS,
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "11:00",
+      closes: "14:00",
+    },
+  },
 };
+
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "Bone & Joint Hospital, Jodhpur",
+  alternateName: SITE_NAME,
+  url: SITE_URL,
+  publisher: { "@id": HOSPITAL_ID },
+};
+
+export function doctorSchema(d) {
+  const url = `${SITE_URL}/doctors/${d.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${url}#doctor`,
+      name: d.name,
+      url,
+      image: d.profile_image || undefined,
+      jobTitle: d.primary_specialization,
+      description: d.short_description,
+      worksFor: { "@id": HOSPITAL_ID },
+      ...(d.post_name ? { hasCredential: { "@type": "EducationalOccupationalCredential", name: d.post_name } } : {}),
+      ...(d.other_services?.length ? { knowsAbout: d.other_services } : {}),
+    },
+  };
+}
+
+export function procedureSchema({ name, description, path, bodyLocation }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalProcedure",
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    ...(bodyLocation ? { bodyLocation } : {}),
+  };
+}
+
+export function articleSchema({ title, description, path, published, modified, image, reviewer, lang = "en-IN" }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    inLanguage: lang,
+    mainEntityOfPage: `${SITE_URL}${path}`,
+    image: image || `${SITE_URL}/hospital-building.jpg`,
+    datePublished: published,
+    dateModified: modified || published,
+    author: { "@type": "Organization", "@id": HOSPITAL_ID, name: SITE_NAME, url: SITE_URL },
+    publisher: { "@id": HOSPITAL_ID },
+    ...(reviewer ? { editor: { "@type": "Person", name: reviewer.name, url: `${SITE_URL}/doctors/${reviewer.slug}` } } : {}),
+  };
+}
 
 export function faqSchema(faqs) {
   return {

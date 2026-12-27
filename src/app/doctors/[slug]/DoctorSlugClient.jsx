@@ -10,6 +10,17 @@ import BookAppointMentModel from "@/app/common/BookAppointMentModel";
 import React from 'react'
 import { MobileNumber } from "@/app/WebSensitives/ContactSensitives";
 
+// Treatments on a doctor's page that have their own page.
+const TREATMENT_LINKS = {
+    'Microscopic Spine Surgery': 'microscopic-spine-surgery-jodhpur',
+    'Arthroscopic Knee Surgery': 'arthroscopic-knee-shoulder-surgery-jodhpur',
+    'Arthroscopic Shoulder Surgery': 'arthroscopic-knee-shoulder-surgery-jodhpur',
+    'Knee Replacement Surgery': 'knee-replacement',
+    'Hip Replacement Surgery': 'hip-replacement',
+    'Robotic Joint Replacement Surgery': 'robotic-joint-replacement-surgery',
+    'Complex Fracture Surgery': 'complex-fracture-surgery-jodhpur',
+}
+
 export default function DoctorSlugClient() {
     const { slug } = useParams();
 
@@ -124,14 +135,11 @@ export default function DoctorSlugClient() {
 
                         <div className="grid md:grid-cols-4 gap-6">
                             {other_services?.map((item, index) => {
-                                return (
-                                    <div
-                                        key={index}
-                                        className="bg-white border-2 hover:border-transparent border-gray-300 shadow-lg text-[#0B1C2D] rounded-2xl p-6 text-center hover:bg-[#00B4D8] hover:text-white transition cursor-pointer"
-                                    >
-                                        {item}
-                                    </div>
-                                )
+                                const page = TREATMENT_LINKS[item?.trim()]
+                                const card = "block bg-white border-2 border-gray-300 shadow-lg text-[#0B1C2D] rounded-2xl p-6 text-center"
+                                return page
+                                    ? <Link key={index} href={`/treatments/${page}`} className={`${card} hover:border-transparent hover:bg-[#00B4D8] hover:text-white transition`}>{item}</Link>
+                                    : <div key={index} className={card}>{item}</div>
                             })}
 
                         </div>

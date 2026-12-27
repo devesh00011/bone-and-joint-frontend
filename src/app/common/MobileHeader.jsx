@@ -1,4 +1,5 @@
 'use client'
+import { FIXED_PAGES } from '../_seo/content/pages'
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { HiMenuAlt3 } from 'react-icons/hi'
@@ -101,6 +102,12 @@ export default function MobileHeader({ appointmentModel, setAppointmentModel }) 
                                         } duration-500 overflow-hidden p-3 origin-top-left w-full bg-gray-50 transition-all ease-in-out`}
                                 >
                                     <ul className="py-2">
+                                        {FIXED_PAGES.map(({ slug, name }) => (
+                                            <Link key={slug} href={`/treatments/${slug}`}><li onClick={() => setMenuOpen(false)} className="text-[15px] font-medium text-gray-700 py-3 px-3 hover:bg-blue-100 hover:text-blue-700 rounded-md">
+                                                {name}
+                                                <div className="w-5 rounded-full h-[3] mt-1 bg-[#00B4D8]"></div>
+                                            </li></Link>
+                                        ))}
                                         {servicesData.map((item, index) => {
                                             return (
                                                 <Link key={index} href={`/treatments/${item.service_slug}`}><li onClick={() => setMenuOpen(false)} key={index} className="text-[15px] font-medium text-gray-700 py-3 px-3 hover:bg-blue-100 hover:text-blue-700 hover:pl-5 transition-all duration-200 cursor-pointer rounded-md">

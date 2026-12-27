@@ -1,5 +1,6 @@
 'use client'
 import React from 'react'
+import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 
@@ -46,9 +47,11 @@ export default function DoctorClient() {
                                     {/* Doctor Info + Image */}
                                     <td className="px-10  py-5">
                                         <div className="flex items-center gap-4">
-                                            <img
+                                            <Image
                                                 src={item.profile_image}
                                                 alt={item.name}
+                                                width={56}
+                                                height={56}
                                                 className="w-14 h-14 rounded-full object-cover"
                                             />
                                             <span className="lg:font-bold font-normal text-[#00B4D8]">

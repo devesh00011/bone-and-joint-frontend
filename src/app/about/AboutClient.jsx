@@ -146,7 +146,7 @@ export default function AboutClient({ initialData = null }) {
                         <Link key={index} href={`/treatments/${service.service_slug}`}>
                             <div className=' shadow-xl group overflow-hidden rounded-xl'>
 
-                                <img src={service.service_image} className='rounded-t-xl group-hover:scale-105 duration-500 cursor-pointer' />
+                                <Image src={service.service_image} alt={service.service_name} width={640} height={360} sizes="(min-width: 768px) 33vw, 100vw" className='w-full h-auto rounded-t-xl group-hover:scale-105 duration-500 cursor-pointer' />
 
                                 <div
                                     key={index}

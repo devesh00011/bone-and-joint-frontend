@@ -1,4 +1,5 @@
 import axios from "axios";
+import { smallImages } from "../_seo/smallImages";
 
 const api_base_url = process.env.NEXT_PUBLIC_API_BASE;
 
@@ -82,7 +83,7 @@ export const get_api = async ({ params, path }) => {
 
         const response = await axios.get(url);
 
-        return response;
+        return { ...response, data: smallImages(response.data) };
 
     } catch (error) {
         console.log(error);

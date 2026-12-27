@@ -4,9 +4,10 @@ import JsonLd from './JsonLd'
 import { CtaBand } from './Blocks'
 import { breadcrumbSchema } from '../site'
 
-export default function InfoPage({ title, intro, path, crumbName, extraSchema = [], showCtas = true, cta = true, ctaTitle, children }) {
+export default function InfoPage({ title, intro, path, crumbName, extraSchema = [], showCtas = true, cta = true, ctaTitle, parent, home = 'Home', children }) {
   const crumbs = [
-    { name: 'Home', href: '/' },
+    { name: home, href: '/' },
+    ...(parent ? [parent] : []),
     { name: crumbName || title, href: path },
   ]
   return (

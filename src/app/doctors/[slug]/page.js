@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getDoctors } from '@/app/_seo/liveData'
-import { buildMetadata } from '@/app/_seo/site'
+import JsonLd from '@/app/_seo/components/JsonLd'
+import { breadcrumbSchema, buildMetadata, doctorSchema } from '@/app/_seo/site'
 import DoctorSlugClient from './DoctorSlugClient'
 
 export const revalidate = 600
@@ -28,6 +29,17 @@ export default async function DoctorPage({ params }) {
   const items = await getDoctors()
   // During an API outage this keeps the last good copy of the page online.
   if (!items) throw new Error('The hospital API did not respond')
-  if (!items.some((x) => x.slug === slug)) notFound()
-  return <DoctorSlugClient />
+  const doctor = items.find((x) => x.slug === slug)
+  if (!doctor) notFound()
+  return (
+    <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([{ name: 'Home', href: '/' }, { name: 'Doctors', href: '/doctors' }, { name: doctor.name, href: `/doctors/${slug}` }]),
+          doctorSchema(doctor),
+        ]}
+      />
+      <DoctorSlugClient />
+    </>
+  )
 }

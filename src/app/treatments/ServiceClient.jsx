@@ -1,5 +1,6 @@
 'use client'
 import React from 'react'
+import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { FIXED_PAGES } from "../_seo/content/pages";
@@ -24,7 +25,7 @@ export default function ServiceClient() {
                 </div>
 
                 {/* Joint replacement guides */}
-                <div className="grid sm:grid-cols-3 gap-6 mb-10">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
                     {FIXED_PAGES.map(({ slug, name, text }) => (
                         <Link key={slug} href={`/treatments/${slug}`} className="rounded-lg border border-white/30 p-5 text-white hover:bg-white/10 duration-200">
                             <h2 className="text-xl font-bold">{name}</h2>
@@ -40,14 +41,14 @@ export default function ServiceClient() {
                             key={index}
                             className="bg-white/85 hover:bg-white rounded-lg p-6 shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer border border-gray-100 hover:-translate-y-4"
                         >
-                            <img src={service.service_image} alt={service.service_name} className="rounded-xl hover:brightness-105 object-cover h-[180] w-full mb-3" />
-                            <div className="mb-4 text-xl text-[#00B4D8] font-bold">
-                                {service.service_name}
-                            </div>
+                            <Image src={service.service_image} alt={service.service_name} width={640} height={360} sizes="(min-width: 768px) 33vw, 100vw" className="rounded-xl hover:brightness-105 object-cover h-[180] w-full mb-3" />
+                            <h2 className="mb-4 text-xl text-[#00B4D8] font-bold">
+                                <Link href={`/treatments/${service.service_slug}`}>{service.service_name}</Link>
+                            </h2>
 
-                            <h3 className="text-md text-gray-800 line-clamp-2 mb-2">
+                            <p className="text-md text-gray-800 line-clamp-2 mb-2">
                                 {service.short_description}
-                            </h3>
+                            </p>
 
                             {/* <p className="text-sm text-gray-500">
                                 {service.full_details}

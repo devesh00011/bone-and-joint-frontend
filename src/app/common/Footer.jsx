@@ -7,7 +7,7 @@ import BookAppointMentModel from './BookAppointMentModel';
 import { useSelector } from 'react-redux';
 import { MobileNumber, TelePhoneNumber } from '../WebSensitives/ContactSensitives';
 import { CiMail } from 'react-icons/ci';
-import { FIXED_PAGES } from '../_seo/content/pages';
+import { FIXED_PAGES, HELP_LINKS } from '../_seo/content/pages';
 
 export default function Footer() {
     const servicesData = useSelector((store) => store.service)
@@ -83,11 +83,11 @@ export default function Footer() {
                                     Contact Us
                                 </Link>
                             </li>
-                            {/* <li>
-                                <Link href="/blogs" className="hover:text-[#00B4D8] duration-200">
-                                    Blogs
-                                </Link>
-                            </li> */}
+                            {HELP_LINKS.map(({ href, name }) => (
+                                <li key={href}>
+                                    <Link href={href} className="hover:text-[#00B4D8] duration-200">{name}</Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
@@ -132,7 +132,7 @@ export default function Footer() {
                             <Link href={`https://www.google.com/maps/place/BONE+AND+JOINT+HOSPITAL+AND+RESEARCH+CENTRE/@26.2501936,72.9763682,17z/data=!3m1!4b1!4m6!3m5!1s0x39418f94213c7c3d:0xc6dbd348d6596fc7!8m2!3d26.2501888!4d72.9789431!16s%2Fg%2F11yv0v5krv?entry=tts&g_ep=EgoyMDI2MDQxNS4wIPu8ASoASAFQAw%3D%3D&skid=96367be6-b1d8-4554-a3e7-a159b6177d48`}><p className="flex items-start gap-3 mt-3 hover:text-cyan-600 duration-100">
                                 <FaMapMarkerAlt className="text-[#00B4D8] text-md mt-1" />
                                 <span>
-                                    15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Jodhpur, Rajasthan
+                                    15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Pal Road, Jodhpur, Rajasthan
                                 </span>
                             </p></Link>
 
