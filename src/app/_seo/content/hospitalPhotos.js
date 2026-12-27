@@ -8,7 +8,7 @@ export const AREAS = [
   {
     id: 'building', name: 'Building and Entrance',
     text: 'The hospital is on Pal Road, opposite Samrat Ashok Udhyan.',
-    photos: [{ src: '/hospital-building.jpg', alt: 'Bone & Joint Hospital building on Pal Road, Jodhpur', caption: 'The hospital building at dusk' }],
+    photos: [{ src: '/hospital-building-full.jpg', alt: 'Bone & Joint Hospital building on Pal Road, Jodhpur', caption: 'The hospital building at dusk', whole: true, pos: '65% 50%' }],
     needed: ['Front view in daylight', 'Main entrance and ramp'],
   },
   {

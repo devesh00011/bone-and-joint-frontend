@@ -20,7 +20,7 @@ export const metadata = buildMetadata({
   description:
     "Orthopaedic hospital on Pal Road, Jodhpur: robotic knee and hip replacement, spine surgery, arthroscopy and fracture care. OPD Mon–Sat, 11 AM–2 PM; emergency 24/7.",
   path: "/",
-  image: "/hospital-building.jpg",
+  image: "/hospital-building-full.jpg",
   imageAlt: "Bone & Joint Hospital building, Jodhpur",
 });
 

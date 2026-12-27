@@ -32,8 +32,8 @@ export default function AboutUs({ initialData = null }) {
 
     // ✅ Safe fallback values
     const description = aboutUsData?.description || "Loading content..."
-    const pc_image = aboutUsData?.pc_image || "/hospital-building.jpg"
-    const mobile_image = aboutUsData?.mobile_image || "/hospital-building.jpg"
+    const pc_image = aboutUsData?.pc_image || "/hospital-building-full.jpg"
+    const mobile_image = aboutUsData?.mobile_image || "/hospital-building-full.jpg"
 
     const points = aboutUsData?.points?.length
         ? aboutUsData.points

@@ -27,7 +27,7 @@ export default function PhotoGallery({ areas }) {
             </div>
             <ul className="photo-grid">
               {a.photos.map((p) => (
-                <li key={p.src} className={p.tall ? 'row-span-2' : ''}>
+                <li key={p.src} className={p.whole ? 'photo-whole' : p.tall ? 'row-span-2' : ''}>
                   <button type="button" onClick={() => open(p.src)} aria-label={`Open photo: ${p.caption}`} className="group relative block w-full h-full overflow-hidden rounded-xl cursor-zoom-in focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#0077C8]">
                     <Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 60vw, 100vw" style={{ objectPosition: p.pos }} className="object-cover motion-safe:transition-transform duration-700 group-hover:scale-105" />
                     <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#00205B]/90 to-transparent px-5 pt-12 pb-4 text-left text-white font-medium">{p.caption}</span>

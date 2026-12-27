@@ -17,7 +17,7 @@ export const OPD_HOURS = "Mon–Sat, 11:00 AM – 2:00 PM";
  * metadataBase is set per page so the existing root layout.js stays untouched.
  */
 export function buildMetadata({ title, description, path, image, imageAlt, type = "website", languages, locale = "en_IN" }) {
-  image = image || "/hospital-building.jpg";
+  image = image || "/hospital-building-full.jpg";
   imageAlt = imageAlt || "Bone & Joint Hospital building, Jodhpur";
   return {
     metadataBase: new URL(SITE_URL),
@@ -72,7 +72,7 @@ export const hospitalSchema = {
   alternateName: ["Bone & Joint Hospital, Jodhpur", "Bone and Joint Hospital"],
   url: SITE_URL,
   logo: `${SITE_URL}/logo.PNG`,
-  image: `${SITE_URL}/hospital-building.jpg`,
+  image: `${SITE_URL}/hospital-building-full.jpg`,
   telephone: ["+91-92160-80071", "+91-291-2110000"],
   medicalSpecialty: "Orthopedic",
   address: ADDRESS,
@@ -92,7 +92,7 @@ export const hospitalSchema = {
   department: {
     "@type": "MedicalClinic",
     name: "Orthopaedic OPD, Bone & Joint Hospital",
-    image: `${SITE_URL}/hospital-building.jpg`,
+    image: `${SITE_URL}/hospital-building-full.jpg`,
     telephone: "+91-92160-80071",
     address: ADDRESS,
     openingHoursSpecification: {
@@ -154,7 +154,7 @@ export function articleSchema({ title, description, path, published, modified, i
     description,
     inLanguage: lang,
     mainEntityOfPage: `${SITE_URL}${path}`,
-    image: image || `${SITE_URL}/hospital-building.jpg`,
+    image: image || `${SITE_URL}/hospital-building-full.jpg`,
     datePublished: published,
     dateModified: modified || published,
     author: { "@type": "Organization", "@id": HOSPITAL_ID, name: SITE_NAME, url: SITE_URL },
