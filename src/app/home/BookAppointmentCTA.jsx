@@ -27,8 +27,8 @@ export default function BookAppointmentCTA() {
           </h2>
 
           <p className="mt-4 text-blue-100">
-            Get expert orthopaedic care from experienced Bone and Joint specialists.
-            Your journey to a pain-free life starts here.
+            Consult an orthopaedic surgeon about bone, joint and spine problems.
+            OPD: Monday to Saturday, 11:00 AM – 2:00 PM.
           </p>
 
           {/* CTA Buttons */}

@@ -1,49 +1,33 @@
-import { get_api } from "@/app/api_helper/api_helper";
-import ServiceSlugClient from "./ServiceSlugClient";
-export const dynamic = "force-dynamic";
+import { notFound } from 'next/navigation'
+import { getServices } from '@/app/_seo/liveData'
+import { buildMetadata } from '@/app/_seo/site'
+import ServiceSlugClient from './ServiceSlugClient'
 
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
+export const revalidate = 600
 
-  console.log('slug', slug, slug)
-
-  try {
-    const res = await get_api({
-      params: slug,
-      path: 'service/view'
-    });
-
-    console.log('res', res.data.response)
-
-    const services = res?.data?.response; // array
-
-    // 👇 yahan filter karo
-    const service = services?.find(
-      (item) => item?.service_slug === slug
-    );
-
-    console.log('Matched service:', service);
-
-    return {
-      title: service?.meta_title || service?.service_name || "Services",
-      description:
-        service?.meta_description ||
-        service?.meta_title ||
-        "Treatments | Bone and Joint Hospital",
-    };
-  } catch (error) {
-    return {
-      title: "Treatments | Bone and Joint Hospital",
-      description: "Treatments | Bone and Joint Hospital",
-    };
-  }
+export async function generateStaticParams() {
+  return ((await getServices()) || []).map((item) => ({ slug: item.service_slug }))
 }
 
-export default function ServicesSlug() {
-  return (
-    <>
-      <ServiceSlugClient />
-    </>
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const item = (await getServices())?.find((x) => x.service_slug === slug)
+  if (!item) return {}
+  const clean = (text) => String(text || '').replace(/\s+/g, ' ').trim()
+  return buildMetadata({
+    title: clean(item.meta_title) || `${item.service_name} | Bone & Joint Hospital`,
+    description: clean(item.meta_description || item.short_description),
+    path: `/treatments/${slug}`,
+    image: item.service_image || undefined,
+    imageAlt: item.service_name,
+  })
+}
 
-  )
+export default async function ServicesSlug({ params }) {
+  const { slug } = await params
+  const items = await getServices()
+  // During an API outage this keeps the last good copy of the page online.
+  if (!items) throw new Error('The hospital API did not respond')
+  if (!items.some((x) => x.service_slug === slug)) notFound()
+  return <ServiceSlugClient />
 }

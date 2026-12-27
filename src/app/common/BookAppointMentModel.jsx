@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link'
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { IoIosArrowDroprightCircle } from "react-icons/io";
 import { Doctors } from '../api_data/Doctors';
 import Swal from 'sweetalert2';
@@ -18,9 +18,6 @@ export default function BookAppointMentModel({ appointmentModel, setAppointmentM
 
     const allDoctors = useSelector((state) => state.doctor);
 
-    useEffect(() => {
-        selectedTab && alert(`${selectedTab} selected`)
-    }, [selectedTab])
 
 
 
@@ -47,6 +44,10 @@ export default function BookAppointMentModel({ appointmentModel, setAppointmentM
 
     const handleSubmit = async (event) => {
         event.preventDefault()
+        if (!selectedTab) {
+            Swal.fire({ title: 'Please select a day', icon: 'info' })
+            return
+        }
         setLoading(true)
 
         try {
@@ -61,7 +62,7 @@ export default function BookAppointMentModel({ appointmentModel, setAppointmentM
             })
             if (response.data.success) {
                 Swal.fire({
-                    title: 'Apointment Booked',
+                    title: 'Appointment Booked',
                     icon: 'success',
                     timer: 2000
                 }).then((res) => {
@@ -272,11 +273,11 @@ export default function BookAppointMentModel({ appointmentModel, setAppointmentM
                     </div>
                     :
                     <div>
-                        <h1 className="text-gray-900 group font-bold text-3xl">
+                        <div className="text-gray-900 group font-bold text-3xl">
                             Select Doctor
                             <div className='w-[40] mt-1 h-[5] group-hover:w-[70] duration-200 bg-[#00B4D8] rounded-full'></div>
-                        </h1>
-                        <p className='my-2 font-semibold text-xl text-gray-800 border border-gray-300 p-3 '><span className='text-[#005c6e] font-bold'>Timing</span> - 9.00am to 6.00pm</p>
+                        </div>
+                        <p className='my-2 font-semibold text-xl text-gray-800 border border-gray-300 p-3 '><span className='text-[#005c6e] font-bold'>Timing</span> - Mon to Sat, 11:00 AM to 2:00 PM</p>
                         {allDoctors.map((item, index) => {
                             return (
                                 <div key={index} onClick={() => setSelectedDoctor(item)} className={`border-gray-300 py-4 hover:bg-[#0b1c2d] hover:text-white  duration-300 capitalize px-6 cursor-pointer border rounded-xl my-4 group flex items-center justify-between`}>

@@ -1,10 +1,11 @@
-import React from 'react'
 import ContactClient from './ContactClient'
+import { buildMetadata } from '../_seo/site'
 
-export const metadata = {
-    title: 'Contact Us | Connect with Bone and Joint Hospital in Jodhpur',
-    description: 'Fill the Form or Call Us to Connect with Us, We available 24*7.'
-}
+export const metadata = buildMetadata({
+    title: 'Contact Bone & Joint Hospital, Jodhpur | Phone & Map',
+    description: 'Phone numbers, address and map for Bone & Joint Hospital, 15 Keshav Nagar, Pal Road, Jodhpur. OPD Monday to Saturday, 11 AM to 2 PM. Emergency 24 hours.',
+    path: '/contact-us',
+})
 
 export default function Page() {
     return <ContactClient />

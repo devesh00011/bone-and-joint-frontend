@@ -17,7 +17,7 @@ export default function DoctorClient() {
                         Our Doctors
                     </h1>
                     <p className="text-gray-800">
-                        Meet our highly experienced medical professionals dedicated to excellence.
+                        The orthopaedic surgeons at our hospital and their areas of practice.
                     </p>
                 </div>
 

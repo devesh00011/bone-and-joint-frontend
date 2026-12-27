@@ -2,6 +2,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import MainLayout from "./common/MainLayout";
 import { ReduxProvider } from "./redux/provider";
+import JsonLd from "./_seo/components/JsonLd";
+import { SITE_URL, hospitalSchema } from "./_seo/site";
+import { getDoctors, getServices } from "./_seo/liveData";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,14 +17,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Bone and Joint Hospital Jodhpur",
-  description: "Best Bones Hospital in Jodhpur including knee replacement",
+  description: "Bone & Joint Hospital is an orthopaedic hospital on Pal Road, Jodhpur.",
   icons: {
     icon: "/favicon.ico?v=2"
   }
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const [services, doctors] = await Promise.all([getServices(), getDoctors()]);
   return (
     <html lang="en">
       <head>
@@ -30,7 +35,11 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ReduxProvider>
+        <JsonLd data={[hospitalSchema]} />
+        <ReduxProvider
+          services={(services || []).map(({ service_testimonials, ...rest }) => rest)}
+          doctors={(doctors || []).map(({ email, phone_number, ...rest }) => rest)}
+        >
           <MainLayout>
             {children}
           </MainLayout>

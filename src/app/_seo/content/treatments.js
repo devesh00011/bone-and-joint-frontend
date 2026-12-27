@@ -528,4 +528,12 @@ export const TREATMENTS = {
   },
 }
 
-export const TREATMENT_SLUGS = Object.keys(TREATMENTS)
+// These topics are covered by admin panel treatments.
+const ADMIN_PAGES = {
+  'arthroscopy-sports-injury': 'arthroscopic-knee-shoulder-surgery-jodhpur',
+  'spine-surgery': 'microscopic-spine-surgery-jodhpur',
+  'fracture-trauma-care': 'complex-fracture-surgery-jodhpur',
+  'pediatric-orthopedics': 'pediatric-orthopedic-surgery-jodhpur',
+}
+
+export const treatmentHref = (slug) => `/treatments/${ADMIN_PAGES[slug] || slug}`

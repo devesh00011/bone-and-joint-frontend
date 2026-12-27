@@ -4,11 +4,10 @@ import React, { useEffect, useRef, useState } from 'react'
 
 const countersData = [
     { value: 20, suffix: '+', label: 'Years of Experience' },
-    { value: 80, suffix: 'K+', label: 'Patients Treated' },
     {
-        value: 'Advanced',
+        value: 'Robotic',
         suffix: '',
-        label: 'Robotic Technology',
+        label: 'Assisted Joint Replacement',
         isText: true,
     },
     { value: 24, suffix: '/7', label: 'Emergency Support' },
@@ -44,7 +43,7 @@ export default function WhyChooseUs() {
                 {/* HEADING */}
                 <div className="lg:text-start text-center lg:mb-16 mb-8">
                     <h2 className="text-4xl md:text-5xl font-extrabold text-gray-800">
-                        Why Patients Trust Us
+                        Our Hospital at a Glance
                     </h2>
 
                     <div className="w-16 h-1 bg-[#00B4D8] lg:mx-0 mx-auto mt-4 rounded-full" />
@@ -56,7 +55,7 @@ export default function WhyChooseUs() {
                 </div>
 
                 {/* COUNTERS */}
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-10">
                     {countersData.map((item, index) => (
                         <CounterCard
                             key={index}

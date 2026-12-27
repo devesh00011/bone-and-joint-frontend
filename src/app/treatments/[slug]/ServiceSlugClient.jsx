@@ -1,13 +1,11 @@
 'use client'
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation'
 import React, { useState } from 'react'
 import { useSelector } from 'react-redux';
 import ServiceNotFound from './ServiceNotFound';
-import Slider from 'react-slick';
+import Loading from '@/app/common/Loading';
 import BookAppointMentModel from "@/app/common/BookAppointMentModel";
 import { MobileNumber } from "@/app/WebSensitives/ContactSensitives";
 
@@ -20,37 +18,10 @@ export default function ServiceSlugClient() {
 
     const servicesData = useSelector((store) => store.service)
     const specificData = servicesData?.find((item) => item.service_slug === slug)
+    if (!servicesData?.length) return <Loading />
     if (!specificData) return <ServiceNotFound />
 
-    const { service_name, short_description, service_slug, full_details, service_image, meta_title, meta_description, key_benefits, commonly_used, service_video, service_testimonials } = specificData
-
-    console.log('service content videos', service_video, service_testimonials)
-
-    const settings = {
-        dots: false,
-        arrows: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        autoplay: true,
-        autoplaySpeed: 3000,
-        responsive: [
-            {
-                breakpoint: 1024,
-                settings: {
-                    slidesToShow: 2,
-                }
-            },
-            {
-                breakpoint: 640,
-                settings: {
-                    slidesToShow: 1,
-                }
-            }
-        ]
-    };
-
+    const { service_name, short_description, service_slug, full_details, service_image, meta_title, meta_description, key_benefits, commonly_used, service_video } = specificData
 
     return (
         <>
@@ -122,7 +93,7 @@ export default function ServiceSlugClient() {
                         <div className="w-20 h-1 bg-[#00B4D8] mt-4 rounded-full mx-auto lg:mx-0" />
 
                         <p className="mt-5 text-gray-600 max-w-xl text-center lg:text-left mx-auto lg:mx-0">
-                            Comprehensive orthopaedic care delivered by experienced specialists
+                            Treatments available at Bone &amp; Joint Hospital, Jodhpur
                         </p>
                     </div>
 
@@ -147,7 +118,7 @@ export default function ServiceSlugClient() {
                             <Image
                                 loading='lazy'
                                 src={service_image || '/s2.jpg'}
-                                alt='services'
+                                alt={service_name}
                                 width={800}
                                 height={450}
                                 className="w-full h-[350] md:h-[450] object-cover hover:scale-105 transition duration-300"
@@ -164,7 +135,7 @@ export default function ServiceSlugClient() {
                                 </p>
 
                                 <h4 className="text-lg font-semibold text-gray-800 mb-3">
-                                    Key Benefits:
+                                    Key Points:
                                 </h4>
 
                                 <ul className="space-y-2 text-gray-600">
@@ -179,12 +150,12 @@ export default function ServiceSlugClient() {
 
                                 </ul>
 
-                                <h4 className="text-lg font-semibold text-gray-800 mt-6 mb-3">
+                                {commonly_used?.some((item) => item?.trim()) && <h4 className="text-lg font-semibold text-gray-800 mt-6 mb-3">
                                     Commonly Used For:
-                                </h4>
+                                </h4>}
 
                                 <ul className="space-y-2 text-gray-600">
-                                    {commonly_used?.map((item, index) => {
+                                    {commonly_used?.filter((item) => item?.trim()).map((item, index) => {
                                         return (
                                             <li key={index}>• {item}</li>
                                         )
@@ -192,10 +163,10 @@ export default function ServiceSlugClient() {
                                 </ul>
                             </div>
 
-                            {service_video &&
+                            {/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\//.test(service_video || '') &&
 
                                 <div className='lg:p-6 p-0'>
-                                    <iframe width="100%" height="450" src={service_video} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    <iframe width="100%" height="450" src={service_video} title={`${service_name} video`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
                                 </div>
                             }
 
@@ -205,49 +176,6 @@ export default function ServiceSlugClient() {
 
                 </div>
 
-                {
-                    service_testimonials && service_testimonials !== null &&
-
-                    <div className="w-full mt-12  border-y-8 border-[#00B4D8] lg:py-10 py-6 bg-[#0b1c2d]">
-                        <div className="max-w-[1320] mx-auto lg:px-6 px-4">
-                            <div className="lg:text-start text-center ">
-                                <h2 className="text-4xl text-white duration-300 md:text-5xl font-extrabold ">
-                                    Treatment Testimonials
-                                </h2>
-                                <div className="w-16 h-1 bg-[#00B4D8] lg:mx-0 mx-auto mt-4 rounded-full" />
-                                <p className="mt-5 mb-8 text-white max-w-xl lg:mx-0 mx-auto">
-                                    Watch Our Happy Patient After The Treatment
-                                </p>
-                            </div>
-
-                            <Slider {...settings}>
-                                {
-                                    service_testimonials?.length >= 1 ?
-                                        service_testimonials?.map((item, index) => (
-                                            <div key={index} className="px-4">
-                                                <div className="bg-white shadow-md rounded-xl p-3">
-
-                                                    {/* Video */}
-                                                    <iframe
-                                                        allowfullscreen
-                                                        width="100%"
-                                                        height="400"
-                                                        src={item}
-                                                        title={`Testimonial-${index}`}
-                                                        className=""
-                                                    />
-
-                                                </div>
-                                            </div>
-                                        ))
-                                        :
-                                        <p className="text-xl text-white text-left">No Testimonials Found</p>
-                                }
-                            </Slider>
-                        </div>
-                    </div>
-
-                }
             </section>
 
         </>

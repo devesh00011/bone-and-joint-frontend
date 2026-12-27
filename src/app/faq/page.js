@@ -15,7 +15,7 @@ const categories = [
     faqs: [
       { q: 'How can I book an appointment?', a: 'You can book through the Book Appointment button on our website, call the hospital, or visit the reception desk during OPD hours.' },
       { q: 'Do I need an appointment before visiting?', a: 'Please contact the hospital to confirm appointment requirements and the current process for visiting without a booking.' },
-      { q: 'What are the OPD timings?', a: 'OPD consultations are available Monday to Saturday, 9:00 AM to 6:00 PM.' },
+      { q: 'What are the OPD timings?', a: 'OPD consultations are available Monday to Saturday, 11:00 AM to 2:00 PM.' },
       { q: 'What should I bring to my first appointment?', a: 'Bring ID, a list of medicines, previous prescriptions and any X-ray, MRI or blood test reports. See our patient information page for a full checklist.' },
     ],
   },

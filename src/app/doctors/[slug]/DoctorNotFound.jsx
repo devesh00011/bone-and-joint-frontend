@@ -22,9 +22,7 @@ export default function DoctorNotFound() {
                 {/* Info Card */}
                 <div className="bg-[#0B1C2D] rounded-2xl p-8 shadow-2xl border border-[#12344d] mb-10">
                     <p className="text-gray-400 leading-relaxed">
-                        Please check the URL or explore our list of expert doctors.
-                        Our specialists are dedicated to delivering advanced orthopaedic care
-                        with precision and compassion.
+                        Please check the URL or explore our list of doctors.
                     </p>
                 </div>
 

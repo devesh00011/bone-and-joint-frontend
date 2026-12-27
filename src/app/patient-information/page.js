@@ -63,7 +63,7 @@ export default function Page() {
       <Section id="visit" title="Hospital Visit Information">
         <div className="grid lg:grid-cols-2 gap-8 items-start">
           <div className="text-gray-600 leading-relaxed space-y-4">
-            <p>OPD consultations are available Monday to Saturday, 9:00 AM to 6:00 PM. Please arrive a little early to complete registration.</p>
+            <p>OPD consultations are available Monday to Saturday, 11:00 AM to 2:00 PM. Please arrive a little early to complete registration.</p>
             <p>
               You can <InlineLink href="/contact-us">contact us</InlineLink> with questions, meet <InlineLink href="/doctors">our doctors</InlineLink>, or read our <InlineLink href="/faq">frequently asked questions</InlineLink>.
             </p>
@@ -76,7 +76,7 @@ export default function Page() {
         <LinkCards links={[
           { href: '/treatments/knee-replacement', title: 'Knee Replacement', text: 'Understand knee arthritis and joint replacement.' },
           { href: '/treatments/hip-replacement', title: 'Hip Replacement', text: 'When hip replacement may be considered.' },
-          { href: '/treatments/pediatric-orthopedics', title: 'Children’s Bone and Joint Concerns', text: 'General information to help parents prepare for an evaluation.' },
+          { href: '/treatments/pediatric-orthopedic-surgery-jodhpur', title: 'Children’s Bone and Joint Concerns', text: 'General information to help parents prepare for an evaluation.' },
           { href: '/insurance-cashless', title: 'Insurance & Cashless', text: 'How to check your coverage before treatment.' },
         ]} />
       </Section>

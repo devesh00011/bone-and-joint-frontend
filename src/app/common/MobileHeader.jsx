@@ -14,7 +14,6 @@ export default function MobileHeader({ appointmentModel, setAppointmentModel }) 
     const [servicesMenu, setServicesMenu] = useState(false)
 
     const servicesData = useSelector((store) => store.service)
-    console.log('servicesData', servicesData)
 
     return (
         <>

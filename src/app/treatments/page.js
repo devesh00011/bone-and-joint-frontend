@@ -1,10 +1,12 @@
-import React from "react";
-import ServiceClient from "./ServiceClient";
+import ServiceClient from './ServiceClient'
+import { buildMetadata } from '../_seo/site'
 
-export const metadata = {
-    title: 'Service | Bone and Joint Hospital',
-    description: 'All Services of Bone and Joint Hospital Jodhpur'
-}
-export default function Services() {
+export const metadata = buildMetadata({
+    title: 'Orthopaedic Treatments in Jodhpur | Bone & Joint Hospital',
+    description: 'Treatments at Bone & Joint Hospital, Jodhpur: joint replacement, spine surgery, arthroscopy, fractures, trauma and children’s orthopaedic care.',
+    path: '/treatments',
+})
+
+export default function Page() {
     return <ServiceClient />
 }

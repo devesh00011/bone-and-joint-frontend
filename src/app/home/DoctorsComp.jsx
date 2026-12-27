@@ -17,11 +17,11 @@ export default function DoctorsComp() {
                 {/* SECTION HEADER */}
                 <div className="lg:text-start text-center lg:mb-16 mb-8 ">
                     <Link href={'/doctors'}><h2 className="text-4xl cursor-pointer hover:text-[#00616b] duration-300 md:text-5xl font-extrabold text-gray-800">
-                        Our Medical Expertise
+                        Our Doctors
                     </h2></Link>
                     <div className="w-16 h-1 bg-[#00B4D8] lg:mx-0 mx-auto mt-4 rounded-full" />
                     <p className="mt-5 text-gray-600 max-w-xl lg:mx-0 mx-auto">
-                        Comprehensive orthopaedic care delivered by experienced specialists
+                        The orthopaedic surgeons at our hospital
                     </p>
                 </div>
 

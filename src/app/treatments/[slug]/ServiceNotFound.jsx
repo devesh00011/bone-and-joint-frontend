@@ -11,20 +11,18 @@ export default function ServiceNotFound() {
 
                 {/* Title */}
                 <h1 className="text-5xl font-bold mb-4">
-                    Service Not Found
+                    Treatment Not Found
                 </h1>
 
                 {/* Subtitle */}
                 <p className="text-gray-300 text-lg mb-10">
-                    The service profile you're looking for doesn't exist or may have been removed.
+                    The treatment page you're looking for doesn't exist or may have been removed.
                 </p>
 
                 {/* Info Card */}
                 <div className="bg-[#0B1C2D] rounded-2xl p-8 shadow-2xl border border-[#12344d] mb-10">
                     <p className="text-gray-400 leading-relaxed">
-                        Please check the URL or explore our list of expert services.
-                        Our specialists are dedicated to delivering advanced orthopaedic care
-                        with precision and compassion.
+                        Please check the URL or explore our list of treatments.
                     </p>
                 </div>
 
@@ -35,7 +33,7 @@ export default function ServiceNotFound() {
                         href="/treatments"
                         className="bg-linear-to-r from-[#00B4D8] to-[#006275] px-8 py-4 rounded-full font-semibold hover:opacity-90 transition shadow-lg"
                     >
-                        View All services
+                        View All Treatments
                     </a>
 
                     <a

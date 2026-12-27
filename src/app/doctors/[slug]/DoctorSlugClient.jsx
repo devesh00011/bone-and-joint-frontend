@@ -1,11 +1,11 @@
 'use client'
-import { get_api } from "@/app/api_helper/api_helper";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import DoctorNotFound from "./DoctorNotFound";
+import Loading from "@/app/common/Loading";
 import BookAppointMentModel from "@/app/common/BookAppointMentModel";
 import React from 'react'
 import { MobileNumber } from "@/app/WebSensitives/ContactSensitives";
@@ -21,6 +21,8 @@ export default function DoctorSlugClient() {
 
     const [appointmentModel, setAppointmentModel] = useState(false)
 
+
+    if (!allDoctors.length) return <Loading />
 
     if (!specificDocData) {
         return <DoctorNotFound />
@@ -64,7 +66,7 @@ export default function DoctorSlugClient() {
                             <div className="relative">
                                 <div className="absolute -top-6 -left-6 w-full h-full border-4 border-[#00B4D8] rounded-2xl"></div>
                                 <Image
-                                    src={profile_image}
+                                    priority src={profile_image}
                                     alt={name}
                                     width={400}
                                     height={400}
@@ -87,11 +89,8 @@ export default function DoctorSlugClient() {
                                 </p>
 
                                 <div className="flex items-center gap-3 mb-6">
-                                    <span className="bg-linear-to-l from-[#00B4D8] to-[#006275] text-white px-4 py-2 rounded-full text-sm">
-                                        5 ⭐ Rating
-                                    </span>
                                     <span className="bg-white text-[#0B1C2D] px-4 py-2 rounded-full text-sm font-semibold">
-                                        {experience_year} Year Experience
+                                        {post_name} · {experience_year} Years Experience
                                     </span>
                                 </div>
 
@@ -124,7 +123,7 @@ export default function DoctorSlugClient() {
                         </h2>
 
                         <div className="grid md:grid-cols-4 gap-6">
-                            {other_services.map((item, index) => {
+                            {other_services?.map((item, index) => {
                                 return (
                                     <div
                                         key={index}
@@ -140,41 +139,6 @@ export default function DoctorSlugClient() {
                 </section>
 
 
-                {/* Testimonials */}
-                <section className="bg-white text-[#0B1C2D] py-20">
-                    <div className="max-w-[1320] mx-auto px-6 text-center">
-                        <h2 className="text-4xl font-bold mb-12">
-                            What Patients Say
-                        </h2>
-
-                        <div className="grid md:grid-cols-3 gap-8">
-
-                            <div className="bg-gray-100 p-8 rounded-2xl shadow">
-                                <p className="text-gray-600 mb-4">
-                                    “Highly professional and caring doctor. My recovery was very fast!”
-                                </p>
-                                <h4 className="font-semibold">— Patient A</h4>
-                            </div>
-
-                            <div className="bg-gray-100 p-8 rounded-2xl shadow">
-                                <p className="text-gray-600 mb-4">
-                                    “Explained everything clearly and provided excellent treatment.”
-                                </p>
-                                <h4 className="font-semibold">— Patient B</h4>
-                            </div>
-
-                            <div className="bg-gray-100 p-8 rounded-2xl shadow">
-                                <p className="text-gray-600 mb-4">
-                                    “Best surgical experience. Very skilled and supportive.”
-                                </p>
-                                <h4 className="font-semibold">— Patient C</h4>
-                            </div>
-
-                        </div>
-                    </div>
-                </section>
-
-
                 {/* CTA Section */}
                 <section className="bg-linear-to-r from-[#274a6d] to-gray-950 py-16 border-b-4 border-cyan-400 text-center">
                     <div className="max-w-[900] mx-auto px-6">
@@ -183,7 +147,7 @@ export default function DoctorSlugClient() {
                         </h2>
 
                         <p className="text-white mb-8">
-                            Experience expert medical care with compassion and precision.
+                            OPD: Monday to Saturday, 11:00 AM – 2:00 PM.
                         </p>
 
                         <button onClick={() => setAppointmentModel(true)} className="bg-white text-[#0B1C2D] px-10 py-4 rounded-full font-semibold hover:bg-gray-200 transition shadow-xl">

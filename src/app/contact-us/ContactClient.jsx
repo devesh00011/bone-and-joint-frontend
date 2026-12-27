@@ -2,7 +2,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import Swal from 'sweetalert2'
-import Loading from '../loading'
+import Loading from '../common/Loading'
 import { post_api } from '../api_helper/api_helper'
 import { MobileNumber, TelePhoneNumber } from '../WebSensitives/ContactSensitives'
 

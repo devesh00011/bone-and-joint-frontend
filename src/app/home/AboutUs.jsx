@@ -4,9 +4,9 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { get_api } from '../api_helper/api_helper'
 
-export default function AboutUs() {
+export default function AboutUs({ initialData = null }) {
 
-    const [aboutUsData, setAboutUsData] = useState(null)
+    const [aboutUsData, setAboutUsData] = useState(initialData)
 
     const fetchAboutUsContent = async () => {
         try {
@@ -32,8 +32,8 @@ export default function AboutUs() {
 
     // ✅ Safe fallback values
     const description = aboutUsData?.description || "Loading content..."
-    const pc_image = aboutUsData?.pc_image || "/aboutus.jpeg"
-    const mobile_image = aboutUsData?.mobile_image || "/aboutus.jpeg"
+    const pc_image = aboutUsData?.pc_image || "/hospital-building.jpg"
+    const mobile_image = aboutUsData?.mobile_image || "/hospital-building.jpg"
 
     const points = aboutUsData?.points?.length
         ? aboutUsData.points

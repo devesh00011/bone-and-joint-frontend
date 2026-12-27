@@ -8,14 +8,14 @@ import { MobileNumber, TelePhoneNumber } from '../WebSensitives/ContactSensitive
 import { get_api } from '../api_helper/api_helper'
 
 
-export default function AboutClient() {
+export default function AboutClient({ initialData = null }) {
     const [appointmentModel, setAppointmentModel] = useState(false)
 
     const Doctors = useSelector((store) => store.doctor)
 
     const services = useSelector((store) => store.service)
 
-    const [aboutUsData, setAboutUsData] = useState(null)
+    const [aboutUsData, setAboutUsData] = useState(initialData)
 
     const fetchAboutUsContent = async () => {
         try {
@@ -41,8 +41,8 @@ export default function AboutClient() {
 
     // ✅ Safe fallback values
     const description = aboutUsData?.description || "Loading content..."
-    const pc_image = aboutUsData?.pc_image || "/aboutus.jpeg"
-    const mobile_image = aboutUsData?.mobile_image || "/aboutus.jpeg"
+    const pc_image = aboutUsData?.pc_image || "/hospital-building.jpg"
+    const mobile_image = aboutUsData?.mobile_image || "/hospital-building.jpg"
 
     const points = aboutUsData?.points?.length
         ? aboutUsData.points
@@ -53,7 +53,6 @@ export default function AboutClient() {
             '24/7 emergency care'
         ]
 
-    console.log(aboutUsData)
 
     return (
         <>
@@ -98,9 +97,9 @@ export default function AboutClient() {
                 <div className="max-w-[1320] mx-auto lg:px-0 px-4 w-full">
 
                     {/* Title */}
-                    <h2 className="text-4xl md:text-5xl font-extrabold text-gray-800">
+                    <h1 className="text-4xl md:text-5xl font-extrabold text-gray-800">
                         About <span className="text-[#00B4D8]">Us</span>
-                    </h2>
+                    </h1>
 
                     <div className="w-24 h-[4] bg-[#00B4D8] mt-4 rounded-full"></div>
 
@@ -176,15 +175,14 @@ export default function AboutClient() {
                     </h3>
 
                     <p className="text-center text-gray-500 mb-14 max-w-2xl mx-auto">
-                        Delivering excellence in orthopaedic care with years of trust, precision, and patient satisfaction.
+                        Orthopaedic, spine and trauma care in Jodhpur.
                     </p>
 
-                    <div className="grid md:grid-cols-4 sm:grid-cols-2 gap-8">
+                    <div className="grid sm:grid-cols-3 gap-8">
 
                         {[
                             { number: "20+", label: "Years of Experience", icon: "⏳" },
-                            { number: "80k+", label: "Patients Treated", icon: "😊" },
-                            { number: "Advanced", label: "Robotic Technology", icon: "🤖" },
+                            { number: "Robotic", label: "Assisted Joint Replacement", icon: "🤖" },
                             { number: "24/7", label: "Emergency Services", icon: "🚑" }
                         ].map((item, index) => (
                             <div
@@ -229,7 +227,7 @@ export default function AboutClient() {
                     <div className="max-w-[1320] mx-auto px-6">
 
                         <h3 className="lg:text-5xl text-4xl font-bold text-gray-800 text-center mb-14">
-                            Our Expert Doctors
+                            Our Doctors
                         </h3>
 
                         <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-8">
@@ -286,7 +284,7 @@ export default function AboutClient() {
                     </h2>
 
                     <p className="text-white mb-8">
-                        Experience expert medical care with compassion and precision.
+                        OPD: Monday to Saturday, 11:00 AM – 2:00 PM.
                     </p>
 
                     <button onClick={() => setAppointmentModel(true)} className="bg-white text-[#0B1C2D] px-10 py-4 rounded-full font-semibold hover:bg-gray-200 cursor-pointer transition shadow-xl">

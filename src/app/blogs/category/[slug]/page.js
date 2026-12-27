@@ -1,6 +1,6 @@
 'use client'
 import { post_api } from '@/app/api_helper/api_helper'
-import Loading from '@/app/loading'
+import Loading from '@/app/common/Loading'
 import { FileText, SearchX } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'

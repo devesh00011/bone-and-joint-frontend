@@ -2,6 +2,7 @@
 import React from 'react'
 import Link from "next/link";
 import { useSelector } from "react-redux";
+import { FIXED_PAGES } from "../_seo/content/pages";
 
 export default function ServiceClient() {
     const servicesData = useSelector((store) => store.service)
@@ -9,7 +10,7 @@ export default function ServiceClient() {
     return (
         <div className="min-h-screen shadow-2xl bg-[#001d38] py-16">
 
-            <div className="max-w-[1320] mx-auto lg:px-0 px-4">
+            <div className="max-w-[1320] mx-auto 2xl:px-0 px-4">
                 {/* Heading */}
                 <div className="mb-14">
                     <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 relative">
@@ -18,8 +19,18 @@ export default function ServiceClient() {
                         <div className="absolute left-0 top-full mt-1 w-[80] h-1 rounded-full bg-white"></div>
                     </h1>
                     <p className="text-white mt-5">
-                        We provide advanced medical and surgical care using modern technology and experienced specialists.
+                        Orthopaedic, spine and trauma treatments at our hospital in Jodhpur.
                     </p>
+                </div>
+
+                {/* Joint replacement guides */}
+                <div className="grid sm:grid-cols-3 gap-6 mb-10">
+                    {FIXED_PAGES.map(({ slug, name, text }) => (
+                        <Link key={slug} href={`/treatments/${slug}`} className="rounded-lg border border-white/30 p-5 text-white hover:bg-white/10 duration-200">
+                            <h2 className="text-xl font-bold">{name}</h2>
+                            <p className="mt-2 text-sm text-gray-200">{text}</p>
+                        </Link>
+                    ))}
                 </div>
 
                 {/* Services Grid */}
@@ -29,7 +40,7 @@ export default function ServiceClient() {
                             key={index}
                             className="bg-white/85 hover:bg-white rounded-lg p-6 shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer border border-gray-100 hover:-translate-y-4"
                         >
-                            <img src={service.service_image} className="rounded-xl hover:brightness-105 object-cover h-[180] w-full mb-3" />
+                            <img src={service.service_image} alt={service.service_name} className="rounded-xl hover:brightness-105 object-cover h-[180] w-full mb-3" />
                             <div className="mb-4 text-xl text-[#00B4D8] font-bold">
                                 {service.service_name}
                             </div>

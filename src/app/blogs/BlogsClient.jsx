@@ -4,7 +4,7 @@ import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 import { MobileNumber } from '../WebSensitives/ContactSensitives'
 import { get_api, post_api } from '../api_helper/api_helper'
-import Loading from '../loading'
+import Loading from '../common/Loading'
 
 export default function BlogsClient() {
 
@@ -147,7 +147,7 @@ export default function BlogsClient() {
                                 </h1>
 
                                 <p className='text-gray-600 mt-1'>
-                                    Get expert medical consultation from experienced doctors.
+                                    Consult an orthopaedic surgeon at our hospital.
                                     Choose your preferred time and connect instantly for better healthcare.
                                 </p>
 
@@ -173,7 +173,7 @@ export default function BlogsClient() {
 
                                 {/* Extra info */}
                                 <p className='text-xs text-gray-500 text-center'>
-                                    Available 24/7 • Fast & Secure Booking
+                                    OPD: Mon to Sat, 11:00 AM – 2:00 PM
                                 </p>
 
                             </div>

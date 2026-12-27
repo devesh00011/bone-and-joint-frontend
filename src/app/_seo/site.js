@@ -8,7 +8,7 @@ export const SITE_NAME = "Bone & Joint Hospital and Research Centre";
 export const HOSPITAL_ADDRESS =
   "15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Jodhpur, Rajasthan";
 export const HOSPITAL_EMAIL = "Bonenjoint@gmail.com";
-export const OPD_HOURS = "Mon–Sat, 9:00 AM – 6:00 PM";
+export const OPD_HOURS = "Mon–Sat, 11:00 AM – 2:00 PM";
 
 // Share images are optional: never imply that a generic operating room depicts a specific treatment.
 
@@ -52,6 +52,25 @@ export function breadcrumbSchema(items) {
     })),
   };
 }
+
+export const hospitalSchema = {
+  "@context": "https://schema.org",
+  "@type": "Hospital",
+  "@id": `${SITE_URL}/#hospital`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  image: `${SITE_URL}/hospital-building.jpg`,
+  telephone: ["+91-92160-80071", "+91-291-2110000"],
+  medicalSpecialty: "Orthopedic",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Pal Road",
+    addressLocality: "Jodhpur",
+    addressRegion: "Rajasthan",
+    addressCountry: "IN",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 26.2501888, longitude: 72.9789431 },
+};
 
 export function faqSchema(faqs) {
   return {

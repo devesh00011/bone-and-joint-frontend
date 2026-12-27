@@ -59,7 +59,7 @@ export default function OurServices() {
                     </h2></Link>
                     <div className="w-16 h-1 bg-[#00B4D8] lg:mx-0 mx-auto mt-4 rounded-full" />
                     <p className="mt-5 text-gray-600 max-w-xl lg:mx-0 mx-auto">
-                        Comprehensive orthopaedic care delivered by experienced specialists
+                        Orthopaedic, spine and trauma treatments at our hospital
                     </p>
                 </div>
 

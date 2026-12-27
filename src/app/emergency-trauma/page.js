@@ -65,8 +65,8 @@ export default function Page() {
         ]} />
         <div className="mt-8">
           <LinkCards links={[
-            { href: '/treatments/fracture-trauma-care', title: 'Fracture & Trauma Care', text: 'How broken bones and injuries are assessed and treated.' },
-            { href: '/treatments/spine-surgery', title: 'Spine Surgery', text: 'Evaluation of back and neck injuries and conditions.' },
+            { href: '/treatments/complex-fracture-surgery-jodhpur', title: 'Fracture & Trauma Care', text: 'How broken bones and injuries are assessed and treated.' },
+            { href: '/treatments/microscopic-spine-surgery-jodhpur', title: 'Spine Surgery', text: 'Evaluation of back and neck injuries and conditions.' },
             { href: '/doctors', title: 'Our Doctors', text: 'Meet the orthopaedic team at the hospital.' },
           ]} />
         </div>

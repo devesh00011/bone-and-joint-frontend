@@ -4,7 +4,7 @@ import PageHero from './PageHero'
 import JsonLd from './JsonLd'
 import { Section, Paragraphs, CheckList, CardGrid, FaqList, LinkCards, CtaBand, InlineLink } from './Blocks'
 import { breadcrumbSchema, faqSchema, SITE_URL } from '../site'
-import { TREATMENTS } from '../content/treatments'
+import { TREATMENTS, treatmentHref } from '../content/treatments'
 
 export default function TreatmentPage({ slug }) {
   const t = TREATMENTS[slug]
@@ -16,7 +16,7 @@ export default function TreatmentPage({ slug }) {
     { name: t.name, href: path },
   ]
   const related = t.related.map((s) => ({
-    href: `/treatments/${s}`,
+    href: treatmentHref(s),
     title: TREATMENTS[s].name,
     text: TREATMENTS[s].cardText,
   }))
@@ -80,6 +80,9 @@ export default function TreatmentPage({ slug }) {
 
       <Section id="benefits" title={carePathway ? 'Aims of Treatment' : 'Potential Benefits'} subtitle="Every patient is different. Your orthopaedic surgeon will explain the benefits and risks that apply to your situation." tone="blue">
         <CardGrid cards={t.benefits} />
+        <p className="mt-8 text-gray-600 max-w-4xl leading-relaxed">
+          Joint replacement also carries risks, such as infection, blood clots, stiffness and the possible need for further surgery. Your surgeon will discuss these with you before you decide.
+        </p>
       </Section>
 
       <Section id="recovery" title={slug === 'pediatric-orthopedics' ? 'Recovery, Growth and Follow-Up' : slug === 'arthroscopy-sports-injury' ? 'Rehabilitation and Return to Activity' : slug === 'fracture-trauma-care' ? 'Bone Healing and Aftercare' : 'Recovery and Aftercare'}>

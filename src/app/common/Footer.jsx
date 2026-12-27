@@ -7,6 +7,7 @@ import BookAppointMentModel from './BookAppointMentModel';
 import { useSelector } from 'react-redux';
 import { MobileNumber, TelePhoneNumber } from '../WebSensitives/ContactSensitives';
 import { CiMail } from 'react-icons/ci';
+import { FIXED_PAGES } from '../_seo/content/pages';
 
 export default function Footer() {
     const servicesData = useSelector((store) => store.service)
@@ -36,12 +37,11 @@ export default function Footer() {
                             </p>
                         </Link>
                         <p className="mt-3 text-sm leading-relaxed text-gray-400">
-                            Providing advanced orthopaedic care with compassion, precision
-                            and modern medical technology for a pain-free life.
+                            Orthopaedic, spine and trauma care on Pal Road, Jodhpur.
                         </p>
 
                         <p className="mt-4 text-sm text-gray-400">
-                            Trusted Orthopaedic Hospital in Jodhpur
+                            Orthopaedic Hospital in Jodhpur
                         </p>
                     </div>
 
@@ -79,7 +79,7 @@ export default function Footer() {
                             </li>
 
                             <li>
-                                <Link href="/contact" className="hover:text-[#00B4D8] duration-200">
+                                <Link href="/contact-us" className="hover:text-[#00B4D8] duration-200">
                                     Contact Us
                                 </Link>
                             </li>
@@ -111,6 +111,9 @@ export default function Footer() {
                             Our Treatments
                         </h4>
                         <ul className="space-y-3 text-sm text-gray-300">
+                            {FIXED_PAGES.map(({ slug, name }) => (
+                                <Link key={slug} href={`/treatments/${slug}`}><li className='cursor-pointer py-1 hover:text-cyan-500 duration-100'>{name}</li></Link>
+                            ))}
                             {servicesData.map((item, index) => {
                                 return (
                                     <Link key={index} className='' href={`/treatments/${item.service_slug}`}><li className='cursor-pointer py-1 hover:text-cyan-500 duration-100'>{item.service_name}</li></Link>
@@ -149,7 +152,7 @@ export default function Footer() {
                             </p>
 
                             <p className="text-sm text-white">
-                                🕒 OPD: Mon-Sat (9:00 AM - 6:00 PM)
+                                🕒 OPD: Mon-Sat (11:00 AM - 2:00 PM)
                             </p>
 
                             <p className="text-sm text-red-100 font-semibold">
