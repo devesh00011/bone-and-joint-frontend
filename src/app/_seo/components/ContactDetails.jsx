@@ -11,6 +11,8 @@ export default function ContactDetails() {
         Phone: <a className="inline-block py-2 text-[#0077C8] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077C8]" href={`tel:${MobileNumber}`}>{MobileNumber}</a>
         {' / '}
         <a className="inline-block py-2 text-[#0077C8] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077C8]" href={`tel:${TelePhoneNumber}`}>{TelePhoneNumber}</a>
+        {' / '}
+        <a className="inline-block py-2 text-[#0077C8] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077C8]" href="tel:+919694022500">+91 96940-22500</a>
       </p>
       <p>
         Email: <a className="inline-block py-2 text-[#0077C8] font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0077C8]" href={`mailto:${HOSPITAL_EMAIL}`}>{HOSPITAL_EMAIL}</a>

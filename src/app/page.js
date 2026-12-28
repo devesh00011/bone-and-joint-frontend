@@ -4,6 +4,7 @@ import Doctors from "./home/DoctorsComp";
 import Hero from "./home/Hero";
 import BodyMap from "./home/BodyMap";
 import Faqs from "./home/Faqs";
+import FindUs from "./home/FindUs";
 import OurServices from "./home/OurServices";
 import KneeSteps from "./_seo/components/KneeSteps";
 import VisitWalk from "./_seo/components/VisitWalk";
@@ -20,7 +21,7 @@ export const revalidate = 600;
 export const metadata = buildMetadata({
   title: "Orthopaedic Hospital in Jodhpur | Bone & Joint Hospital",
   description:
-    "Orthopaedic hospital on Pal Road, Jodhpur: robotic knee and hip replacement, spine surgery, arthroscopy and fracture care. OPD Mon–Sat, 11 AM–2 PM; emergency 24/7.",
+    "Orthopaedic hospital in Jodhpur for robotic joint replacement, spine surgery, ACL and arthroscopic surgery, and fractures. OPD Mon–Sat, 11 AM–2 PM. Emergency 24 hours.",
   path: "/",
   image: "/hospital-building-full.jpg",
   imageAlt: "Bone & Joint Hospital building, Jodhpur",
@@ -91,6 +92,7 @@ export default async function Home() {
         <LinkCards more="Read guide →" links={GUIDE_LINKS.map((g) => ({ href: g.href, title: g.name, text: g.text }))} />
       </Section>
       <Faqs />
+      <FindUs />
       <CtaBand title="Book Your Appointment" text="Consult an orthopaedic surgeon about bone, joint and spine problems. OPD: Monday to Saturday, 11:00 AM to 2:00 PM." />
     </main>
   );

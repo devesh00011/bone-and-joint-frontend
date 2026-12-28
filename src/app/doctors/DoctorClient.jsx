@@ -15,10 +15,10 @@ export default function DoctorClient() {
                 {/* Heading */}
                 <div className="text-center lg:mb-14 mb-8">
                     <h1 className="text-5xl text-gray-800 font-bold mb-4">
-                        Our Doctors
+                        Orthopaedic Doctors in Jodhpur
                     </h1>
                     <p className="text-gray-800">
-                        The orthopaedic surgeons at our hospital and their areas of practice.
+                        The surgeons at Bone &amp; Joint Hospital and the problems they treat.
                     </p>
                 </div>
 

@@ -79,10 +79,10 @@ export default function TreatmentPage({ slug }) {
         </Section>
       )}
 
-      <Section id="benefits" title={carePathway ? 'Aims of Treatment' : 'Potential Benefits'} subtitle="Every patient is different. Your orthopaedic surgeon will explain the benefits and risks that apply to your situation." tone="blue">
+      <Section id="benefits" title={carePathway || slug === 'acl-surgery' ? 'Aims of Treatment' : 'Potential Benefits'} subtitle="Every patient is different. Your orthopaedic surgeon will explain the benefits and risks that apply to your situation." tone="blue">
         <CardGrid cards={t.benefits} />
         <p className="mt-8 text-gray-600 max-w-4xl leading-relaxed">
-          Joint replacement also carries risks, such as infection, blood clots, stiffness and the possible need for further surgery. Your surgeon will discuss these with you before you decide.
+          {t.risks || 'Joint replacement also carries risks, such as infection, blood clots, stiffness and the possible need for further surgery. Your surgeon will discuss these with you before you decide.'}
         </p>
       </Section>
 

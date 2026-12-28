@@ -4,7 +4,7 @@ import TreatmentDoctors from './TreatmentDoctors'
 import { Section, Paragraphs, CheckList, FaqList, LinkCards, InlineLink } from './Blocks'
 import { breadcrumbSchema, faqSchema, procedureSchema } from '../site'
 import { TREATMENTS, detailsFor, treatmentHref } from '../content/treatments'
-import { FIXED_PAGES } from '../content/pages'
+import { JOINT_PAGES } from '../content/pages'
 
 export default function TreatmentDetails({ service }) {
   const slug = service.service_slug
@@ -14,7 +14,7 @@ export default function TreatmentDetails({ service }) {
   const related = t
     ? t.related.map((s) => ({ href: treatmentHref(s), title: TREATMENTS[s].name, text: TREATMENTS[s].cardText }))
     : slug === 'robotic-joint-replacement-surgery'
-      ? FIXED_PAGES.map((p) => ({ href: `/treatments/${p.slug}`, title: p.name, text: p.text }))
+      ? JOINT_PAGES.map((p) => ({ href: `/treatments/${p.slug}`, title: p.name, text: p.text }))
       : null
 
   return (

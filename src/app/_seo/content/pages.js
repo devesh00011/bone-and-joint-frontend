@@ -6,9 +6,13 @@ export const FIXED_PAGES = [
   { slug: 'robotic-hip-replacement', name: 'Robotic Hip Replacement', text: 'How robotic assistance is used in hip replacement, and what studies show.' },
   { slug: 'knee-replacement', name: 'Knee Replacement', text: 'Total and partial knee replacement, risks and recovery.' },
   { slug: 'hip-replacement', name: 'Hip Replacement', text: 'When hip replacement may be considered, and what recovery involves.' },
+  { slug: 'acl-surgery', name: 'ACL Surgery', text: 'When a torn ACL needs surgery, and how recovery works.' },
 ]
 
+export const JOINT_PAGES = FIXED_PAGES.filter((p) => p.slug !== 'acl-surgery')
+
 export const GUIDE_LINKS = [
+  { href: '/guides/how-to-choose-an-orthopaedic-hospital', name: 'How to Choose an Orthopaedic Hospital', text: 'What to check before you pick a hospital or surgeon.' },
   { href: '/guides/robotic-vs-conventional-knee-replacement', name: 'Robotic vs Conventional Knee Replacement', text: 'How the two methods differ and what studies show.' },
   { href: '/guides/knee-replacement-cost', name: 'Knee Replacement Cost', text: 'What affects the bill and what a written estimate should show.' },
   { href: '/guides/knee-pain-when-to-see-a-doctor', name: 'Knee Pain: When to See a Doctor', text: 'Common causes, home care and warning signs.' },

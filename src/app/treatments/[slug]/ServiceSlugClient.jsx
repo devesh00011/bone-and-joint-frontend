@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation'
 import React, { useState } from 'react'
 import { useSelector } from 'react-redux';
 import ServiceNotFound from './ServiceNotFound';
+import { TREATMENT_SEARCH } from '@/app/_seo/content/search';
 import Loading from '@/app/common/Loading';
 import BookAppointMentModel from "@/app/common/BookAppointMentModel";
 import { MobileNumber } from "@/app/WebSensitives/ContactSensitives";
@@ -49,8 +50,8 @@ export default function ServiceSlugClient() {
                         </p>
 
                         {/* service_name */}
-                        <h1 className='flex items-center gap-1 text-3xl md:text-4xl font-bold capitalize mb-6'>
-                            {service_name}
+                        <h1 className='flex items-center gap-1 text-3xl md:text-4xl font-bold mb-6'>
+                            {TREATMENT_SEARCH[slug]?.h1 || service_name}
                         </h1>
 
                         {/* Short Description */}

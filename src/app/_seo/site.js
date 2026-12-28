@@ -8,6 +8,7 @@ export const SITE_NAME = "Bone & Joint Hospital and Research Centre";
 export const HOSPITAL_ADDRESS =
   "15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Pal Road, Jodhpur, Rajasthan";
 export const HOSPITAL_EMAIL = "Bonenjoint@gmail.com";
+export const MAP_LINK = "https://www.google.com/maps/search/?api=1&query=26.2501888%2C72.9789431";
 export const OPD_HOURS = "Mon–Sat, 11:00 AM – 2:00 PM";
 
 // Share images are optional: never imply that a generic operating room depicts a specific treatment.
@@ -69,19 +70,30 @@ export const hospitalSchema = {
   "@type": "Hospital",
   "@id": HOSPITAL_ID,
   name: SITE_NAME,
-  alternateName: ["Bone & Joint Hospital, Jodhpur", "Bone and Joint Hospital"],
+  alternateName: ["Bone & Joint Hospital", "Bone and Joint Hospital", "Bone & Joint Hospital, Jodhpur"],
+  description: "Orthopaedic hospital on Pal Road, Jodhpur, for joint replacement, spine surgery, arthroscopy, fractures and trauma.",
+  sameAs: ["https://www.facebook.com/BoneandJointHospital/"],
   url: SITE_URL,
   logo: `${SITE_URL}/logo.PNG`,
   image: `${SITE_URL}/hospital-building-full.jpg`,
-  telephone: ["+91-92160-80071", "+91-291-2110000"],
+  telephone: ["+91-92160-80071", "+91-96940-22500", "+91-291-2110000"],
   medicalSpecialty: "Orthopedic",
   address: ADDRESS,
   geo: { "@type": "GeoCoordinates", latitude: 26.2501888, longitude: 72.9789431 },
-  hasMap: "https://www.google.com/maps/search/?api=1&query=26.2501888%2C72.9789431",
+  hasMap: MAP_LINK,
   areaServed: [
     { "@type": "City", name: "Jodhpur" },
     { "@type": "State", name: "Rajasthan" },
   ],
+  availableService: [
+    ["Robotic knee replacement", "robotic-knee-replacement"],
+    ["Knee replacement", "knee-replacement"],
+    ["Hip replacement", "hip-replacement"],
+    ["ACL surgery", "acl-surgery"],
+    ["Arthroscopic knee and shoulder surgery", "arthroscopic-knee-shoulder-surgery-jodhpur"],
+    ["Spine surgery", "microscopic-spine-surgery-jodhpur"],
+    ["Fracture surgery", "complex-fracture-surgery-jodhpur"],
+  ].map(([name, slug]) => ({ "@type": "MedicalProcedure", name, url: `${SITE_URL}/treatments/${slug}` })),
   // The hospital's emergency is open day and night; the OPD has its own hours.
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -114,7 +126,7 @@ export const websiteSchema = {
   publisher: { "@id": HOSPITAL_ID },
 };
 
-export function doctorSchema(d) {
+export function doctorSchema(d, alternateName) {
   const url = `${SITE_URL}/doctors/${d.slug}`;
   return {
     "@context": "https://schema.org",
@@ -124,6 +136,7 @@ export function doctorSchema(d) {
       "@type": "Person",
       "@id": `${url}#doctor`,
       name: d.name,
+      ...(alternateName ? { alternateName } : {}),
       url,
       image: d.profile_image || undefined,
       jobTitle: d.primary_specialization,

@@ -4,16 +4,16 @@ import ContactDetails from '@/app/_seo/components/ContactDetails'
 import { buildMetadata } from '@/app/_seo/site'
 
 export const metadata = buildMetadata({
-  title: 'Emergency & Trauma Jodhpur | Bone & Joint Hospital',
+  title: 'Orthopaedic Emergency in Jodhpur, Open 24 Hours',
   description:
-    'Read general injury and trauma guidance, warning signs needing urgent care, and how to contact Bone & Joint Hospital in Jodhpur to confirm appropriate care.',
+    'Orthopaedic emergency in Jodhpur, open 24 hours on Pal Road. What to do after a fall or road accident, warning signs, and numbers to call.',
   path: '/emergency-trauma',
 })
 
 export default function Page() {
   return (
     <InfoPage
-      title="Emergency and Trauma Care Information"
+      title="Orthopaedic Emergency and Trauma Care in Jodhpur"
       crumbName="Emergency & Trauma"
       path="/emergency-trauma"
       intro="Injuries to bones, joints and the spine need prompt attention. Here is general guidance on what to do after an accident, the warning signs to watch for, and how to contact our hospital."

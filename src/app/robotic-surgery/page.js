@@ -3,7 +3,7 @@ import JsonLd from '../_seo/components/JsonLd'
 import MachineCards, { machinesFor } from '../_seo/components/MachineCards'
 import KneeSteps from '../_seo/components/KneeSteps'
 import { Section, Paragraphs, CheckList, FaqList, LinkCards, CtaBand, Sources } from '../_seo/components/Blocks'
-import { FIXED_PAGES } from '../_seo/content/pages'
+import { JOINT_PAGES } from '../_seo/content/pages'
 import { breadcrumbSchema, buildMetadata, faqSchema } from '../_seo/site'
 
 const path = '/robotic-surgery'
@@ -61,7 +61,7 @@ export default function Page() {
       </Section>
 
       <Section id="faqs" title="Common Questions" tone="gray"><FaqList faqs={faqs} /></Section>
-      <Section id="more" title="Read More"><LinkCards links={FIXED_PAGES.map((p) => ({ href: `/treatments/${p.slug}`, title: p.name, text: p.text }))} /></Section>
+      <Section id="more" title="Read More"><LinkCards links={JOINT_PAGES.map((p) => ({ href: `/treatments/${p.slug}`, title: p.name, text: p.text }))} /></Section>
 
       <div className="bg-white px-4 pb-12"><div className="max-w-330 mx-auto">
         <Sources items={[

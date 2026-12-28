@@ -86,7 +86,7 @@ export default function AboutClient({ initialData = null }) {
 
                     {/* Title */}
                     <h1 className="text-4xl md:text-5xl font-extrabold text-gray-800">
-                        About <span className="text-[#0077C8]">Us</span>
+                        About Bone &amp; Joint Hospital, Jodhpur
                     </h1>
 
                     <div className="w-24 h-[4] bg-[#0077C8] mt-4 rounded-full"></div>

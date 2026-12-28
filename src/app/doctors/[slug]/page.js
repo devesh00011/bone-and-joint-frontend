@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation'
 import { getDoctors } from '@/app/_seo/liveData'
 import JsonLd from '@/app/_seo/components/JsonLd'
 import { breadcrumbSchema, buildMetadata, doctorSchema } from '@/app/_seo/site'
+import { DOCTOR_SEARCH } from '@/app/_seo/content/search'
+import DoctorVisit from '@/app/_seo/components/DoctorVisit'
 import DoctorSlugClient from './DoctorSlugClient'
 
 export const revalidate = 600
@@ -16,8 +18,8 @@ export async function generateMetadata({ params }) {
   if (!item) return {}
   const clean = (text) => String(text || '').replace(/\s+/g, ' ').trim()
   return buildMetadata({
-    title: clean(item.meta_title) || `${item.name} | Bone & Joint Hospital`,
-    description: clean(item.meta_description || item.short_description),
+    title: DOCTOR_SEARCH[slug]?.title || clean(item.meta_title) || `${item.name} | Bone & Joint Hospital`,
+    description: DOCTOR_SEARCH[slug]?.description || clean(item.meta_description || item.short_description),
     path: `/doctors/${slug}`,
     image: item.profile_image || undefined,
     imageAlt: item.name,
@@ -36,10 +38,11 @@ export default async function DoctorPage({ params }) {
       <JsonLd
         data={[
           breadcrumbSchema([{ name: 'Home', href: '/' }, { name: 'Doctors', href: '/doctors' }, { name: doctor.name, href: `/doctors/${slug}` }]),
-          doctorSchema(doctor),
+          doctorSchema(doctor, DOCTOR_SEARCH[slug]?.also),
         ]}
       />
       <DoctorSlugClient />
+      <DoctorVisit doctor={doctor} />
     </>
   )
 }

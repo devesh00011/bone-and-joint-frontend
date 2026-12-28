@@ -81,7 +81,7 @@ export default function ContactClient() {
             <section className="w-full bg-[#00205B] text-white">
                 <div className="max-w-[1320] mx-auto px-6 py-16 text-center">
                     <h1 className="text-4xl md:text-5xl font-extrabold">
-                        Contact <span className="text-[#0077C8]">Us</span>
+                        Contact Bone &amp; Joint Hospital, Jodhpur
                     </h1>
                     <div className="w-24 h-1 bg-[#0077C8] mx-auto mt-4 rounded-full" />
                     <p className="mt-6 text-gray-300 max-w-2xl mx-auto">
@@ -98,7 +98,7 @@ export default function ContactClient() {
                     <div className="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition">
                         <h3 className="text-xl font-bold text-[#00205B] mb-3">📍 Address</h3>
                         <p className="text-gray-600">
-                            ~ 15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Jodhpur, Rajasthan
+                            15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Pal Road, Jodhpur, Rajasthan
                         </p>
                     </div>
 
@@ -110,7 +110,9 @@ export default function ContactClient() {
                         <Link href={`tel:${MobileNumber}`}>
                             <span className="text-gray-600 mb-2">{MobileNumber}</span>
                         </Link>
-                        <p className="text-gray-600">Emergency: 24/7 Available</p>
+                        <a href="tel:+919694022500" className="block text-gray-600 mb-2">+91 96940-22500</a>
+                        <p className="text-gray-600">OPD: Monday to Saturday, 11 AM to 2 PM</p>
+                        <p className="text-gray-600">Emergency: 24 hours, every day</p>
                     </div>
 
                     <div className="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition">
@@ -128,6 +130,7 @@ export default function ContactClient() {
                     {/* MAP */}
                     <div className="rounded-3xl overflow-hidden shadow-xl">
                         <iframe
+                            title="Map of Bone & Joint Hospital, Pal Road, Jodhpur"
                             src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13605.198128287884!2d72.9598887!3d26.2501888!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39418f94213c7c3d%3A0xc6dbd348d6596fc7!2sBONE%20AND%20JOINT%20HOSPITAL%20AND%20RESEARCH%20CENTRE!5e1!3m2!1sen!2sin!4v1792050473252!5m2!1sen!2sin"
                             width="100%"
                             height="100%"

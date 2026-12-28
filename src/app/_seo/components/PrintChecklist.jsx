@@ -11,7 +11,7 @@ export default function PrintChecklist() {
     <>
       <button type="button" onClick={() => window.print()} className="mt-8 min-h-12 rounded-full bg-[#0077C8] px-7 font-semibold text-white cursor-pointer hover:bg-[#005FA3] transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#FFB81C]">Print or save this checklist</button>
       <div className="print-sheet" aria-hidden="true">
-        <h1>My visit to Bone &amp; Joint Hospital, Jodhpur</h1>
+        <p className="print-title">My visit to Bone &amp; Joint Hospital, Jodhpur</p>
         <p>OPD: Monday to Saturday, 11 AM to 2 PM. Phone: +91 92160-80071, 0291-2110000.<br />Pal Road, opposite Samrat Ashok Udhyan.</p>
         <p>Date: ____________________ &nbsp; Doctor: ______________________________</p>
         <Part title="Bring" items={BRING} />

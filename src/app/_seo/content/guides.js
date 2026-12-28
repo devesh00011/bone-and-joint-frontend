@@ -4,6 +4,59 @@
 const AAOS = { label: 'American Academy of Orthopaedic Surgeons: Robotic-Assisted Joint Replacement', url: 'https://orthoinfo.aaos.org/en/treatment/robotic-assisted-joint-replacement/' }
 
 export const GUIDES = {
+  'how-to-choose-an-orthopaedic-hospital': {
+    title: 'How to Choose an Orthopaedic Hospital in Jodhpur or Rajasthan',
+    metaTitle: 'How to Choose an Orthopaedic Hospital in Jodhpur, Rajasthan',
+    metaDescription: 'A simple checklist for choosing an orthopaedic hospital in Jodhpur or Rajasthan: surgeon, emergency care, costs, infection control, aftercare and questions to ask.',
+    updated: '2026-12-28',
+    reviewedBy: null,
+    intro: 'No single hospital is the best for every patient. The right one depends on your problem, the surgeon’s experience with it, and the care you get afterwards. Use this checklist with any hospital, including ours.',
+    sections: [
+      { title: 'Match the surgeon to your problem', table: {
+        head: ['Your problem', 'Look for a surgeon who regularly does'],
+        rows: [
+          ['Knee or hip arthritis', 'Joint replacement'],
+          ['Torn ligament or meniscus, shoulder injury', 'Arthroscopy (keyhole surgery)'],
+          ['Slipped disc, sciatica, spine injury', 'Spine care and spine surgery'],
+          ['Broken bone or road accident', 'Fracture and trauma surgery, with a 24-hour emergency'],
+          ['A child’s bone or joint problem', 'Children’s orthopaedics'],
+        ],
+      } },
+      { title: 'Check the surgeon’s registration', paras: [
+        'Every doctor must be registered with a state medical council or the National Medical Commission. Ask for the registration number. You can search for it in the online Indian Medical Register.',
+      ] },
+      { title: 'What to check at the hospital', list: [
+        'Is there an emergency team at night and on Sundays?',
+        'Are X-ray, laboratory and other tests available, or will you be sent elsewhere?',
+        'Is there an ICU, or a clear plan if you need one?',
+        'How does the hospital prevent infection after surgery?',
+        'Is there physiotherapy, and who guides you after you go home?',
+        'Does your insurer or government scheme cover treatment there?',
+      ] },
+      { title: 'Questions to ask the surgeon', list: [
+        'What is my diagnosis, and how sure are you?',
+        'Can I try treatment without surgery first?',
+        'How often do you do this operation?',
+        'What are the risks for someone of my age and health?',
+        'What will the total cost be, and what is not included?',
+        'Who do I call if there is a problem at home?',
+      ] },
+      { title: 'Be careful with big claims', paras: [
+        'Words such as “best”, “number one” or “100% success” do not tell you what will happen in your case. No surgeon can promise a result. A good doctor explains the risks as well as the benefits, and is comfortable if you want a second opinion.',
+      ] },
+      { title: 'About Bone & Joint Hospital, Jodhpur', paras: [
+        'We are an orthopaedic hospital on Pal Road, opposite Samrat Ashok Udhyan. Our surgeons work in joint replacement, arthroscopy, spine surgery and fracture care. OPD runs Monday to Saturday, 11:00 AM to 2:00 PM, and the emergency is open 24 hours.',
+      ] },
+    ],
+    faqs: [
+      { q: 'Which is the best orthopaedic hospital in Jodhpur?', a: 'There is no single answer for every patient. Compare the surgeon’s experience with your problem, emergency care, cost, infection control and aftercare. Visit, ask questions and take a second opinion if you are unsure.' },
+      { q: 'Should I travel to another city in Rajasthan for orthopaedic surgery?', a: 'Not always. Follow-up visits and physiotherapy matter a lot, so a suitable hospital close to home can be easier. Travel makes sense if the surgery you need is not available nearby.' },
+      { q: 'How do I find an orthopaedic hospital near me?', a: 'Search on Google Maps, then call before you go. Check the address, OPD hours, whether the doctor is available that day, and whether the emergency is open.' },
+    ],
+    links: [['/doctors', 'Our orthopaedic doctors'], ['/our-hospital', 'Photos of our hospital'], ['/guides/knee-replacement-cost', 'What affects the cost of knee replacement'], ['/visiting-from-outside-jodhpur', 'Visiting from outside Jodhpur']],
+    sources: [{ label: 'National Medical Commission: Indian Medical Register', url: 'https://www.nmc.org.in/information-desk/indian-medical-register/' }],
+  },
+
   'robotic-vs-conventional-knee-replacement': {
     title: 'Robotic vs Conventional Knee Replacement: What Is the Difference?',
     metaTitle: 'Robotic vs Conventional Knee Replacement: Key Differences',

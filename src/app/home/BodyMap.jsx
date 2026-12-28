@@ -1,9 +1,7 @@
 'use client'
 import Link from 'next/link'
-import Image from 'next/image'
 import { useState } from 'react'
-import { useSelector } from 'react-redux'
-import { BODY_PARTS, INJURY_DOCTORS, SPINE } from '../_seo/content/bodyMap'
+import { BODY_PARTS } from '../_seo/content/bodyMap'
 
 // Half of a simple X-ray style skeleton; the other half is the same drawing mirrored.
 function Half() {
@@ -18,42 +16,6 @@ function Half() {
       <path d="M118 472 120 578" strokeWidth="11" /><path d="M108 476 111 578" strokeWidth="4" />
       <path d="M118 594 104 610M118 594l-6 18M120 594v18" strokeWidth="5" />
     </g>
-  )
-}
-
-// Second question: a recent accident changes who to see and how soon.
-function WhoToSee({ part }) {
-  const [injury, setInjury] = useState(null)
-  const all = useSelector((store) => store.doctor)
-  const slugs = injury && !SPINE.includes(part.id) ? INJURY_DOCTORS : part.doctors
-  const doctors = slugs.map((s) => all.find((d) => d.slug === s)).filter(Boolean)
-  const choice = (on) => `min-h-11 rounded-full px-5 font-medium cursor-pointer transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#FFB81C] ${on ? 'bg-[#00205B] text-white' : 'bg-white text-[#00205B] hover:bg-[#CFE4F5]'}`
-  return (
-    <div className="mt-6 rounded-2xl bg-[#F2F7FC] p-5">
-      <p className="text-lg font-bold text-[#00205B]">Which doctor should I see?</p>
-      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Did it start after a fall or accident?">
-        <span className="mr-2 text-gray-700">Did it start after a fall or accident?</span>
-        <button type="button" aria-pressed={injury === true} onClick={() => setInjury(true)} className={choice(injury === true)}>Yes</button>
-        <button type="button" aria-pressed={injury === false} onClick={() => setInjury(false)} className={choice(injury === false)}>No</button>
-      </div>
-      {injury !== null && (
-        <div className="part-info mt-4">
-          {injury && <p className="mb-4 text-gray-700">If you cannot move it or put weight on it, or it looks out of shape, come to emergency now. It is open 24 hours. For a neck or back injury, do not move: call 112.</p>}
-          {doctors.length > 0 ? (
-            <ul className="flex flex-wrap gap-3">
-              {doctors.map((d) => (
-                <li key={d.slug}>
-                  <Link href={`/doctors/${d.slug}`} className="flex items-center gap-3 rounded-full bg-white py-1.5 pl-1.5 pr-5 hover:bg-[#CFE4F5] transition-colors">
-                    <span className="relative block h-12 w-12 overflow-hidden rounded-full bg-[#CFE4F5]">{d.profile_image && <Image src={d.profile_image} alt="" fill sizes="48px" className="object-cover object-top" />}</span>
-                    <span><span className="block font-bold text-[#00205B]">{d.name}</span><span className="block text-sm text-gray-600">{d.primary_specialization}</span></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : <p className="text-gray-700">Call <a href="tel:+919216080071" className="font-semibold text-[#0077C8] underline underline-offset-4">+91 92160-80071</a>. The reception will tell you which doctor to see.</p>}
-        </div>
-      )}
-    </div>
   )
 }
 
@@ -106,12 +68,11 @@ export default function BodyMap() {
                     <p className="mt-2 text-gray-700 leading-relaxed">{p.see}</p>
                   </div>
                 </div>
-                {p.id === id && <WhoToSee part={p} />}
                 <Link href={p.href} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-[#0077C8] px-6 font-semibold text-white hover:bg-[#005FA3] transition-colors">{p.link}</Link>
               </div>
             ))}
           </div>
-          <p className="text-sm text-gray-500">General information, not a diagnosis. For a serious injury, call +91 92160-80071 or 112.</p>
+          <p className="mt-5 text-sm text-gray-500">General information, not a diagnosis. For a serious injury, call +91 92160-80071 or 112.</p>
         </div>
       </div>
     </section>

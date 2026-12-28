@@ -1,12 +1,12 @@
 import InfoPage from '@/app/_seo/components/InfoPage'
 import { Section, Paragraphs, CheckList, CardGrid, FaqList, LinkCards, InlineLink } from '@/app/_seo/components/Blocks'
 import ContactDetails from '@/app/_seo/components/ContactDetails'
-import { FIXED_PAGES } from '@/app/_seo/content/pages'
+import { JOINT_PAGES } from '@/app/_seo/content/pages'
 import { buildMetadata, faqSchema } from '@/app/_seo/site'
 
 export const metadata = buildMetadata({
-  title: 'Visiting from Outside Jodhpur | Bone & Joint Hospital',
-  description: 'Coming to Jodhpur from another part of Rajasthan or India for bone, joint or spine care? Plan your OPD visit, reports, stay, surgery and follow-up.',
+  title: 'Orthopaedic Hospital in Rajasthan | Plan a Jodhpur Visit',
+  description: 'Coming to an orthopaedic hospital in Jodhpur from another part of Rajasthan or India? Plan your OPD visit, reports, stay, surgery and follow-up.',
   path: '/visiting-from-outside-jodhpur',
 })
 
@@ -20,11 +20,11 @@ const faqs = [
 export default function Page() {
   return (
     <InfoPage
-      title="Visiting from Outside Jodhpur"
+      title="Orthopaedic Care in Jodhpur for Patients from Rajasthan and Across India"
       crumbName="Visiting from Outside"
       path="/visiting-from-outside-jodhpur"
       photo={{ src: '/our-hospital/reception-desk.jpg', alt: 'Reception desk at Bone & Joint Hospital, Jodhpur', pos: '50% 35%' }}
-      intro="If you are travelling from another part of Rajasthan or from another state, a little planning can save you a second trip. Here is how to prepare for a consultation or a planned operation."
+      intro="Bone & Joint Hospital is an orthopaedic hospital in Jodhpur, in western Rajasthan. If you are travelling from another part of the state or from another state in India, a little planning can save you a second trip. Here is how to prepare for a consultation or a planned operation."
       extraSchema={[faqSchema(faqs)]}
       ctaTitle="Call Before You Travel"
     >
@@ -67,7 +67,7 @@ export default function Page() {
       </Section>
 
       <Section id="treatments" title="Joint Replacement Information">
-        <LinkCards links={FIXED_PAGES.map((p) => ({ href: `/treatments/${p.slug}`, title: p.name, text: p.text }))} />
+        <LinkCards links={JOINT_PAGES.map((p) => ({ href: `/treatments/${p.slug}`, title: p.name, text: p.text }))} />
       </Section>
 
       <Section id="faqs" title="Travel Questions" tone="gray"><FaqList faqs={faqs} /></Section>

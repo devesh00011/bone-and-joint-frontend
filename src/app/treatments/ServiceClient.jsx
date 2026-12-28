@@ -15,17 +15,17 @@ export default function ServiceClient() {
                 {/* Heading */}
                 <div className="mb-14">
                     <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 relative">
-                        Our <span className="text-white">Treatments</span>
+                        Orthopaedic Treatments in Jodhpur
 
-                        <div className="absolute left-0 top-full mt-1 w-[80] h-1 rounded-full bg-white"></div>
+                        <div className="absolute left-0 top-full mt-3 w-[80] h-1 rounded-full bg-white"></div>
                     </h1>
-                    <p className="text-white mt-5">
-                        Orthopaedic, spine and trauma treatments at our hospital in Jodhpur.
+                    <p className="text-white mt-8">
+                        Joint replacement, spine, sports injury and fracture care at Bone &amp; Joint Hospital.
                     </p>
                 </div>
 
                 {/* Joint replacement guides */}
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-10">
                     {FIXED_PAGES.map(({ slug, name, text }) => (
                         <Link key={slug} href={`/treatments/${slug}`} className="rounded-lg border border-white/30 p-5 text-white hover:bg-white/10 duration-200">
                             <h2 className="text-xl font-bold">{name}</h2>

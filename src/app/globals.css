@@ -101,7 +101,7 @@ html.large-text { font-size: 118.75%; }
   body :not(:has(.print-sheet), .print-sheet, .print-sheet *) { display: none !important; }
   body *:has(.print-sheet) { margin: 0 !important; padding: 0 !important; background: none !important; animation: none !important; max-width: none !important; }
   .print-sheet { display: block; color: #000; font-size: 11.5pt; line-height: 1.5; }
-  .print-sheet h1 { font-size: 18pt; font-weight: 700; margin-bottom: 6pt; }
+  .print-sheet .print-title { font-size: 18pt; font-weight: 700; margin-bottom: 6pt; }
   .print-sheet h2 { font-size: 13pt; font-weight: 700; margin: 12pt 0 3pt; }
   .print-sheet p { margin-bottom: 8pt; }
   .print-sheet li { list-style: none; padding-left: 20pt; position: relative; }

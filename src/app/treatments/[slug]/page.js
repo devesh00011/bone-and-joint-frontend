@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { getServices } from '@/app/_seo/liveData'
 import { buildMetadata } from '@/app/_seo/site'
 import TreatmentDetails from '@/app/_seo/components/TreatmentDetails'
+import { TREATMENT_SEARCH } from '@/app/_seo/content/search'
 import ServiceSlugClient from './ServiceSlugClient'
 
 export const revalidate = 600
@@ -16,9 +17,9 @@ export async function generateMetadata({ params }) {
   if (!item) return {}
   const clean = (text) => String(text || '').replace(/\s+/g, ' ').trim()
   return buildMetadata({
-    title: clean(item.meta_title) || `${item.service_name} | Bone & Joint Hospital`,
+    title: TREATMENT_SEARCH[slug]?.title || clean(item.meta_title) || `${item.service_name} | Bone & Joint Hospital`,
     // Some admin panel descriptions are only a few words, so use the fuller text instead.
-    description: clean(item.meta_description?.length >= 70 ? item.meta_description : item.short_description),
+    description: TREATMENT_SEARCH[slug]?.description || clean(item.meta_description?.length >= 70 ? item.meta_description : item.short_description),
     path: `/treatments/${slug}`,
     image: item.service_image || undefined,
     imageAlt: item.service_name,

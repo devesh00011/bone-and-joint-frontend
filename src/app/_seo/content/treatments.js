@@ -5,9 +5,9 @@ export const TREATMENTS = {
   'robotic-knee-replacement': {
     name: 'Robotic Knee Replacement',
     h1: 'Robotic Knee Replacement in Jodhpur',
-    metaTitle: 'Robotic Knee Replacement in Jodhpur | Bone & Joint Hospital',
+    metaTitle: 'Robotic Knee Replacement in Jodhpur, Rajasthan',
     metaDescription:
-      'Learn how robotic-assisted knee replacement works, who may be a candidate, what recovery involves and how to consult an orthopaedic surgeon in Jodhpur.',
+      'Robotic knee replacement in Jodhpur with CUVIS and VELYS systems: how it works, who it may suit, recovery, and which orthopaedic surgeon to consult.',
     cardText: 'Knee replacement planned and performed with robotic assistance for precise implant positioning.',
     bodyLocation: 'Knee',
     image: null,
@@ -17,7 +17,8 @@ export const TREATMENTS = {
     overview: [
       'In a knee replacement, worn or damaged joint surfaces are removed and replaced with artificial components. In a robotic-assisted procedure, the surgeon uses a computer-based system to map the knee, create a surgical plan and guide bone preparation within set boundaries.',
       'The robot does not operate on its own. Every step is controlled by the surgeon; the technology acts as a tool that supports planning and accuracy. Robotic assistance can be used for total knee replacement and, in suitable patients, partial knee replacement.',
-      'Whether robotic assistance is right for you depends on your diagnosis, the pattern of damage in your knee, your general health and your surgeon’s assessment. Please ask our team about the options currently available at the hospital.',
+      'Whether robotic assistance is right for you depends on your diagnosis, the pattern of damage in your knee, your general health and your surgeon’s assessment. Please ask our team which option suits you.',
+      'Bone & Joint Hospital on Pal Road, Jodhpur uses the CUVIS Joint and VELYS systems for robotic-assisted knee replacement. If you are travelling from another part of Rajasthan, bring your X-rays and reports so that the first visit is useful.',
     ],
     whoBenefits: [
       'People with advanced knee arthritis that limits walking, climbing stairs or sleep',
@@ -160,9 +161,9 @@ export const TREATMENTS = {
   'knee-replacement': {
     name: 'Knee Replacement',
     h1: 'Knee Replacement Surgery in Jodhpur',
-    metaTitle: 'Knee Replacement Surgery in Jodhpur | Bone & Joint Hospital',
+    metaTitle: 'Knee Replacement in Jodhpur | Total & Partial Surgery',
     metaDescription:
-      'Explore knee replacement in Jodhpur: total and partial procedures, joint implants, evaluation, rehabilitation and questions to discuss with your surgeon.',
+      'Knee replacement in Jodhpur: when total or partial surgery is advised, how it is done, recovery, risks, and which orthopaedic surgeon to consult.',
     cardText: 'Replacement of damaged knee joint surfaces to help reduce pain and improve movement.',
     bodyLocation: 'Knee',
     image: null,
@@ -235,7 +236,7 @@ export const TREATMENTS = {
   'hip-replacement': {
     name: 'Hip Replacement',
     h1: 'Hip Replacement Surgery in Jodhpur',
-    metaTitle: 'Hip Replacement Surgery in Jodhpur | Bone & Joint Hospital',
+    metaTitle: 'Hip Replacement in Jodhpur | Surgery & Recovery',
     metaDescription:
       'Find out when hip replacement may be recommended, how the procedure works, and what recovery and rehabilitation involve. Consult our orthopaedic team in Jodhpur.',
     cardText: 'Replacement of a painful, damaged hip joint to help restore comfortable movement.',
@@ -305,6 +306,86 @@ export const TREATMENTS = {
     ],
     related: ['robotic-hip-replacement', 'knee-replacement', 'fracture-trauma-care'],
     ctaTitle: 'Get Your Hip Pain Assessed',
+  },
+
+  'acl-surgery': {
+    name: 'ACL Surgery',
+    h1: 'ACL Surgery in Jodhpur',
+    metaTitle: 'ACL Surgery in Jodhpur | Ligament Reconstruction',
+    metaDescription:
+      'ACL surgery in Jodhpur: when a torn knee ligament needs an operation, how reconstruction is done, recovery time, risks and which doctor to consult.',
+    cardText: 'Rebuilding a torn knee ligament, usually by keyhole surgery, when the knee keeps giving way.',
+    bodyLocation: 'Knee',
+    image: null,
+    imageAlt: '',
+    intro:
+      'The ACL (anterior cruciate ligament) keeps the knee steady when you turn, stop or land. ACL surgery rebuilds the torn ligament. Not every tear needs it.',
+    overview: [
+      'The ACL runs through the middle of the knee and stops the shin bone from sliding forward. It often tears during sport, when you change direction, stop suddenly or land badly from a jump. A fall or road accident can also tear it.',
+      'Partial tears can often be treated without surgery. After a complete tear the knee may feel loose or give way, and surgery is then discussed more often. About half of ACL injuries come with another injury, such as a meniscus tear.',
+      'In most operations the surgeon does not stitch the old ligament. A new one is made from a tendon, usually your own, and placed through small cuts with the help of a camera. This is called arthroscopic ACL reconstruction.',
+    ],
+    whoBenefits: [
+      'People whose knee gives way while walking, turning or on stairs',
+      'People who play sports with turning and jumping, or do heavy manual work',
+      'People with an ACL tear along with a meniscus or another ligament injury',
+      'People whose knee still feels unsteady after physiotherapy',
+    ],
+    symptomsTitle: 'Signs of an ACL Tear',
+    symptomsIntro: 'These signs can have other causes too, so the knee needs to be examined.',
+    symptoms: [
+      'A popping sound or feeling at the time of injury',
+      'Swelling within 24 hours',
+      'The knee gives way or feels loose',
+      'You cannot bend or straighten the knee fully',
+      'Pain along the side of the joint',
+      'Discomfort while walking',
+    ],
+    procedureTitle: 'From Injury to Surgery',
+    procedureIntro: 'Your surgeon will explain the plan that suits your knee.',
+    procedure: [
+      { title: 'Examination and scans', text: 'The doctor tests how steady the knee is. An X-ray checks for broken bone, and an MRI can show the ligament and meniscus.' },
+      { title: 'Try treatment without surgery, if suitable', text: 'Exercises to strengthen the thigh muscles, and sometimes a brace, may be enough for a partial tear or a quieter lifestyle.' },
+      { title: 'ACL reconstruction', text: 'Through small cuts, the surgeon places a tendon graft where the torn ligament was and fixes it to the bone. A meniscus tear may be treated in the same operation.' },
+      { title: 'Physiotherapy', text: 'Exercises start soon after surgery. They first bring back full straightening, then strength, balance and running.' },
+    ],
+    benefits: [
+      { title: 'A steadier knee', text: 'The aim is to stop the knee from giving way.' },
+      { title: 'Protection for the meniscus', text: 'A knee that keeps giving way can damage the meniscus and cartilage over time.' },
+      { title: 'Return to activity', text: 'With complete physiotherapy, many people return to sport or physical work.' },
+    ],
+    risks: 'ACL surgery also carries risks, such as infection, blood clots, stiffness, numb skin near the cut, pain at the front of the knee, and the new ligament stretching or tearing. Your surgeon will discuss these with you before you decide.',
+    recovery: [
+      'In the first 7 to 10 days the focus is on keeping the wound clean and dry, reducing swelling and straightening the knee fully. Your surgeon decides how much weight you can put on the leg and whether you need a brace.',
+      'Most people who return to full sport do so 6 to 12 months after surgery. The right time depends on your strength, balance and movement, not only on the calendar.',
+    ],
+    aftercare: [
+      'Do your exercises every day, even after the pain goes away',
+      'Use ice and crutches as advised',
+      'Do not twist or pivot on the leg until you are cleared',
+      'Go to every follow-up and physiotherapy visit',
+      'Ask before you ride a two-wheeler or drive',
+      'Report fever, calf pain or increasing swelling at once',
+    ],
+    whenToConsult: [
+      'You heard a pop and the knee swelled after a fall or twist',
+      'The knee gives way',
+      'You cannot put weight on the leg',
+      'An MRI report mentions an ACL tear and you want to know your options',
+    ],
+    faqs: [
+      { q: 'Does an ACL tear always need surgery?', a: 'No. Partial tears and people who do not play turning sports may do well with physiotherapy. Surgery is discussed when the knee stays unsteady or other parts of the knee are injured too.' },
+      { q: 'How long is recovery after ACL surgery?', a: 'Most people who return to full sport do so in 6 to 12 months. Desk work and daily activities usually come back earlier. Your surgeon will guide you.' },
+      { q: 'Can I walk with a torn ACL?', a: 'Many people can walk once the swelling settles. The knee may still give way when you turn, and that can injure the meniscus, so have it checked.' },
+      { q: 'Is ACL surgery done by arthroscopy?', a: 'Usually yes. The surgeon works through small cuts with a camera. A slightly larger cut may be needed to take the tendon graft.' },
+      { q: 'Which doctor treats ACL injuries at Bone & Joint Hospital, Jodhpur?', a: 'Dr. Rajnish Sharma, an orthopaedic surgeon whose practice includes arthroscopy and ACL reconstruction. Call the hospital to check when the doctor is available.' },
+    ],
+    related: ['arthroscopy-sports-injury', 'knee-replacement', 'fracture-trauma-care'],
+    ctaTitle: 'Have Your Knee Injury Checked',
+    sources: [
+      { label: 'American Academy of Orthopaedic Surgeons: ACL Injuries', url: 'https://orthoinfo.aaos.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/' },
+      { label: 'American Academy of Orthopaedic Surgeons: ACL Injury, Does It Require Surgery?', url: 'https://orthoinfo.aaos.org/en/treatment/acl-injury-does-it-require-surgery/' },
+    ],
   },
 
   'arthroscopy-sports-injury': {
@@ -378,7 +459,7 @@ export const TREATMENTS = {
       { q: 'When can I return to sport?', a: 'This varies widely with the injury and treatment. Your doctor and physiotherapist will advise based on your recovery milestones.' },
       { q: 'Is arthroscopy only for athletes?', a: 'No. Anyone with a suitable joint problem, whatever their activity level, may be evaluated for arthroscopy.' },
     ],
-    related: ['knee-replacement', 'fracture-trauma-care', 'pediatric-orthopedics'],
+    related: ['acl-surgery', 'knee-replacement', 'fracture-trauma-care'],
     ctaTitle: 'Get Your Sports Injury Evaluated',
   },
 
@@ -628,6 +709,7 @@ export const TREATMENT_DOCTORS = {
   'robotic-hip-replacement': ['dr-kamlesh-malviya'],
   'knee-replacement': ['dr-kamlesh-malviya', 'dr-rajnish-sharma'],
   'hip-replacement': ['dr-kamlesh-malviya', 'dr-rajnish-sharma'],
+  'acl-surgery': ['dr-rajnish-sharma'],
   'arthroscopic-knee-shoulder-surgery-jodhpur': ['dr-rajnish-sharma'],
   'microscopic-spine-surgery-jodhpur': ['dr-deepak-shekhawat'],
   'complex-fracture-surgery-jodhpur': ['dr-hariram-vishnoi'],

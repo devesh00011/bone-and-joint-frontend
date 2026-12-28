@@ -15,6 +15,7 @@ const TREATMENT_LINKS = {
     'Microscopic Spine Surgery': 'microscopic-spine-surgery-jodhpur',
     'Arthroscopic Knee Surgery': 'arthroscopic-knee-shoulder-surgery-jodhpur',
     'Arthroscopic Shoulder Surgery': 'arthroscopic-knee-shoulder-surgery-jodhpur',
+    'ACL Reconstruction': 'acl-surgery',
     'Knee Replacement Surgery': 'knee-replacement',
     'Hip Replacement Surgery': 'hip-replacement',
     'Robotic Joint Replacement Surgery': 'robotic-joint-replacement-surgery',
