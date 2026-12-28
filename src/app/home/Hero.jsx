@@ -6,7 +6,7 @@ import OpdStatus from '../_seo/components/OpdStatus'
 import { MAP_LINK } from '../_seo/site'
 import { MobileNumber } from '../WebSensitives/ContactSensitives'
 
-const TITLE = 'Orthopaedic Hospital in Jodhpur with Robotic Joint Replacement'
+const TITLE = ['Orthopaedic Hospital', 'in Jodhpur with', 'Robotic Joint Replacement']
 
 function Spine(props) {
   return (
@@ -22,8 +22,8 @@ function Spine(props) {
 const ICONS = [
   [FaBone, 'left-2 top-1 text-2xl sm:left-6 sm:top-5 sm:text-3xl lg:hidden xl:block xl:left-[2%] xl:top-[9%] xl:text-5xl'],
   [GiKneeCap, 'right-2 top-1 text-3xl sm:right-6 sm:top-6 sm:text-4xl lg:left-[46%] lg:right-auto lg:top-[5%] xl:top-[10%] lg:text-6xl'],
-  [Spine, 'left-1.5 top-[41%] h-11 sm:left-5 sm:top-[42%] sm:h-14 lg:hidden xl:block xl:left-[1%] xl:top-[45%] xl:h-20'],
-  [GiPelvisBone, 'right-1.5 top-[43%] text-3xl sm:right-5 sm:top-[44%] sm:text-4xl lg:left-[49%] lg:right-auto lg:top-[44%] lg:text-6xl'],
+  [Spine, 'left-2 top-8 h-10 sm:left-5 sm:top-[42%] sm:h-14 lg:hidden xl:block xl:left-[1%] xl:top-[45%] xl:h-20'],
+  [GiPelvisBone, 'right-2 top-10 text-3xl sm:right-5 sm:top-[44%] sm:text-4xl lg:left-[49%] lg:right-auto lg:top-[57%] lg:text-6xl'],
   [FaXRay, 'left-2 bottom-2 text-2xl sm:left-6 sm:bottom-4 sm:text-3xl lg:hidden xl:block xl:left-[3%] xl:bottom-[5%] xl:text-5xl'],
   [GiSkeletalHand, 'right-2 bottom-2 text-2xl sm:right-6 sm:bottom-4 sm:text-3xl lg:left-[38%] lg:right-auto lg:bottom-[4%] lg:text-5xl'],
   [FaCrutch, 'hidden lg:block lg:left-[24%] lg:top-[7%] lg:text-4xl'],
@@ -55,10 +55,14 @@ export default function Hero() {
             ))}
           </div>
           <div className="hero-text relative">
-            <h1 className="mx-auto max-w-[640px] hero-title sm:text-4xl xl:text-5xl font-extrabold leading-tight xl:leading-tight text-balance drop-shadow-lg lg:mx-0 lg:text-wrap">
-              {TITLE.split(' ').map((word, i, all) => <span key={i}><span className="hero-word" style={{ '--i': i }}>{word}</span>{i < all.length - 1 && ' '}</span>)}
+            <h1 className="mx-auto max-w-[640px] hero-title sm:text-4xl lg:text-[2.1rem] xl:text-5xl font-extrabold leading-tight xl:leading-tight text-balance drop-shadow-lg lg:mx-0 lg:max-w-none lg:text-wrap">
+              {TITLE.map((line, n) => (
+                <span key={line} className="block">
+                  {line.split(' ').map((word, i) => <span key={word}><span className="hero-word" style={{ '--i': n * 2 + i }}>{word}</span>{' '}</span>)}
+                </span>
+              ))}
             </h1>
-            <p className="mx-auto mt-3 sm:mt-6 max-w-xl text-[.95rem] leading-normal sm:text-lg text-white/90 text-balance lg:text-wrap lg:mx-0">Bone &amp; Joint Hospital treats knee, hip, spine and sports injuries and fractures, with an emergency team here day and night.</p>
+            <p className="mx-auto mt-3 sm:mt-6 max-w-xl xl:max-w-[640px] text-[.95rem] leading-normal sm:text-lg text-white/90 text-balance lg:text-wrap lg:mx-0"><strong className="text-[1.15em] font-bold text-white">Bone &amp; Joint Hospital</strong> treats knee, hip, spine and sports injuries and fractures, with an emergency team here day and night.</p>
             {/* Phones already have Book and Call at the bottom of the screen */}
             <div className="hidden md:flex mt-10 gap-4 justify-center lg:justify-start">
               <AppointmentButton variant="hero" />
