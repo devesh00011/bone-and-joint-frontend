@@ -28,9 +28,9 @@ export default function VisitWalk({ stops }) {
       <ol ref={list} onScroll={onScroll} tabIndex={0} aria-label="Steps of a first visit" className="walk-list">
         {stops.map((s, i) => (
           <li key={s.title}>
-            <span className="relative block aspect-4/3 overflow-hidden rounded-2xl bg-[#CFE4F5]"><Image src={s.src} alt={s.alt} fill sizes="(min-width:640px) 380px, 80vw" style={{ objectPosition: s.pos }} className="object-cover" /></span>
-            <span className="mt-4 block text-xl font-bold text-[#00205B]">{i + 1}. {s.title}</span>
-            <span className="mt-1 block text-gray-700 leading-relaxed">{s.text}</span>
+            <span className="relative block aspect-4/3 max-sm:aspect-3/2 overflow-hidden rounded-2xl bg-[#CFE4F5]"><Image src={s.src} alt={s.alt} fill sizes="(min-width:640px) 380px, 80vw" style={{ objectPosition: s.pos }} className="object-cover" /></span>
+            <span className="mt-4 max-sm:mt-3 block text-xl max-sm:text-lg font-bold text-[#00205B]">{i + 1}. {s.title}</span>
+            <span className="mt-1 block text-gray-700 leading-relaxed max-sm:leading-normal">{s.text}</span>
           </li>
         ))}
       </ol>

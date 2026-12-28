@@ -53,7 +53,7 @@ export default function MobileHeader({ appointmentModel, setAppointmentModel }) 
                             className="object-cover rounded-full"
                             priority
                         />
-                        <p className="text-lg font-extrabold">
+                        <p className="text-[clamp(.8rem,4.2vw,1.125rem)] leading-normal font-extrabold">
                             Bone and Joint Hospital <br /> and Research Centre (Jodhpur)
                         </p>
                     </Link>

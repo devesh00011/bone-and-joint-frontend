@@ -95,14 +95,14 @@ export default function ContactClient() {
             <section className="w-full bg-white">
                 <div className="max-w-[1320] mx-auto px-6 py-16 grid md:grid-cols-3 gap-8">
 
-                    <div className="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition">
+                    <div className="bg-gray-50 p-8 max-sm:p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
                         <h3 className="text-xl font-bold text-[#00205B] mb-3">📍 Address</h3>
                         <p className="text-gray-600">
                             15 Keshav Nagar, Opposite Samrat Ashok Udhyan, Pal Road, Jodhpur, Rajasthan
                         </p>
                     </div>
 
-                    <div className="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition">
+                    <div className="bg-gray-50 p-8 max-sm:p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
                         <h3 className="text-xl font-bold text-[#00205B] mb-3">📞 Call Us</h3>
                         <Link href={`tel:${TelePhoneNumber}`}>
                             <span className="text-gray-600 mb-2 mr-3">{TelePhoneNumber}</span>
@@ -115,9 +115,9 @@ export default function ContactClient() {
                         <p className="text-gray-600">Emergency: 24 hours, every day</p>
                     </div>
 
-                    <div className="bg-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition">
+                    <div className="bg-gray-50 p-8 max-sm:p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
                         <h3 className="text-xl font-bold text-[#00205B] mb-3">✉ Email</h3>
-                        <p className="text-gray-600 text-md">Boneandjointpalroad@gmail.com</p>
+                        <p className="text-gray-600 text-md wrap-anywhere">Boneandjointpalroad@gmail.com</p>
                     </div>
 
                 </div>

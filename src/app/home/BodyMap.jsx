@@ -22,14 +22,14 @@ function Half() {
 export default function BodyMap() {
   const [id, setId] = useState('knee')
   return (
-    <section aria-labelledby="where-hurts" className="px-4 py-14 lg:py-20 bg-white">
-      <div className="max-w-330 mx-auto grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-8 lg:gap-16 lg:gap-y-0 items-start lg:grid-rows-[auto_1fr]">
-        <div className="lg:col-start-2 lg:row-start-1 lg:pt-8">
-          <h2 id="where-hurts" className="scroll-mt-28 text-3xl md:text-5xl font-bold text-[#00205B] leading-tight">Where does it hurt?</h2>
-          <p className="mt-4 text-lg text-gray-600">Choose a part of the body to see common causes and when to get it checked.</p>
+    <section aria-labelledby="where-hurts" className="px-4 py-14 max-sm:py-8 lg:py-20 bg-white">
+      <div className="max-w-330 mx-auto grid max-sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] max-sm:gap-x-4 max-sm:gap-y-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-8 lg:gap-16 lg:gap-y-0 items-start lg:grid-rows-[auto_1fr]">
+        <div className="max-sm:col-span-2 lg:col-start-2 lg:row-start-1 lg:pt-8">
+          <h2 id="where-hurts" className="scroll-mt-28 max-sm:text-[1.65rem] text-3xl md:text-5xl font-bold text-[#00205B] leading-tight">Where does it hurt?</h2>
+          <p className="mt-4 max-sm:mt-1.5 text-lg max-sm:text-base text-gray-600">Choose a part of the body to see common causes and when to get it checked.</p>
         </div>
-        <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 rounded-2xl bg-[#001640] px-4 py-6 flex justify-center">
-          <svg viewBox="0 0 300 630" className="body-map h-[460px] lg:h-[620px] max-w-full" aria-hidden="true">
+        <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 rounded-2xl bg-[#001640] px-4 py-6 max-sm:p-2 flex items-center justify-center max-sm:self-stretch">
+          <svg viewBox="0 0 300 630" className="body-map h-[460px] max-sm:h-[330px] lg:h-[620px] max-w-full" aria-hidden="true">
             <path className="skin" d="M150 14c-26 0-37 20-35 44 1 16 8 28 17 36v18c-14 10-40 12-54 24-12 12-14 36-18 60-6 40-20 84-24 124-6 14-14 28-10 44 6 14 30 14 36 2 6-14 6-30 6-44 8-32 20-66 24-100 4 26 4 46 0 72-8 50 0 100 8 150 0 48 4 92 6 132-4 14-20 24-18 34 8 8 36 8 44-2 4-60 14-120 14-178l4-74 4 74c0 58 10 118 14 178 8 10 36 10 44 2 2-10-14-20-18-34 2-40 6-84 6-132 8-50 16-100 8-150-4-26-4-46 0-72 4 34 16 68 24 100 0 14 0 30 6 44 6 12 30 12 36-2 4-16-4-30-10-44-4-40-18-84-24-124-4-24-6-48-18-60-14-12-40-14-54-24V94c9-8 16-20 17-36 2-24-9-44-35-44Z" />
             <g className="bones">
               <path d="M150 24c-20 0-28 16-26 33 1 10 6 14 10 18v9c0 7 6 11 16 11s16-4 16-11v-9c4-4 9-8 10-18 2-17-6-33-26-33Z" className="skull" />
@@ -45,34 +45,34 @@ export default function BodyMap() {
           </svg>
         </div>
 
-        <div className="lg:col-start-2 lg:row-start-2">
-          <div className="lg:mt-6 flex flex-wrap gap-2">
+        <div className="max-sm:contents lg:col-start-2 lg:row-start-2">
+          <div className="lg:mt-6 flex max-sm:flex-col flex-wrap max-sm:flex-nowrap max-sm:justify-between gap-2 max-sm:gap-1">
             {BODY_PARTS.map((p) => (
               <button key={p.id} type="button" aria-pressed={p.id === id} aria-controls={`part-${p.id}`} onClick={() => setId(p.id)}
-                className={`min-h-11 rounded-full px-5 font-medium cursor-pointer transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#FFB81C] ${p.id === id ? 'bg-[#00205B] text-white' : 'bg-[#E6F1FA] text-[#00205B] hover:bg-[#CFE4F5]'}`}>
+                className={`min-h-11 rounded-full max-sm:px-4 px-5 max-sm:text-left font-medium cursor-pointer transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#FFB81C] ${p.id === id ? 'bg-[#00205B] text-white' : 'bg-[#E6F1FA] text-[#00205B] hover:bg-[#CFE4F5]'}`}>
                 {p.name}
               </button>
             ))}
           </div>
-          <div className="mt-8 lg:min-h-80" aria-live="polite">
+          <div className="mt-8 max-sm:mt-0 max-sm:col-span-2 lg:min-h-80" aria-live="polite">
             {BODY_PARTS.map((p) => (
               <div key={p.id} id={`part-${p.id}`} hidden={p.id !== id} className="part-info">
-                <h3 className="text-2xl font-bold text-[#00205B]">{p.name} pain</h3>
-                <div className="mt-4 grid sm:grid-cols-2 gap-6">
+                <h3 className="text-2xl max-sm:text-xl font-bold text-[#00205B]">{p.name} pain</h3>
+                <div className="mt-4 max-sm:mt-2 grid grid-cols-2 gap-6 max-sm:gap-4 max-sm:text-[.95rem]">
                   <div>
                     <p className="font-semibold text-[#0077C8]">Common causes</p>
-                    <ul className="mt-2 space-y-1.5 text-gray-700">{p.causes.map((c) => <li key={c}>{c}</li>)}</ul>
+                    <ul className="mt-2 max-sm:mt-1 space-y-1.5 max-sm:space-y-0.5 text-gray-700">{p.causes.map((c) => <li key={c}>{c}</li>)}</ul>
                   </div>
                   <div>
                     <p className="font-semibold text-[#0077C8]">See a doctor if</p>
-                    <p className="mt-2 text-gray-700 leading-relaxed">{p.see}</p>
+                    <p className="mt-2 max-sm:mt-1 text-gray-700 leading-relaxed max-sm:leading-normal">{p.see}</p>
                   </div>
                 </div>
-                <Link href={p.href} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-[#0077C8] px-6 font-semibold text-white hover:bg-[#005FA3] transition-colors">{p.link}</Link>
+                <Link href={p.href} className="mt-6 max-sm:mt-4 inline-flex min-h-12 items-center rounded-full bg-[#0077C8] px-6 font-semibold text-white hover:bg-[#005FA3] transition-colors">{p.link}</Link>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-sm text-gray-500">General information, not a diagnosis. For a serious injury, call +91 92160-80071 or 112.</p>
+          <p className="mt-5 max-sm:mt-0 max-sm:col-span-2 text-sm text-gray-500">General information, not a diagnosis. For a serious injury, call +91 92160-80071 or 112.</p>
         </div>
       </div>
     </section>

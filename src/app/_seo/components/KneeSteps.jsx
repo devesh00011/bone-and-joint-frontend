@@ -48,26 +48,27 @@ function BendCheck() {
   )
 }
 
-// The drawing stays in view while the steps scroll past it, and changes with each step.
+// Laptops: the drawing stays in view while the steps scroll past it. Phones and tablets: swipe the steps sideways under the drawing.
 export default function KneeSteps() {
   const [step, setStep] = useState(0)
   const list = useRef(null)
 
   useEffect(() => {
-    // The step crossing this line is the current one: mid-screen on laptops, lower on phones because the drawing sits on top.
+    // The step crossing the middle is the current one: middle of the screen on laptops, middle of the swipe row on phones.
     const wide = matchMedia('(min-width: 1024px)').matches
     const seen = new IntersectionObserver((entries) => {
       const hit = entries.find((e) => e.isIntersecting)
       if (hit) setStep(Number(hit.target.dataset.step))
-    }, { rootMargin: wide ? '-50% 0px -50% 0px' : '-70% 0px -30% 0px' })
+    }, wide ? { rootMargin: '-50% 0px -50% 0px' } : { root: list.current, rootMargin: '0px -50% 0px -50%' })
     list.current.querySelectorAll('li').forEach((li) => seen.observe(li))
     return () => seen.disconnect()
   }, [])
 
   const go = (i) => {
     const b = list.current.children[i].getBoundingClientRect()
-    const line = innerHeight * (matchMedia('(min-width: 1024px)').matches ? 0.5 : 0.7)
-    scrollBy({ top: b.top + b.height / 2 - line, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    if (matchMedia('(min-width: 1024px)').matches) scrollBy({ top: b.top + b.height / 2 - innerHeight / 2, behavior })
+    else list.current.scrollBy({ left: b.left + b.width / 2 - innerWidth / 2, behavior })
   }
 
   return (
@@ -77,22 +78,22 @@ export default function KneeSteps() {
         {step === 3 && <BendCheck />}
       </div>
       <div>
-        <ol ref={list}>
+        <ol ref={list} className="knee-list">
           {KNEE_STEPS.map((s, i) => (
             <li key={s.title} data-step={i} className="knee-step">
               <button
                 type="button"
                 aria-current={i === step ? 'step' : undefined}
                 onClick={() => go(i)}
-                className={`w-full text-left rounded-xl px-5 py-5 cursor-pointer transition-colors duration-300 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#FFB81C] ${i === step ? 'bg-white text-gray-700' : 'text-[#D5E6F5] hover:bg-white/10'}`}
+                className={`w-full max-lg:h-full max-lg:flex max-lg:flex-col text-left rounded-xl px-5 py-5 max-sm:p-4 cursor-pointer transition-colors duration-300 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#FFB81C] ${i === step ? 'bg-white text-gray-700' : 'text-[#D5E6F5] max-lg:bg-white/10 hover:bg-white/10'}`}
               >
-                <span className={`block text-xl lg:text-2xl font-bold ${i === step ? 'text-[#00205B]' : 'text-white'}`}>{i + 1}. {s.title}</span>
-                <span className="mt-1 block leading-relaxed lg:text-lg">{s.text}</span>
+                <span className={`block text-xl max-sm:text-lg lg:text-2xl font-bold ${i === step ? 'text-[#00205B]' : 'text-white'}`}>{i + 1}. {s.title}</span>
+                <span className="mt-1 block leading-relaxed max-sm:leading-normal lg:text-lg">{s.text}</span>
               </button>
             </li>
           ))}
         </ol>
-        <p className="mt-5 px-5 text-sm text-[#D5E6F5]">Simplified drawing, not to scale. The surgeon stays in control throughout, and exact steps differ between systems.</p>
+        <p className="mt-5 max-sm:mt-3 px-5 max-sm:px-0 text-sm text-[#D5E6F5]">Simplified drawing, not to scale. The surgeon stays in control throughout, and exact steps differ between systems.</p>
       </div>
     </div>
   )

@@ -18,11 +18,11 @@ export default function Footer() {
             <BookAppointMentModel />
 
             {/* TOP FOOTER */}
-            <div className="max-w-330 mx-auto  py-16">
-                <div className="grid items-start grid-cols-1 md:grid-cols-2 lg:grid-cols-5 justify-between gap-8">
+            <div className="max-w-330 mx-auto  py-16 max-sm:py-9">
+                <div className="grid items-start grid-cols-2 md:grid-cols-2 lg:grid-cols-5 justify-between gap-8 max-md:gap-x-5 max-md:gap-y-7">
 
                     {/* BRAND */}
-                    <div>
+                    <div className="max-md:col-span-2">
                         <Link href="/" className="flex items-center gap-2 font-bold text-white">
                             <Image
                                 src="/logo-white.PNG"
@@ -36,21 +36,21 @@ export default function Footer() {
                                 Bone and Joint Hospital
                             </p>
                         </Link>
-                        <p className="mt-3 text-sm leading-relaxed text-gray-400">
+                        <p className="mt-3 max-sm:mt-1 text-sm leading-relaxed text-gray-400">
                             Orthopaedic, spine and trauma care on Pal Road, Jodhpur.
                         </p>
 
-                        <p className="mt-4 text-sm text-gray-400">
+                        <p className="mt-4 max-sm:mt-1 text-sm text-gray-400">
                             Orthopaedic Hospital in Jodhpur
                         </p>
                     </div>
 
                     {/* QUICK LINKS */}
                     <div>
-                        <h4 className="text-lg font-semibold text-white mb-4">
+                        <h4 className="text-lg font-semibold text-white mb-4 max-sm:mb-2">
                             Quick Links
                         </h4>
-                        <ul className="space-y-3 text-sm">
+                        <ul className="space-y-3 max-md:space-y-1 text-sm max-md:[&_a]:inline-block max-md:[&_a]:py-1">
                             <li>
                                 <Link href="/" className="hover:text-[#FFB81C] duration-200">
                                     Home
@@ -93,10 +93,10 @@ export default function Footer() {
 
                     {/* SERVICES */}
                     <div>
-                        <h4 className="text-lg font-semibold text-white mb-4">
+                        <h4 className="text-lg font-semibold text-white mb-4 max-sm:mb-2">
                             Our Doctors
                         </h4>
-                        <ul className="space-y-3 text-sm text-gray-300">
+                        <ul className="space-y-3 max-md:space-y-1 text-sm text-gray-300">
                             {doctorsData.map((item, index) => {
                                 return (
                                     <Link key={index} className='' href={`/doctors/${item.slug}`}><li className='cursor-pointer py-1 hover:text-[#FFB81C] duration-100'>{item.name}</li></Link>
@@ -106,11 +106,11 @@ export default function Footer() {
                     </div>
 
                     {/* SERVICES */}
-                    <div>
-                        <h4 className="text-lg font-semibold text-white mb-4">
+                    <div className="max-md:col-span-2">
+                        <h4 className="text-lg font-semibold text-white mb-4 max-sm:mb-2">
                             Our Treatments
                         </h4>
-                        <ul className="space-y-3 text-sm text-gray-300">
+                        <ul className="space-y-3 max-md:space-y-0 max-md:columns-2 max-md:gap-5 max-md:[&_li]:break-inside-avoid text-sm text-gray-300">
                             {FIXED_PAGES.map(({ slug, name }) => (
                                 <Link key={slug} href={`/treatments/${slug}`}><li className='cursor-pointer py-1 hover:text-[#FFB81C] duration-100'>{name}</li></Link>
                             ))}
@@ -123,12 +123,12 @@ export default function Footer() {
                     </div>
 
                     {/* CONTACT */}
-                    <div>
-                        <h4 className="text-lg font-semibold text-white mb-4">
+                    <div className="max-md:col-span-2">
+                        <h4 className="text-lg font-semibold text-white mb-4 max-sm:mb-2">
                             Contact Information
                         </h4>
 
-                        <div className="space-y-4 text-sm ">
+                        <div className="space-y-4 max-sm:space-y-2.5 text-sm ">
                             <Link href={`https://www.google.com/maps/place/BONE+AND+JOINT+HOSPITAL+AND+RESEARCH+CENTRE/@26.2501936,72.9763682,17z/data=!3m1!4b1!4m6!3m5!1s0x39418f94213c7c3d:0xc6dbd348d6596fc7!8m2!3d26.2501888!4d72.9789431!16s%2Fg%2F11yv0v5krv?entry=tts&g_ep=EgoyMDI2MDQxNS4wIPu8ASoASAFQAw%3D%3D&skid=96367be6-b1d8-4554-a3e7-a159b6177d48`}><p className="flex items-start gap-3 mt-3 hover:text-[#FFB81C] duration-100">
                                 <FaMapMarkerAlt className="text-[#FFB81C] text-md mt-1" />
                                 <span>

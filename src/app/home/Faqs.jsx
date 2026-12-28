@@ -33,22 +33,22 @@ export default function Faqs() {
   const [activeIndex, setActiveIndex] = useState(null)
 
   return (
-    <section className="w-full lg:py-24 py-10 bg-[#f8fafc] lg:px-6 px-4">
+    <section className="w-full lg:py-24 py-10 max-sm:py-8 bg-[#f8fafc] lg:px-6 px-4">
       <div className="max-w-330 mx-auto">
 
         {/* HEADER */}
-        <div className="text-center lg:mb-16 mb-8">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-800">
+        <div className="text-center lg:mb-16 mb-8 max-sm:mb-5">
+          <h2 className="text-4xl max-sm:text-[1.65rem] md:text-5xl font-extrabold text-gray-800">
             Frequently Asked Questions
           </h2>
-          <div className="w-16 h-1 bg-[#0077C8] mx-auto mt-4 rounded-full" />
-          <p className="mt-5 text-gray-600 ">
+          <div className="w-16 h-1 bg-[#0077C8] mx-auto mt-4 max-sm:mt-2.5 rounded-full" />
+          <p className="mt-5 max-sm:mt-3 text-gray-600 ">
             Clear answers to common questions about our orthopaedic treatments and care
           </p>
         </div>
 
         {/* FAQ LIST */}
-        <div className="max-w-3xl mx-auto space-y-5">
+        <div className="max-w-3xl mx-auto space-y-5 max-sm:space-y-2.5">
           {faqsData.map((faq, index) => (
             <FaqItem
               key={index}
@@ -73,7 +73,7 @@ function FaqItem({ faq, isOpen, onClick }) {
     <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
       <button
         onClick={onClick}
-        className="w-full flex items-center justify-between px-6 py-5
+        className="w-full flex items-center justify-between px-6 py-5 max-sm:px-4 max-sm:py-3 gap-3 max-sm:text-[.95rem]
                    text-left font-semibold text-gray-900"
       >
         {faq.question}
@@ -96,7 +96,7 @@ function FaqItem({ faq, isOpen, onClick }) {
         "
       >
         <div
-          className={`px-6 pb-5 text-gray-600 text-sm leading-relaxed
+          className={`px-6 pb-5 max-sm:px-4 max-sm:pb-4 text-gray-600 text-sm leading-relaxed
             transition-all duration-300 
             ${isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'}
           `}

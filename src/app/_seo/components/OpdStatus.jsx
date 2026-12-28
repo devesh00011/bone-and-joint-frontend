@@ -23,8 +23,8 @@ export default function OpdStatus() {
   const status = useSyncExternalStore(everyMinute, () => opdStatus(), () => '')
   const [state, text] = status.split('|')
   return (
-    <span className="flex min-h-6 items-center gap-2 text-sm font-semibold">
-      {text && <><span aria-hidden="true" className={`opd-dot ${state}`} />{text}</>}
+    <span className="block min-h-10 min-[360px]:min-h-5 text-[.8125rem] text-balance sm:flex sm:min-h-6 items-center gap-2 sm:text-sm font-semibold">
+      {text && <><span aria-hidden="true" className={`opd-dot max-sm:mr-1.5 ${state}`} />{text}</>}
     </span>
   )
 }
