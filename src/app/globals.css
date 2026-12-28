@@ -37,18 +37,6 @@
   .photo-grid > li.photo-whole { grid-column: span 2; grid-row: span 3; }
 }
 
-/* Home hero: the whole building shows and its edges fade into the navy. Text sits above the photo on phones, beside it on laptops. */
-.hero-top { display: flex; flex-direction: column-reverse; position: relative; }
-.hero-photo { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1 / 1; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 26%); mask-image: linear-gradient(to bottom, transparent, #000 26%); }
-@media (min-width: 600px) {
-  .hero-photo { aspect-ratio: 6 / 5; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%); mask-image: linear-gradient(to bottom, transparent, #000 12%); }
-}
-@media (min-width: 1024px) {
-  .hero-top { min-height: clamp(600px, 48vw, 860px); align-items: center; flex-direction: row; }
-  .hero-photo { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; aspect-ratio: 6 / 5; max-width: 60%; -webkit-mask-image: linear-gradient(to right, transparent, #000 26%); mask-image: linear-gradient(to right, transparent, #000 26%); }
-  .hero-text { width: calc(max(1.25rem, (100vw - 1320px) / 2) + 42vw); max-width: calc(max(1.25rem, (100vw - 1320px) / 2) + 600px); padding-left: max(1.25rem, calc((100vw - 1320px) / 2)); }
-}
-
 /* "Where does it hurt?" */
 .body-map .skin { fill: #0077C8; opacity: .3; }
 .body-map .bones { fill: none; stroke: #D5E6F5; stroke-linecap: round; stroke-linejoin: round; }
@@ -90,8 +78,8 @@
 .walk-list:focus-visible { outline: 3px solid #FFB81C; outline-offset: 4px; }
 
 /* OPD sign and larger text */
-.opd-dot { width: 10px; height: 10px; border-radius: 50%; background: #00205B; opacity: .45; }
-.opd-dot.open { background: #15803D; opacity: 1; }
+.opd-dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; opacity: .55; }
+.opd-dot.open { background: #4ADE80; opacity: 1; }
 html { scroll-padding-top: 112px; }
 html.large-text { font-size: 118.75%; }
 

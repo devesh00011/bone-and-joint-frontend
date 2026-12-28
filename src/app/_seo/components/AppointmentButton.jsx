@@ -14,6 +14,7 @@ export default function AppointmentButton({ label = 'Book Appointment', variant 
     {
       solid: 'bg-[#0077C8] hover:bg-[#005FA3] text-white',
       light: 'bg-white text-[#00205B] hover:bg-[#0077C8] hover:text-white',
+      hero: 'bg-white text-[#0077C8] hover:bg-gray-100 px-8 py-4 shadow-xl',
       gold: 'bg-[#FFB81C] text-[#00205B] hover:bg-white',
     }[variant]
 

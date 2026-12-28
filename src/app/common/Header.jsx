@@ -79,7 +79,7 @@ export default function Header() {
       <header
         className={`
           sticky top-0 w-full z-50 transition-all duration-300
-         bg-[#00205B]/95 shadow-2xl
+         bg-[#001640]/95 shadow-2xl
         `}
       >
 
