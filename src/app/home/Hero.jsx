@@ -62,7 +62,7 @@ export default function Hero() {
                 </span>
               ))}
             </h1>
-            <p className="mx-auto mt-3 sm:mt-6 max-w-xl xl:max-w-[640px] text-[.95rem] leading-normal sm:text-lg text-white/90 text-balance lg:text-wrap lg:mx-0"><strong className="text-[1.15em] font-bold text-white">Bone &amp; Joint Hospital</strong> treats knee, hip, spine and sports injuries and fractures, with an emergency team here day and night.</p>
+            <p className="mx-auto mt-3 sm:mt-6 max-w-xl xl:max-w-[640px] text-[.95rem] leading-normal sm:text-lg text-white/90 text-balance lg:text-wrap lg:mx-0"><strong className="text-[1.15em] font-bold text-[#FFB81C]">Bone &amp; Joint Hospital</strong> treats knee, hip, spine and sports injuries and fractures, with an emergency team here day and night.</p>
             {/* Phones already have Book and Call at the bottom of the screen */}
             <div className="hidden md:flex mt-10 gap-4 justify-center lg:justify-start">
               <AppointmentButton variant="hero" />
